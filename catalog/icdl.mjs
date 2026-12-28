@@ -4,6 +4,7 @@ export const icdl = {
   id: "icdl",
   name: "ICDL",
   reader: true,
+  preview: true,
   origin: "https://www.childrenslibrary.org",
 
   async load(read) {

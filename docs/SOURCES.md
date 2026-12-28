@@ -34,7 +34,7 @@ For an offline rebuild, supply the same upstream GeoJSON file with `--input <pat
 
 ## Тогда × МИРА
 
-The [children’s collection](https://www.togdazine.ru/rubric/15) contributes 382 article links and a Russian-language catalog. The public build uses bibliographic facts and article links only. The Suzdal association identifies the institution. The private reader resolves images at the original site. Review permission for metadata reuse before bulk publication, and handle any additional use separately.
+The [children’s collection](https://www.togdazine.ru/rubric/15) contributes 382 article links and a Russian-language catalog. The public build uses bibliographic facts, article links and references to the collection’s own cover and page images. The Suzdal association identifies the institution. The private reader resolves images at the original site. Review permission for metadata reuse before bulk publication, and handle any additional use separately.
 
 ## Other collections reviewed
 

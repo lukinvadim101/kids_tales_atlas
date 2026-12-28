@@ -92,6 +92,7 @@ const messages = {
   "Пауза": ["Pause", "Pausa"],
   "Удалить закладку": ["Remove bookmark", "Eliminar marcador"],
   ", страница ": [", page ", ", página "],
+  "Конец книги или следующая страница недоступна.": ["End of book or next page unavailable.", "Fin del libro o página siguiente no disponible."],
   "Открываем страницу…": ["Opening page…", "Abriendo la página…"],
   "Не удалось загрузить скан из библиотеки.": ["Could not load the scan from the library.", "No se pudo cargar la imagen de la biblioteca."],
   "Соседняя страница ": ["Facing page ", "Página contigua "],

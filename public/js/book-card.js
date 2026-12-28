@@ -2,7 +2,7 @@ import { esc, icon } from "./ui.js";
 
 export function bookCard(href, cover, title, metadata, author) {
   const art = cover
-    ? '<img loading="lazy" alt="" src="' + esc(cover) + '">'
+    ? '<img loading="lazy" referrerpolicy="no-referrer" alt="" src="' + esc(cover) + '">' + icon("books")
     : icon("books");
   return '<a class="book" href="' + esc(href) + '"><div class="cover">' + art +
     '</div><h2 dir="auto">' + esc(title) + '</h2>' +

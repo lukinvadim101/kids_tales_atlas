@@ -83,6 +83,10 @@ function draw() {
   renderPage();
 }
 
+shelf.addEventListener("error", event => {
+  if (event.target.matches(".cover img")) event.target.hidden = true;
+}, true);
+
 let renderVersion = 0;
 function renderPage() {
   const pages = Math.max(1, Math.ceil(matches.length / pageSize));
@@ -142,7 +146,9 @@ async function route() {
   $("#catalog-marks").open = false;
   bookmarks();
   if (reading && !lastBook) returnScroll = window.scrollY;
-  $("#catalog").hidden = reading;
+  const entry = reading && books.find(book => book.href === path);
+  const preview = mode.preview && entry?.cover_reference_url;
+  $("#catalog").hidden = reading && !preview;
   notice.hidden = true;
   $("#retry-book").hidden = true;
   if (!reading) {
@@ -167,22 +173,23 @@ async function route() {
   notice.textContent = t("Открываем книгу…");
   try {
     const id = path.slice(7);
-    const entry = books.find(book => book.id === id);
+    const n = Number(new URLSearchParams(query).get("page"));
+    const initialPage = Number.isSafeInteger(n) && n > 0 ? n : undefined;
     const returnTo = history.state?.catalog || catalogHash();
     history.replaceState({ catalog: returnTo }, "");
     const back = () => { location.hash = returnTo; };
     if (entry && !entry.reader) {
       notice.hidden = true;
-      showSource(entry, t(sources[entry.source_id]), back, bookmarks);
       window.scrollTo(0, 0);
+      const show = preview ? mode.preview : showSource;
+      show(entry, t(sources[entry.source_id]), back, bookmarks, initialPage);
       return;
     }
     if (!mode.detail) throw Error(t("Книга не найдена."));
     const work = await mode.detail(id);
     if (version !== generation) return;
     notice.hidden = true;
-    const n = Number(new URLSearchParams(query).get("page"));
-    mode.show(work, back, Number.isInteger(n) && n > 0 ? n : undefined);
+    mode.show(work, back, initialPage);
     window.scrollTo(0, 0);
   } catch (error) {
     if (version === generation) {

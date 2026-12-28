@@ -32,11 +32,13 @@ export const example = {
 - Use a permanent lowercase alphanumeric library ID beginning with a letter, and a stable string key containing letters, digits, underscores or hyphens. IDs become `library-key`. Changing them breaks bookmarks, deep links and saved work. Enrich an existing edition in place.
 - Supply the canonical HTTPS landing page on the exact approved origin. Reject duplicates, credentials, fragments and queries. Keep original titles and creator credits. Languages are BCP 47 tags, genres are strings, years are ordered integers and page counts are positive integers. Unknown lists are empty. Unknown scalar measurements are null. Never invent dates or locations.
 - Each place needs a country, a role and numeric WGS84 latitude and longitude. Distinguish publication, setting, origin and institutional location. Display the role to readers. Add translations for new UI strings and terms in all three locales.
-- The public projection in `catalog/index.mjs` is an allowlist. Never spread source objects into it. Render source text with DOM text nodes or the existing escape helper. Keep third-party requests out of the public catalog. Use relative asset paths and hash navigation so project subpaths work.
+- The public projection in `catalog/index.mjs` is an allowlist. Never spread source objects into it. Render source text with DOM text nodes or the existing escape helper. Limit third-party requests to approved library images. Use relative asset paths and hash navigation so project subpaths work.
 
 ## Enable reading only when supported
 
-Leave `reader` absent for a new library. Both builds will show its source card. For an approved reader, implement story lookup in `server/catalog.mjs`, define page URLs in `public/js/scan-page.js` and review the permitted sources in `server/scan-translation.mjs`. Validate page bounds, origins, file types, source languages and edition permissions before enabling `reader: true`. Only the Node catalog may emit reader capabilities or cover URLs. Verify fallback behavior if the library is unreachable.
+Leave `reader` and `preview` absent for a new library. Both builds will show its source card. To support public page turns, review image permissions, set `preview: true`, validate the cover and page paths, implement page URL construction in `public/js/scan-page.js` and allow the exact HTTPS image origin in `pages/index.html`. Verify a broken image leaves the original source link usable. Never bundle remote scans in the static artifact.
+
+For an approved reader, implement story lookup in `server/catalog.mjs`, define page URLs in `public/js/scan-page.js` and review the permitted sources in `server/scan-translation.mjs`. Validate page bounds, origins, file types, source languages and edition permissions before enabling `reader: true`. Only the Node catalog may enable the full reader. Verify fallback behavior if the library is unreachable.
 
 ## Add a service or package
 

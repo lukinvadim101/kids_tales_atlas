@@ -4,13 +4,13 @@
 
 | | Private reader on Render | Public catalog on GitHub Pages |
 | --- | --- | --- |
-| Open a book | Integrated scan reader | Source card and link to the library |
+| Open a book | Integrated scan reader | Page viewer over the globe, with a link to the library |
 | OCR, translation, audio, shared corrections | Yes, subject to language, connectivity and provider availability | No |
 | Sign-in | One shared household password | None in the app |
 | Hosting | One paid Docker service and persistent disk | Static files in `dist/` |
 | Updates | Push to the linked branch and pass CI | Manually run the Pages workflow |
 
-Both use the same 4,851-book index, search, filters, globe, random selection and on-device bookmarks. The reader needs a server even in online mode. It fetches scans, keeps credentials private, runs Tesseract and saves work in PGlite. Your computer can be off after deployment.
+Both use the same 4,851-book index, search, filters, globe, random selection and on-device bookmarks. The Pages viewer loads remote images directly. The full reader uses Node to protect credentials, run Tesseract and save work in PGlite. Your computer can be off after deployment.
 
 ## First release of the full reader
 
@@ -41,7 +41,7 @@ Open [the test reader](http://127.0.0.1:10000/#story/online-fox). Use plain HTTP
 ## Optional public catalog
 
 1. Run `npm run check:public` and `npm run preview` with Node 24. Open [the subpath preview](http://127.0.0.1:4180/kids_tales_atlas/). The static build reads local snapshots without a database, installed packages, credentials or network calls. It replaces the generated `dist/` directory.
-2. Review catalog metadata reuse, source credits and a corrections contact before publication. Follow [source notes](SOURCES.md) for [ICDL](https://www.childrenslibrary.org/) and [Тогда × МИРА](https://www.togdazine.ru/rubric/15). The export contains bibliographic fields and links. It omits covers, scans, copied summaries, reader code, translations and audio. The future [translation pilot](TRANSLATION-PLAN.md) is separate.
+2. Review catalog metadata reuse, source credits and a corrections contact before publication. Follow [source notes](SOURCES.md) for [ICDL](https://www.childrenslibrary.org/) and [Тогда × МИРА](https://www.togdazine.ru/rubric/15). The export includes bibliographic fields, links and image references. The browser loads covers and pages from the libraries. The artifact omits the images themselves, copied summaries, private reader code, translations and audio. The future [translation pilot](TRANSLATION-PLAN.md) is separate.
 3. If the repository plan supports [Pages from a private repository](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages), choose **Settings → Pages → Source → GitHub Actions**. Then select **Actions → Publish catalog to GitHub Pages → Run workflow** on `main`. Only `dist/` is uploaded. The resulting site may be public even with private source code. If private-repository Pages is unavailable, publish only the contents of `dist/` from a separate public repository. Keep the full source private.
-4. Test the workflow URL on mobile and desktop. Check the three locales, globe, search, filters, page navigation, random selection, bookmarks, refresh and direct links such as `#story/togda-11430`. Before opening an external link all app requests should stay under the site path. Check the network panel for missing assets or API requests.
+4. Test the workflow URL on mobile and desktop. Check the three locales, globe, search, filters, page navigation, random selection, bookmarks, refresh and direct links such as `#story/togda-11430`. Only cover and page requests should go to the two library origins. Check zoom, keyboard and swipe controls, close the viewer and confirm the shelf position is restored. Check the network panel for missing assets or API requests.
 5. To remove a record, exclude it from its adapter or snapshot, adjust the expected counts, rerun checks and publish again. For rollback revert the faulty change on `main` and run the workflow again. Preserve previous removals.

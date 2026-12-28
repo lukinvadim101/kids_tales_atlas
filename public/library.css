@@ -91,3 +91,4 @@ main{width:min(90%,76rem);margin:0 auto 4rem}.intro{padding:2.8rem 0 1.4rem}.int
 .source-open { display:inline-block; padding:.65rem 1rem; border-radius:.45rem; color:white; background:#243d38 }
 .source-back { border:0; padding:0; background:transparent; text-decoration:underline }
 .credits { text-align:center; margin:2rem auto }
+.cover img:not([hidden]) + .icon { display:none }

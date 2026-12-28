@@ -21,6 +21,12 @@ export function listBookmarks(books) {
 
 export function showSource(book, library, back, refresh) {
   const card = $("#source-card");
+  fillSource(card, book, library, back, refresh);
+  card.hidden = false;
+  card.querySelector("h1").focus();
+}
+
+export function fillSource(card, book, library, back, refresh) {
   const title = card.querySelector("h1");
   title.textContent = book.title;
   card.querySelector(".source-author").textContent = book.author;
@@ -36,7 +42,12 @@ export function showSource(book, library, back, refresh) {
   const status = card.querySelector('[role="status"]');
   status.textContent = "";
   function update() {
-    toggle.textContent = t(marks.has(book.id) ? "Удалить закладку" : "Добавить закладку");
+    const label = t(marks.has(book.id) ? "Удалить закладку" : "Добавить закладку");
+    if (toggle.querySelector("svg")) {
+      toggle.title = label;
+      toggle.setAttribute("aria-label", label);
+      toggle.setAttribute("aria-pressed", String(marks.has(book.id)));
+    } else toggle.textContent = label;
   }
   toggle.onclick = () => {
     if (marks.has(book.id)) marks.delete(book.id);
@@ -47,6 +58,4 @@ export function showSource(book, library, back, refresh) {
     refresh();
   };
   update();
-  card.hidden = false;
-  title.focus();
 }

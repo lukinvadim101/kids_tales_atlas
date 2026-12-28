@@ -12,9 +12,15 @@ for (const book of exported.books) {
   counts[book.source_id] = (counts[book.source_id] || 0) + 1;
   assert(!urls.has(book.source_url));
   urls.add(book.source_url);
+  assert.equal(new URL(book.cover_reference_url).origin, new URL(book.source_url).origin);
+  if (book.source_id === "togda") {
+    assert.equal(book.scan_pages.length, book.pages);
+    for (const path of book.scan_pages) assert.equal(new URL(path, book.source_url).origin, new URL(book.source_url).origin);
+  }
   assert.deepEqual(Object.keys(book).sort(), [
-    "author", "genres", "id", "languages", "pages", "places", "source_id", "source_url", "title", "yearFrom", "yearTo",
-  ]);
+    "cover_reference_url",
+    "author", "genres", "id", "languages", "pages", "places", ...(book.source_id === "togda" ? ["scan_pages"] : []), "source_id", "source_url", "title", "yearFrom", "yearTo",
+  ].sort());
   for (const place of book.places)
     assert.deepEqual(Object.keys(place).sort(), ["country", "latitude", "longitude", "role"]);
 }
@@ -32,6 +38,9 @@ await assert.rejects(check(example, example), /duplicate book ID/);
 await assert.rejects(check(example, { ...example, key: "two" }), /duplicate source URL/);
 await assert.rejects(check({ ...example, places: [{ latitude: 91, longitude: 1 }] }), /coordinates/);
 await assert.rejects(check({ ...example, yearFrom: 2020, yearTo: 1900 }), /years/);
+const preview = row => loadCatalog({ sources: [{...source, preview:true, load: () => [row]}] });
+await assert.rejects(preview({...example, cover:"https://wrong.example/cover.jpg"}), /Invalid cover/);
+await assert.rejects(preview({...example, cover:"https://example.org/cover.jpg", pages:1, scanPaths:["//wrong.example/page.jpg"]}), /page paths/);
 const defaults = await loadCatalog({ local: true, sources: [source] });
 assert(!JSON.stringify(defaults).includes("private"));
 assert.equal(defaults.books[0].reader, undefined);
@@ -40,9 +49,9 @@ assert.equal(defaults.books[0].pages, null);
 const files = new Set(await readdir(root, { recursive: true }));
 for (const file of files) {
   if (["assets", "js", "assets/relief.jpg", "assets/world.json"].includes(file)) continue;
-  assert.match(file, /^(index\.html|catalog\.json|(?:library|globe)\.css|js\/(?:app|catalog|catalog-terms|catalog-language|source-card|storage|ui|map|book-card|globe|globe-surface)\.js)$/);
+  assert.match(file, /^(index\.html|catalog\.json|(?:library|globe|viewer)\.css|js\/(?:app|catalog|catalog-terms|catalog-language|source-card|storage|scan-page|ui|map|book-card|globe|globe-surface)\.js)$/);
   const text = await read(file);
-  assert.doesNotMatch(text, /\/api\/|OCR_SPACE_API_KEY|ATLAS_PASSWORD|peter-rabbit|thumb20|\.env\.online|\.local\/|["']\/(assets|js)\//);
+  assert.doesNotMatch(text, /\/api\/|OCR_SPACE_API_KEY|ATLAS_PASSWORD|peter-rabbit|\.env\.online|\.local\/|["']\/(assets|js)\//);
   if (file.endsWith(".js")) {
     for (const [, dependency] of text.matchAll(/from ["']\.\/([^"']+)["']/g))
       assert(files.has("js/" + dependency), dependency);
@@ -50,6 +59,9 @@ for (const file of files) {
 }
 const html = await read("index.html");
 assert(!html.includes("scan-reader"));
+assert(html.includes('id="page-viewer"'));
+for (const host of new Set(exported.books.map(book => new URL(book.cover_reference_url).origin)))
+  assert(html.includes(host), "Missing image origin " + host);
 for (const [, path] of html.matchAll(/(?:src|href)="\.\/([^"]+)"/g)) assert(files.has(path));
 for (const path of ["assets/relief.jpg", "assets/world.json", "catalog.json", "globe.css"]) assert(files.has(path));
 console.log("Verified public files, library boundaries and source links.", counts);

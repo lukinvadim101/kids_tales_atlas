@@ -20,6 +20,21 @@ function location({ country, latitude, longitude, role }, id) {
   return { country: requireText(country, id), latitude, longitude, role: requireText(role, id) };
 }
 
+// Only opted-in libraries may supply externally hosted images to Pages.
+function previewFields(source, row, id) {
+  const cover = new URL(row.cover);
+  if (cover.protocol !== "https:" || cover.origin !== source.origin || cover.username || cover.password ||
+      cover.search || cover.hash || !/\.jpe?g$/i.test(cover.pathname)) throw Error("Invalid cover for " + id);
+  const fields = { cover_reference_url: cover.href };
+  if (row.scanPaths) {
+    if (!Array.isArray(row.scanPaths) || row.scanPaths.length !== row.pages ||
+        row.scanPaths.some(path => typeof path !== "string" || !/^\/(images\/gallery|upload\/images)\/[a-z0-9/_-]+\.jpe?g$/i.test(path)))
+      throw Error("Invalid page paths for " + id);
+    fields.scan_pages = row.scanPaths;
+  }
+  return fields;
+}
+
 // Explicitly project every public field, including nested values. Raw records stay local.
 export async function loadCatalog({ sources = libraries, local = false } = {}) {
   const ids = new Set(), urls = new Set(), names = new Map(), books = [];
@@ -49,6 +64,7 @@ export async function loadCatalog({ sources = libraries, local = false } = {}) {
         languages, genres: row.genres.map(genre => requireText(genre, id)),
         places: row.places.map(place => location(place, id)),
         yearFrom, yearTo, pages,
+        ...(!local && source.preview === true && previewFields(source, row, id)),
         ...(local && source.reader === true && { reader: true, cover_reference_url: row.cover }),
       });
     }

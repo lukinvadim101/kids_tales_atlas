@@ -11,7 +11,7 @@ export function togdaBook(record) {
     key, url: record.url, cover: record.cover,
     title: record.label.match(/^(«.*»)(?:[.\s]|$)/u)?.[1] || record.label,
     author: record.author || "", languages: ["ru"], genres: ["Children’s books"],
-    yearFrom: years[0], yearTo: years.at(-1), pages: record.pages.length, places: [institution],
+    yearFrom: years[0], yearTo: years.at(-1), pages: record.pages.length, scanPaths: record.pages, places: [institution],
   };
 }
 
@@ -19,6 +19,7 @@ export const togda = {
   id: "togda",
   name: "Тогда × МИРА",
   reader: true,
+  preview: true,
   origin: "https://www.togdazine.ru",
   async load(read) {
     return (await read("data/togda.json")).map(togdaBook);

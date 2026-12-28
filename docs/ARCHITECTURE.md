@@ -7,11 +7,15 @@ The [library registry](../catalog/index.mjs) loads offline snapshots through one
 | Layer | Private reader | Static catalog |
 | --- | --- | --- |
 | Entry | `public/index.html` and `public/js/app.js` | `pages/index.html` and `pages/app.js` assembled into `dist/` |
-| Catalog input | `GET /api/catalog` includes reader flags and cover references | Relative `catalog.json` with source links |
-| Story route | Reader lookup for enabled editions, otherwise a source card | Source card and external link |
-| Persistence | Browser settings and bookmarks, shared PGlite cache | Browser settings and bookmarks |
+| Catalog input | `GET /api/catalog` includes reader flags and cover references | Relative `catalog.json` with source links and image references |
+| Story route | Reader lookup for enabled editions, otherwise a source card | Page viewer over the globe or a source card for link-only collections |
+| Persistence | Browser settings and bookmarks, shared PGlite cache | Browser settings, reading positions and bookmarks |
 
 The catalog markup between the two markers in `public/index.html` is reused at build time. The renderer in `public/js/catalog.js` handles search, filters, dates, pagination, random selection and hash routing. The source picker comes from the registry. The globe groups all catalog records by associated country. Selecting a marker updates the country filter. A pin can represent an institution, setting or origin. Each geographic association retains its role. The renderer consumes WGS84 degrees and Natural Earth geometry.
+
+## Pages viewer
+
+`pages/app.js` shows a modal over the globe and uses `public/js/scan-page.js` for remote page URLs. Togda provides individual paths. ICDL uses numbered images. When an ICDL page count is unknown, a failed page turn preserves the last loaded scan and offers a retry and a link to the library. The URL and on-device position change only after a successful load. The viewer makes no requests to the private API.
 
 ## Private reading
 
