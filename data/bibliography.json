@@ -1,0 +1,20 @@
+{
+  "icdl-abunuwa_00460003": [
+    {
+      "source_name": "Open Library",
+      "title": "Abunuwasi",
+      "url": "https://openlibrary.org/books/OL13212215M",
+      "note": "Edition matched by ISBN 9789966960900",
+      "evidence_url": "https://openlibrary.org/isbn/9789966960900.json"
+    }
+  ],
+  "pg-35853-green-willow": [
+    {
+      "source_name": "Wikimedia Commons",
+      "title": "Green willow and other Japanese fairy tales (IA cu31924023266855).pdf",
+      "url": "https://commons.wikimedia.org/wiki/File:Green_willow_and_other_Japanese_fairy_tales_(IA_cu31924023266855).pdf",
+      "note": "Source scan · Public domain",
+      "evidence_url": "https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&prop=imageinfo&iiprop=url%7Cextmetadata&titles=File%3AGreen+willow+and+other+Japanese+fairy+tales+%28IA+cu31924023266855%29.pdf"
+    }
+  ]
+}

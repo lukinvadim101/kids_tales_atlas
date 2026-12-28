@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kids' Tales Echo · Сказки для чтения вслух</title>
+  <link rel="stylesheet" href="/reader.css">
+  <link rel="stylesheet" href="/library.css">
+  <link rel="stylesheet" href="/reading-room.css">
+</head>
+
+<body>
+  <!-- catalog-start -->
+  <header class="mast"><a class="brand" href="#catalog"><i data-icon="books"></i> Kids' Tales Echo</a>
+    <nav aria-label="Навигация">
+      <details id="catalog-marks"><summary>Закладки</summary><ul></ul></details>
+      <select id="interface-language" aria-label="Язык интерфейса"><option value="ru">Русский</option><option value="en">English</option><option value="es">Español</option></select>
+    </nav>
+  </header>
+  <main>
+    <section id="catalog">
+      <section class="atlas" aria-label="Глобус книг">
+        <div class="atlas-guide"><h1>Kids’ Tales Echo</h1><p>Детские книги со всего мира.</p>
+        <button type="button" id="random" disabled><i data-icon="shuffle"></i> Случайная история</button>
+        </div>
+        <div class="planet"><div id="globe"></div><div class="globe-controls">
+          <button id="globe-out" aria-label="Отдалить глобус">−</button><button id="globe-in" aria-label="Приблизить глобус">+</button>
+        </div></div>
+      </section>
+
+      <h2 class="collection-title" id="collection" tabindex="-1">Библиотека детских книг</h2>
+      <form id="filters" role="search">
+        <label class="search">Поиск<input id="q" type="search" placeholder="Название или автор"></label>
+        <label>Коллекции<select id="source">
+          <option value="">Все коллекции</option>
+        </select></label>
+        <label>Страна<select id="place"><option value="">Все страны</option></select></label>
+        <label>Язык<select id="language"><option value="">Все языки</option></select></label>
+        <label>Жанр<select id="genre"><option value="">Все жанры</option></select></label>
+        <fieldset class="years">
+          <legend>Годы издания</legend>
+          <div class="year-values"><output for="yearFrom"></output><output for="yearTo"></output></div>
+          <div class="year-track">
+            <input id="yearFrom" type="range" aria-label="С какого года">
+            <input id="yearTo" type="range" aria-label="По какой год">
+          </div>
+        </fieldset>
+      </form>
+      <p id="count" role="status">Загружаем книги…</p>
+      <div id="shelf"></div>
+      <nav id="shelf-pages" aria-label="Страницы каталога" hidden><button id="shelf-prev">Предыдущая страница</button><span
+          id="shelf-folio"></span><button id="shelf-next">Следующая страница</button></nav>
+    </section>
+    <p id="notice" role="status" hidden></p><button id="retry-book" hidden>Попробовать ещё раз</button>
+    <article id="source-card" hidden aria-labelledby="source-title">
+      <button class="source-back">Вернуться в каталог</button>
+      <p class="source-library"></p>
+      <h1 id="source-title" dir="auto" tabindex="-1"></h1>
+      <p class="source-author" dir="auto"></p>
+      <p class="source-info"></p>
+      <div class="source-actions">
+        <a class="source-open" target="_blank" rel="noopener noreferrer">Открыть на сайте библиотеки</a>
+        <button class="source-save"></button>
+      </div>
+      <p role="status"></p>
+    </article>
+    <!-- catalog-end -->
+    <article hidden id="scan-reader" aria-labelledby="scan-title">
+      <header class="room-bar">
+        <a class="room-brand" id="scan-close" href="#catalog" title="Вернуться в каталог"><span class="brand-mark"><i data-icon="books"></i></span> <span class="brand-name">Kids’ Tales Echo</span></a>
+        <div class="room-heading">
+          <h1 id="scan-title" dir="auto"></h1>
+          <span class="heading-divider" aria-hidden="true">·</span>
+          <p id="scan-author" dir="auto"></p>
+        </div>
+      </header>
+      <section class="room-desk">
+        <div class="room-field">
+          <button class="edge prev" id="scan-prev" aria-label="Предыдущая страница"><i data-icon="back"></i></button>
+          <div class="room-scroll" tabindex="0" aria-label="Страницы книги">
+            <div class="room-book">
+              <img id="facing-page" alt="" hidden>
+              <div id="scan-image"></div>
+              <aside id="scan-translation" hidden>
+                <div id="scan-result" dir="auto"></div>
+              </aside>
+            </div>
+          </div>
+          <div id="scan-feedback" hidden><span role="status"></span> <button>Повторить</button></div>
+          <button class="edge next" id="scan-next" aria-label="Следующая страница"><i data-icon="back"></i></button>
+        </div>
+        <div id="page-strip" aria-label="Миниатюры страниц"></div>
+      </section>
+      <footer class="room-footer">
+        <div class="reader-toolbar">
+        <div class="playback-row">
+        <div class="listen-tools"><button id="scan-play"><i data-icon="play"></i><span>Слушать</span></button><button
+            id="scan-rate" title="Скорость чтения">1×</button></div>
+        <div class="folio-group"><button class="mobile-turn" id="mobile-prev" aria-label="Предыдущая страница"><i
+              data-icon="back"></i></button><button id="scan-folio" aria-label="Скрыть миниатюры" aria-controls="page-strip" aria-expanded="true"><i
+              data-icon="pages"></i><span></span><span class="folio-track"><b></b></span></button><button id="preview-toggle" aria-label="Скрыть миниатюры" aria-controls="page-strip" aria-expanded="true"><i
+              data-icon="chevron"></i></button><button class="mobile-turn" id="mobile-next" aria-label="Следующая страница"><i
+              data-icon="back"></i></button></div>
+        <div class="bookmark-tools">
+          <button id="scan-bookmark" title="Добавить закладку" aria-label="Добавить закладку"><i
+              data-icon="bookmark"></i></button>
+        </div>
+        </div>
+        <div class="options-row">
+        <div class="room-tools">
+        <div class="room-modes" aria-label="Режим чтения"><button data-mode="original"><i
+              data-icon="books"></i><span>Оригинал</span></button><button data-mode="parallel"><i
+              data-icon="parallel"></i><span>С переводом</span></button></div>
+          <label class="language-picker"><i data-icon="globe"></i><select id="scan-target"
+              aria-label="Язык перевода"></select></label>
+        </div>
+        <div class="view-tools">
+          <button id="scan-settings" title="Настройки чтения" aria-label="Настройки чтения"><i
+              data-icon="sliders"></i></button>
+          <button id="book-details-toggle" aria-label="О книге" title="О книге" aria-controls="book-details-panel" aria-expanded="false"><i data-icon="books"></i><span>О книге</span></button>
+          <button id="scan-focus" aria-label="На весь экран" title="На весь экран"><i data-icon="expand"></i><span>На весь экран</span></button>
+          <button id="scan-zoom" aria-label="Масштаб" title="Масштаб"><i data-icon="zoom"></i><span>Масштаб</span></button>
+        </div>
+        </div>
+        </div>
+      <div id="reader-settings" class="room-popup" hidden>
+        <h2>Настройки чтения</h2>
+        <label>Язык интерфейса<select id="reader-language"></select></label>
+        <label id="source-setting" hidden>Язык оригинала<select id="scan-source"></select></label>
+        <label>Размер текста<input type="range"
+            id="scan-font" min="16" max="32"></label>
+        <p>Озвучивание через Google Переводчик · онлайн</p>
+        <label>Громкость<input id="scan-volume" type="range" min="0" max="1" step="0.05"></label>
+        <button id="scan-repeat"><i data-icon="headphones"></i>Повторить фрагмент</button>
+
+      </div>
+      </footer>
+      <section id="book-details-panel" class="room-popup" hidden aria-label="О книге"><button id="details-close" aria-label="Закрыть сведения"><i data-icon="close"></i></button><div></div></section>
+      <div id="fragment-menu" class="room-popup" hidden></div>
+      <div class="room-message" role="status" hidden></div>
+    </article>
+  </main>
+  <script type="module" src="/js/app.js"></script>
+</body>
+
+</html>

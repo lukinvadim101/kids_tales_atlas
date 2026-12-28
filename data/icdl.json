@@ -1,0 +1,3006 @@
+[
+  {
+    "key": "___otog_00350001",
+    "title": "おとぎのくに",
+    "alternativeTitles": [],
+    "originalTitle": null,
+    "contributors": [
+      {
+        "name": "安藤雄二",
+        "roles": [
+          "Publisher"
+        ]
+      },
+      {
+        "name": "平沼光治",
+        "roles": [
+          "Printer"
+        ]
+      }
+    ],
+    "languageLabels": [
+      "日本語"
+    ],
+    "languages": [
+      "ja"
+    ],
+    "summary": "A picture book gathers illustrated scenes from seven fairy tales.",
+    "publisher": "ひばり書房",
+    "year": null,
+    "sourceDate": "昭和24年",
+    "sourceIsbn": null,
+    "isbn13": null,
+    "publicationPlaces": [
+      "Japan"
+    ],
+    "settings": [],
+    "facets": {
+      "shape": [
+        {
+          "value": "Rectangle",
+          "evidence": "https://www.childrenslibrary.org/library/shape5.html"
+        }
+      ],
+      "format": [
+        {
+          "value": "Picture Books",
+          "evidence": "https://www.childrenslibrary.org/library/format1.html"
+        },
+        {
+          "value": "Series",
+          "evidence": "https://www.childrenslibrary.org/library/format3.html"
+        }
+      ],
+      "genre": [
+        {
+          "value": "Fairy Tales and Folk Tales",
+          "evidence": "https://www.childrenslibrary.org/library/genre6.html"
+        },
+        {
+          "value": "Short Story Collections",
+          "evidence": "https://www.childrenslibrary.org/library/genre9.html"
+        }
+      ],
+      "character": [
+        {
+          "value": "Imaginary Creature Characters",
+          "evidence": "https://www.childrenslibrary.org/library/character1.html"
+        },
+        {
+          "value": "Real Animal Characters",
+          "evidence": "https://www.childrenslibrary.org/library/character2.html"
+        }
+      ],
+      "reality": [
+        {
+          "value": "Fiction",
+          "evidence": "https://www.childrenslibrary.org/library/fiction1.html"
+        }
+      ]
+    },
+    "source": "https://www.childrenslibrary.org/library/books/_/___otog_00350001/index.html",
+    "reader": "https://www.childrenslibrary.org/library/books/_/___otog_00350001/book/index.html",
+    "coverReference": "https://www.childrenslibrary.org/library/books/_/___otog_00350001/book/images/___otog_00350001-0001-thumb20-mini.jpg",
+    "pageCount": 16,
+    "reuse": "link-only",
+    "checkedOn": "2026-12-10"
+  },
+  {
+    "key": "abdmfal_00590001",
+    "title": "Mfalme Ndevu",
+    "alternativeTitles": [],
+    "originalTitle": null,
+    "contributors": [
+      {
+        "name": "Khalfan Abdallah",
+        "roles": [
+          "Author"
+        ]
+      }
+    ],
+    "languageLabels": [
+      "Kiswahili"
+    ],
+    "languages": [
+      "sw"
+    ],
+    "summary": "A king seizes a poor woodcutter's property in his pursuit of beautiful things.",
+    "publisher": "Readit Books",
+    "year": 1995,
+    "sourceDate": "1995",
+    "sourceIsbn": "9987-21-004-X",
+    "isbn13": "9789987210046",
+    "publicationPlaces": [
+      "United Republic of Tanzania"
+    ],
+    "settings": [],
+    "facets": {
+      "shape": [
+        {
+          "value": "Rectangle",
+          "evidence": "https://www.childrenslibrary.org/library/shape5.html"
+        }
+      ],
+      "format": [
+        {
+          "value": "Short Story",
+          "evidence": "https://www.childrenslibrary.org/library/format5.html"
+        }
+      ],
+      "genre": [
+        {
+          "value": "Fairy Tales and Folk Tales",
+          "evidence": "https://www.childrenslibrary.org/library/genre6.html"
+        }
+      ],
+      "reality": [
+        {
+          "value": "Fiction",
+          "evidence": "https://www.childrenslibrary.org/library/fiction1.html"
+        }
+      ]
+    },
+    "source": "https://www.childrenslibrary.org/library/books/a/abdmfal_00590001/index.html",
+    "reader": "https://www.childrenslibrary.org/library/books/a/abdmfal_00590001/book/index.html",
+    "coverReference": "https://www.childrenslibrary.org/library/books/a/abdmfal_00590001/book/images/abdmfal_00590001-0001-thumb20-mini.jpg",
+    "pageCount": 32,
+    "reuse": "link-only",
+    "checkedOn": "2026-12-10"
+  },
+  {
+    "key": "abunuwa_00460003",
+    "title": "Abunuwasi",
+    "alternativeTitles": [],
+    "originalTitle": null,
+    "contributors": [
+      {
+        "name": "GADO",
+        "roles": [
+          "Illustrator",
+          "Adaptor"
+        ]
+      }
+    ],
+    "languageLabels": [
+      "Kiswahili"
+    ],
+    "languages": [
+      "sw"
+    ],
+    "summary": "Three illustrated episodes follow an East African trickster as he takes on the wealthy.",
+    "publisher": "Machapisho ya Sasa Sema",
+    "year": 1996,
+    "sourceDate": "1996",
+    "sourceIsbn": "9966-9609-0-2",
+    "isbn13": "9789966960900",
+    "publicationPlaces": [
+      "Kenya"
+    ],
+    "settings": [],
+    "facets": {
+      "shape": [
+        {
+          "value": "Wide",
+          "evidence": "https://www.childrenslibrary.org/library/shape2.html"
+        }
+      ],
+      "format": [
+        {
+          "value": "Comic Books",
+          "evidence": "https://www.childrenslibrary.org/library/format4.html"
+        }
+      ],
+      "genre": [
+        {
+          "value": "Fairy Tales and Folk Tales",
+          "evidence": "https://www.childrenslibrary.org/library/genre6.html"
+        },
+        {
+          "value": "Short Story Collections",
+          "evidence": "https://www.childrenslibrary.org/library/genre9.html"
+        }
+      ],
+      "reality": [
+        {
+          "value": "Fiction",
+          "evidence": "https://www.childrenslibrary.org/library/fiction1.html"
+        }
+      ]
+    },
+    "source": "https://www.childrenslibrary.org/library/books/a/abunuwa_00460003/index.html",
+    "reader": "https://www.childrenslibrary.org/library/books/a/abunuwa_00460003/book/index.html",
+    "coverReference": "https://www.childrenslibrary.org/library/books/a/abunuwa_00460003/book/images/abunuwa_00460003-0001-thumb20-mini.jpg",
+    "pageCount": 36,
+    "reuse": "link-only",
+    "checkedOn": "2026-12-10"
+  },
+  {
+    "key": "afrgard_00500351",
+    "title": "A garden full of butterflies",
+    "alternativeTitles": [],
+    "originalTitle": null,
+    "contributors": [
+      {
+        "name": "مهرنوش معصوم نيا",
+        "roles": [
+          "Illustrator"
+        ]
+      },
+      {
+        "name": "Narges Afrooz",
+        "roles": [
+          "Author"
+        ]
+      }
+    ],
+    "languageLabels": [
+      "Persian / Farsi"
+    ],
+    "languages": [
+      "fa"
+    ],
+    "summary": "Samin meets a butterfly that offers to become her hairpin.",
+    "publisher": "Shabaviz Publishing Company",
+    "year": null,
+    "sourceDate": "1390",
+    "sourceIsbn": "978-964-505-343-5",
+    "isbn13": "9789645053435",
+    "publicationPlaces": [
+      "Iran"
+    ],
+    "settings": [],
+    "facets": {
+      "reality": [
+        {
+          "value": "Fiction",
+          "evidence": "https://www.childrenslibrary.org/library/books/a/afrgard_00500351/index.html"
+        }
+      ]
+    },
+    "source": "https://www.childrenslibrary.org/library/books/a/afrgard_00500351/index.html",
+    "reader": "https://www.childrenslibrary.org/library/books/a/afrgard_00500351/book/index.html",
+    "coverReference": "https://www.childrenslibrary.org/library/books/a/afrgard_00500351/book/images/afrgard_00500351-0001-thumb20-mini.jpg",
+    "pageCount": 32,
+    "reuse": "link-only",
+    "checkedOn": "2026-12-10"
+  },
+  {
+    "key": "amagold_00900170",
+    "title": "Алтан гүнж",
+    "alternativeTitles": [],
+    "originalTitle": null,
+    "contributors": [
+      {
+        "name": "М. Амархүү",
+        "roles": [
+          "Author"
+        ]
+      }
+    ],
+    "languageLabels": [
+      "Монгол"
+    ],
+    "languages": [
+      "mn"
+    ],
+    "summary": "A Mongolian tale follows the adventures of a princess named Altan.",
+    "publisher": "Соёмбо Принтинг ХХК",
+    "year": 2007,
+    "sourceDate": "2007",
+    "sourceIsbn": "978-99929-4-052-2",
+    "isbn13": null,
+    "publicationPlaces": [
+      "Mongolia"
+    ],
+    "settings": [],
+    "facets": {
+      "shape": [
+        {
+          "value": "Rectangle",
+          "evidence": "https://www.childrenslibrary.org/library/shape5.html"
+        }
+      ],
+      "genre": [
+        {
+          "value": "Action / Adventure",
+          "evidence": "https://www.childrenslibrary.org/library/genre1.html"
+        }
+      ],
+      "reality": [
+        {
+          "value": "Fiction",
+          "evidence": "https://www.childrenslibrary.org/library/fiction1.html"
+        }
+      ]
+    },
+    "source": "https://www.childrenslibrary.org/library/books/a/amagold_00900170/index.html",
+    "reader": "https://www.childrenslibrary.org/library/books/a/amagold_00900170/book/index.html",
+    "coverReference": "https://www.childrenslibrary.org/library/books/a/amagold_00900170/book/images/amagold_00900170-0001-thumb20-mini.jpg",
+    "pageCount": 20,
+    "reuse": "link-only",
+    "checkedOn": "2026-12-10"
+  },
+  {
+    "key": "anzkapa_00200006",
+    "title": "Kapai counts to ten",
+    "alternativeTitles": [],
+    "originalTitle": null,
+    "contributors": [
+      {
+        "name": "Uncle Anzac",
+        "roles": [
+          "Author",
+          "Illustrator"
+        ]
+      }
+    ],
+    "languageLabels": [
+      "English",
+      "Maori"
+    ],
+    "languages": [
+      "en",
+      "mi"
+    ],
+    "summary": "A kiwi named Kapai practices counting in two languages.",
+    "publisher": "Random House",
+    "year": 1997,
+    "sourceDate": "1997",
+    "sourceIsbn": "1-86941-341-5",
+    "isbn13": "9781869413415",
+    "publicationPlaces": [
+      "New Zealand"
+    ],
+    "settings": [],
+    "facets": {
+      "shape": [
+        {
+          "value": "Wide",
+          "evidence": "https://www.childrenslibrary.org/library/shape2.html"
+        }
+      ],
+      "format": [
+        {
+          "value": "Picture Books",
+          "evidence": "https://www.childrenslibrary.org/library/format1.html"
+        }
+      ],
+      "character": [
+        {
+          "value": "Real Animal Characters",
+          "evidence": "https://www.childrenslibrary.org/library/character2.html"
+        }
+      ],
+      "reality": [
+        {
+          "value": "Non-fiction",
+          "evidence": "https://www.childrenslibrary.org/library/fiction2.html"
+        }
+      ]
+    },
+    "source": "https://www.childrenslibrary.org/library/books/a/anzkapa_00200006/index.html",
+    "reader": "https://www.childrenslibrary.org/library/books/a/anzkapa_00200006/book/index.html",
+    "coverReference": "https://www.childrenslibrary.org/library/books/a/anzkapa_00200006/book/images/anzkapa_00200006-0001-thumb20-mini.jpg",
+    "pageCount": 12,
+    "reuse": "link-only",
+    "checkedOn": "2026-12-10"
+  },
+  {
+    "key": "bagcray_00200028",
+    "title": "Crayfishing with grandmother",
+    "alternativeTitles": [],
+    "originalTitle": null,
+    "contributors": [
+      {
+        "name": "Jill Bagnall",
+        "roles": [
+          "Author"
+        ]
+      },
+      {
+        "name": "Barbara Strathdee",
+        "roles": [
+          "Illustrator"
+        ]
+      },
+      {
+        "name": "Hapi Potae",
+        "roles": [
+          "Translator"
+        ]
+      }
+    ],
+    "languageLabels": [
+      "English",
+      "Maori"
+    ],
+    "languages": [
+      "en",
+      "mi"
+    ],
+    "summary": "Wira's family searches the shore for shellfish together.",
+    "publisher": "Collins",
+    "year": 1973,
+    "sourceDate": "1973",
+    "sourceIsbn": null,
+    "isbn13": null,
+    "publicationPlaces": [
+      "New Zealand"
+    ],
+    "settings": [],
+    "facets": {
+      "shape": [
+        {
+          "value": "Rectangle",
+          "evidence": "https://www.childrenslibrary.org/library/shape5.html"
+        }
+      ],
+      "format": [
+        {
+          "value": "Picture Books",
+          "evidence": "https://www.childrenslibrary.org/library/format1.html"
+        }
+      ],
+      "reality": [
+        {
+          "value": "Fiction",
+          "evidence": "https://www.childrenslibrary.org/library/fiction1.html"
+        }
+      ]
+    },
+    "source": "https://www.childrenslibrary.org/library/books/b/bagcray_00200028/index.html",
+    "reader": "https://www.childrenslibrary.org/library/books/b/bagcray_00200028/book/index.html",
+    "coverReference": "https://www.childrenslibrary.org/library/books/b/bagcray_00200028/book/images/bagcray_00200028-0001-thumb20-mini.jpg",
+    "pageCount": 40,
+    "reuse": "link-only",
+    "checkedOn": "2026-12-10"
+  },
+  {
+    "key": "bangoin_01060021",
+    "title": "Going home",
+    "alternativeTitles": [],
+    "originalTitle": null,
+    "contributors": [
+      {
+        "name": "Rukmini Banerji",
+        "roles": [
+          "Author"
+        ]
+      },
+      {
+        "name": "Santosh Pujari",
+        "roles": [
+          "Illustrator"
+        ]
+      },
+      {
+        "name": "Ketan Raut",
+        "roles": [
+          "Illustrator"
+        ]
+      },
+      {
+        "name": "Pratham Pustak Samuh",
+        "roles": [
+          "Translator"
+        ]
+      }
+    ],
+    "languageLabels": [
+      "Hindi"
+    ],
+    "languages": [
+      "hi"
+    ],
+    "summary": "A little girl is in a hurry to get home.",
+    "publisher": "Pratham Books",
+    "year": 2009,
+    "sourceDate": "2009",
+    "sourceIsbn": "81-8263-052-5",
+    "isbn13": "9788182630529",
+    "publicationPlaces": [
+      "India"
+    ],
+    "settings": [],
+    "facets": {
+      "shape": [
+        {
+          "value": "Wide",
+          "evidence": "https://www.childrenslibrary.org/library/shape2.html"
+        }
+      ],
+      "format": [
+        {
+          "value": "Picture Books",
+          "evidence": "https://www.childrenslibrary.org/library/format1.html"
+        }
+      ],
+      "reality": [
+        {
+          "value": "Fiction",
+          "evidence": "https://www.childrenslibrary.org/library/fiction1.html"
+        }
+      ]
+    },
+    "source": "https://www.childrenslibrary.org/library/books/b/bangoin_01060021/index.html",
+    "reader": "https://www.childrenslibrary.org/library/books/b/bangoin_01060021/book/index.html",
+    "coverReference": "https://www.childrenslibrary.org/library/books/b/bangoin_01060021/book/images/bangoin_01060021-0001-thumb20-mini.jpg",
+    "pageCount": 28,
+    "reuse": "link-only",
+    "checkedOn": "2026-12-10"
+  },
+  {
+    "key": "bangoin_01060025",
+    "title": "Going to buy a book",
+    "alternativeTitles": [],
+    "originalTitle": null,
+    "contributors": [
+      {
+        "name": "Rukmini Banerji",
+        "roles": [
+          "Author"
+        ]
+      },
+      {
+        "name": "Santosh Pujari",
+        "roles": [
+          "Illustrator"
+        ]
+      },
+      {
+        "name": "Pratham Books Team",
+        "roles": [
+          "Translator"
+        ]
+      }
+    ],
+    "languageLabels": [
+      "Hindi"
+    ],
+    "languages": [
+      "hi"
+    ],
+    "summary": "Two siblings visit a bookshop to choose what they will read.",
+    "publisher": "Pratham Books",
+    "year": 2010,
+    "sourceDate": "2010",
+    "sourceIsbn": "81-8263-049-5",
+    "isbn13": "9788182630499",
+    "publicationPlaces": [
+      "India"
+    ],
+    "settings": [],
+    "facets": {
+      "shape": [
+        {
+          "value": "Wide",
+          "evidence": "https://www.childrenslibrary.org/library/shape2.html"
+        }
+      ],
+      "format": [
+        {
+          "value": "Picture Books",
+          "evidence": "https://www.childrenslibrary.org/library/format1.html"
+        }
+      ],
+      "reality": [
+        {
+          "value": "Fiction",
+          "evidence": "https://www.childrenslibrary.org/library/fiction1.html"
+        }
+      ]
+    },
+    "source": "https://www.childrenslibrary.org/library/books/b/bangoin_01060025/index.html",
+    "reader": "https://www.childrenslibrary.org/library/books/b/bangoin_01060025/book/index.html",
+    "coverReference": "https://www.childrenslibrary.org/library/books/b/bangoin_01060025/book/images/bangoin_01060025-0001-thumb20-mini.jpg",
+    "pageCount": 24,
+    "reuse": "link-only",
+    "checkedOn": "2026-12-10"
+  },
+  {
+    "key": "bolhour_00900043",
+    "title": "25 дахь цаг",
+    "alternativeTitles": [],
+    "originalTitle": null,
+    "contributors": [
+      {
+        "name": "Bolomaa Baasansuren",
+        "roles": [
+          "Author",
+          "Illustrator"
+        ]
+      }
+    ],
+    "languageLabels": [
+      "Монгол"
+    ],
+    "languages": [
+      "mn"
+    ],
+    "summary": "Magic makes a twenty-fifth hour in the day for children who want to visit the world of stories.",
+    "publisher": "Адмон ХХК-д эхийг бэлтгэж, хэвлэв",
+    "year": 2003,
+    "sourceDate": "2003",
+    "sourceIsbn": "99929-0-1870-X",
+    "isbn13": null,
+    "publicationPlaces": [
+      "Mongolia"
+    ],
+    "settings": [],
+    "facets": {
+      "shape": [
+        {
+          "value": "Rectangle",
+          "evidence": "https://www.childrenslibrary.org/library/shape5.html"
+        }
+      ],
+      "format": [
+        {
+          "value": "Picture Books",
+          "evidence": "https://www.childrenslibrary.org/library/format1.html"
+        }
+      ],
+      "genre": [
+        {
+          "value": "Fantasy / Science Fiction",
+          "evidence": "https://www.childrenslibrary.org/library/genre3.html"
+        }
+      ],
+      "reality": [
+        {
+          "value": "Fiction",
+          "evidence": "https://www.childrenslibrary.org/library/fiction1.html"
+        }
+      ]
+    },
+    "source": "https://www.childrenslibrary.org/library/books/b/bolhour_00900043/index.html",
+    "reader": "https://www.childrenslibrary.org/library/books/b/bolhour_00900043/book/index.html",
+    "coverReference": "https://www.childrenslibrary.org/library/books/b/bolhour_00900043/book/images/bolhour_00900043-0001-thumb20-mini.jpg",
+    "pageCount": 24,
+    "reuse": "link-only",
+    "checkedOn": "2026-12-10"
+  },
+  {
+    "key": "brachri_00870663",
+    "title": "A Christmas dream",
+    "alternativeTitles": [],
+    "originalTitle": null,
+    "contributors": [
+      {
+        "name": "James T. Brady",
+        "roles": [
+          "Author"
+        ]
+      },
+      {
+        "name": "Edward S. Hall",
+        "roles": [
+          "Illustrator"
+        ]
+      }
+    ],
+    "languageLabels": [
+      "English"
+    ],
+    "languages": [
+      "en"
+    ],
+    "summary": "A Christmas Eve dream prompts the narrator to reflect on memory and mortality.",
+    "publisher": "D. Appleton & Co.",
+    "year": 1861,
+    "sourceDate": "1861",
+    "sourceIsbn": null,
+    "isbn13": null,
+    "publicationPlaces": [
+      "United States"
+    ],
+    "settings": [],
+    "facets": {},
+    "source": "https://www.childrenslibrary.org/library/books/b/brachri_00870663/index.html",
+    "reader": "https://www.childrenslibrary.org/library/books/b/brachri_00870663/book/index.html",
+    "coverReference": "https://www.childrenslibrary.org/library/books/b/brachri_00870663/book/images/brachri_00870663-0001-thumb20-mini.jpg",
+    "pageCount": 56,
+    "reuse": "link-only",
+    "checkedOn": "2026-12-10"
+  },
+  {
+    "key": "carapal_01040002",
+    "title": "Apalka",
+    "alternativeTitles": [],
+    "originalTitle": null,
+    "contributors": [
+      {
+        "name": "Ernesto Cardenal",
+        "roles": [
+          "Author"
+        ]
+      },
+      {
+        "name": "Augusto Silva",
+        "roles": [
+          "Illustrator"
+        ]
+      }
+    ],
+    "languageLabels": [
+      "Español"
+    ],
+    "languages": [
+      "es"
+    ],
+    "summary": "A Caribbean lagoon in Nicaragua holds a pirate treasure and a supernatural secret.",
+    "publisher": "Fondo Editorial Libros para Niños",
+    "year": 2008,
+    "sourceDate": "2008",
+    "sourceIsbn": "978-99924-67-13-8",
+    "isbn13": "9789992467138",
+    "publicationPlaces": [
+      "Nicaragua"
+    ],
+    "settings": [
+      "Nicaragua"
+    ],
+    "facets": {
+      "shape": [
+        {
+          "value": "Wide",
+          "evidence": "https://www.childrenslibrary.org/library/shape2.html"
+        }
+      ],
+      "format": [
+        {
+          "value": "Picture Books",
+          "evidence": "https://www.childrenslibrary.org/library/format1.html"
+        }
+      ],
+      "genre": [
+        {
+          "value": "Fairy Tales and Folk Tales",
+          "evidence": "https://www.childrenslibrary.org/library/genre6.html"
+        }
+      ],
+      "reality": [
+        {
+          "value": "Fiction",
+          "evidence": "https://www.childrenslibrary.org/library/fiction1.html"
+        }
+      ]
+    },
+    "source": "https://www.childrenslibrary.org/library/books/c/carapal_01040002/index.html",
+    "reader": "https://www.childrenslibrary.org/library/books/c/carapal_01040002/book/index.html",
+    "coverReference": "https://www.childrenslibrary.org/library/books/c/carapal_01040002/book/images/carapal_01040002-0001-thumb20-mini.jpg",
+    "pageCount": 36,
+    "reuse": "link-only",
+    "checkedOn": "2026-12-10"
+  },
+  {
+    "key": "chatell_01060090",
+    "title": "Colours",
+    "alternativeTitles": [],
+    "originalTitle": null,
+    "contributors": [
+      {
+        "name": "Rijuta Ghate",
+        "roles": [
+          "Illustrator"
+        ]
+      },
+      {
+        "name": "Pratham Books Team",
+        "roles": [
+          "Translator"
+        ]
+      },
+      {
+        "name": "Madhav Chavan",
+        "roles": [
+          "Author"
+        ]
+      }
+    ],
+    "languageLabels": [
+      "Hindi"
+    ],
+    "languages": [
+      "hi"
+    ],
+    "summary": "Questions invite readers to identify and talk about colours.",
+    "publisher": "Pratham Books",
+    "year": 2009,
+    "sourceDate": "2009",
+    "sourceIsbn": "81-8263-060-6",
+    "isbn13": "9788182630604",
+    "publicationPlaces": [
+      "India"
+    ],
+    "settings": [],
+    "facets": {},
+    "source": "https://www.childrenslibrary.org/library/books/c/chatell_01060090/index.html",
+    "reader": "https://www.childrenslibrary.org/library/books/c/chatell_01060090/book/index.html",
+    "coverReference": "https://www.childrenslibrary.org/library/books/c/chatell_01060090/book/images/chatell_01060090-0001-thumb20-mini.jpg",
+    "pageCount": 16,
+    "reuse": "link-only",
+    "checkedOn": "2026-12-10"
+  },
+  {
+    "key": "corcant_01040019",
+    "title": "Cantos del grillo",
+    "alternativeTitles": [],
+    "originalTitle": null,
+    "contributors": [
+      {
+        "name": "Oscar Corea",
+        "roles": [
+          "Author"
+        ]
+      },
+      {
+        "name": "Alicia Zamora",
+        "roles": [
+          "Illustrator"
+        ]
+      }
+    ],
+    "languageLabels": [
+      "Español"
+    ],
+    "languages": [
+      "es"
+    ],
+    "summary": "Household games, rainy days and garden animals fill this collection of poems.",
+    "publisher": "Fondo Editorial Libros para Niños",
+    "year": 2009,
+    "sourceDate": "2009",
+    "sourceIsbn": "978-99924-67-27-5",
+    "isbn13": "9789992467275",
+    "publicationPlaces": [
+      "Nicaragua"
+    ],
+    "settings": [],
+    "facets": {
+      "shape": [
+        {
+          "value": "Rectangle",
+          "evidence": "https://www.childrenslibrary.org/library/shape5.html"
+        }
+      ],
+      "genre": [
+        {
+          "value": "Poems / Songs / Rhymes",
+          "evidence": "https://www.childrenslibrary.org/library/genre7.html"
+        }
+      ],
+      "reality": [
+        {
+          "value": "Fiction",
+          "evidence": "https://www.childrenslibrary.org/library/fiction1.html"
+        }
+      ]
+    },
+    "source": "https://www.childrenslibrary.org/library/books/c/corcant_01040019/index.html",
+    "reader": "https://www.childrenslibrary.org/library/books/c/corcant_01040019/book/index.html",
+    "coverReference": "https://www.childrenslibrary.org/library/books/c/corcant_01040019/book/images/corcant_01040019-0001-thumb20-mini.jpg",
+    "pageCount": 28,
+    "reuse": "link-only",
+    "checkedOn": "2026-12-10"
+  },
+  {
+    "key": "darmarg_01040021",
+    "title": "A Margarita",
+    "alternativeTitles": [],
+    "originalTitle": null,
+    "contributors": [
+      {
+        "name": "Rubén Darío",
+        "roles": [
+          "Author"
+        ]
+      },
+      {
+        "name": "Alvaro Borrase F.",
+        "roles": [
+          "Illustrator"
+        ]
+      }
+    ],
+    "languageLabels": [
+      "Español"
+    ],
+    "languages": [
+      "es"
+    ],
+    "summary": "A princess wants a star for her brooch in the story told to Margarita.",
+    "publisher": "Fondo Editorial Libros para Niños",
+    "year": 2009,
+    "sourceDate": "2009",
+    "sourceIsbn": "978-99924-67-30-5",
+    "isbn13": "9789992467305",
+    "publicationPlaces": [
+      "Nicaragua"
+    ],
+    "settings": [],
+    "facets": {
+      "shape": [
+        {
+          "value": "Square",
+          "evidence": "https://www.childrenslibrary.org/library/shape1.html"
+        }
+      ],
+      "format": [
+        {
+          "value": "Picture Books",
+          "evidence": "https://www.childrenslibrary.org/library/format1.html"
+        }
+      ],
+      "genre": [
+        {
+          "value": "Poems / Songs / Rhymes",
+          "evidence": "https://www.childrenslibrary.org/library/genre7.html"
+        }
+      ],
+      "reality": [
+        {
+          "value": "Fiction",
+          "evidence": "https://www.childrenslibrary.org/library/fiction1.html"
+        }
+      ]
+    },
+    "source": "https://www.childrenslibrary.org/library/books/d/darmarg_01040021/index.html",
+    "reader": "https://www.childrenslibrary.org/library/books/d/darmarg_01040021/book/index.html",
+    "coverReference": "https://www.childrenslibrary.org/library/books/d/darmarg_01040021/book/images/darmarg_01040021-0001-thumb20-mini.jpg",
+    "pageCount": 36,
+    "reuse": "link-only",
+    "checkedOn": "2026-12-10"
+  },
+  {
+    "key": "dicchri_00150080",
+    "title": "A Christmas carol",
+    "alternativeTitles": [],
+    "originalTitle": null,
+    "contributors": [
+      {
+        "name": "Charles Dickens",
+        "roles": [
+          "Author"
+        ]
+      },
+      {
+        "name": "A. C. Michael",
+        "roles": [
+          "Illustrator"
+        ]
+      }
+    ],
+    "languageLabels": [
+      "English"
+    ],
+    "languages": [
+      "en"
+    ],
+    "summary": "Ghostly visitors confront Ebenezer Scrooge on Christmas Eve.",
+    "publisher": "Hodder and Stoughton",
+    "year": 1911,
+    "sourceDate": "[1911]",
+    "sourceIsbn": null,
+    "isbn13": null,
+    "publicationPlaces": [
+      "United States",
+      "United Kingdom"
+    ],
+    "settings": [],
+    "facets": {
+      "shape": [
+        {
+          "value": "Rectangle",
+          "evidence": "https://www.childrenslibrary.org/library/shape5.html"
+        }
+      ],
+      "format": [
+        {
+          "value": "Chapter Books",
+          "evidence": "https://www.childrenslibrary.org/library/format2.html"
+        }
+      ],
+      "character": [
+        {
+          "value": "Imaginary Creature Characters",
+          "evidence": "https://www.childrenslibrary.org/library/character1.html"
+        }
+      ],
+      "reality": [
+        {
+          "value": "Fiction",
+          "evidence": "https://www.childrenslibrary.org/library/fiction1.html"
+        }
+      ],
+      "genre": [
+        {
+          "value": "Classics",
+          "evidence": "https://www.childrenslibrary.org/library/books/d/dicchri_00150080/index.html"
+        }
+      ]
+    },
+    "source": "https://www.childrenslibrary.org/library/books/d/dicchri_00150080/index.html",
+    "reader": "https://www.childrenslibrary.org/library/books/d/dicchri_00150080/book/index.html",
+    "coverReference": "https://www.childrenslibrary.org/library/books/d/dicchri_00150080/book/images/dicchri_00150080-0001-thumb20-mini.jpg",
+    "pageCount": 152,
+    "reuse": "link-only",
+    "checkedOn": "2026-12-10"
+  },
+  {
+    "key": "gitonga_00460005",
+    "title": "Gitonga",
+    "alternativeTitles": [],
+    "originalTitle": null,
+    "contributors": [
+      {
+        "name": "Stano",
+        "roles": [
+          "Author",
+          "Illustrator"
+        ]
+      }
+    ],
+    "languageLabels": [
+      "Kiswahili"
+    ],
+    "languages": [
+      "sw"
+    ],
+    "summary": "A seller of miraa from Meru features in a series of comic adventures.",
+    "publisher": "Machapisho ya Sasa Sema",
+    "year": 1996,
+    "sourceDate": "1996",
+    "sourceIsbn": "9966-9609-1-0",
+    "isbn13": "9789966960917",
+    "publicationPlaces": [
+      "Kenya"
+    ],
+    "settings": [
+      "Kenya"
+    ],
+    "facets": {
+      "shape": [
+        {
+          "value": "Wide",
+          "evidence": "https://www.childrenslibrary.org/library/shape2.html"
+        }
+      ],
+      "format": [
+        {
+          "value": "Comic Books",
+          "evidence": "https://www.childrenslibrary.org/library/format4.html"
+        }
+      ],
+      "genre": [
+        {
+          "value": "Action / Adventure",
+          "evidence": "https://www.childrenslibrary.org/library/genre1.html"
+        },
+        {
+          "value": "Funny / Humorous",
+          "evidence": "https://www.childrenslibrary.org/library/genre5.html"
+        }
+      ],
+      "reality": [
+        {
+          "value": "Fiction",
+          "evidence": "https://www.childrenslibrary.org/library/fiction1.html"
+        }
+      ]
+    },
+    "source": "https://www.childrenslibrary.org/library/books/g/gitonga_00460005/index.html",
+    "reader": "https://www.childrenslibrary.org/library/books/g/gitonga_00460005/book/index.html",
+    "coverReference": "https://www.childrenslibrary.org/library/books/g/gitonga_00460005/book/images/gitonga_00460005-0001-thumb20-mini.jpg",
+    "pageCount": 36,
+    "reuse": "link-only",
+    "checkedOn": "2026-12-10"
+  },
+  {
+    "key": "hosdrop_00500350",
+    "title": "A drop of elephant",
+    "alternativeTitles": [],
+    "originalTitle": null,
+    "contributors": [
+      {
+        "name": "علی مفاخری",
+        "roles": [
+          "Illustrator"
+        ]
+      },
+      {
+        "name": "Mohammad Hasan Hoseini",
+        "roles": [
+          "Author"
+        ]
+      }
+    ],
+    "languageLabels": [
+      "Persian / Farsi"
+    ],
+    "languages": [
+      "fa"
+    ],
+    "summary": "A tiny elephant arrives with the rain and helps those it meets before the wind returns.",
+    "publisher": "Shabaviz Publishing Company",
+    "year": null,
+    "sourceDate": "1390",
+    "sourceIsbn": "978-964-505-177-6",
+    "isbn13": "9789645051776",
+    "publicationPlaces": [
+      "Iran"
+    ],
+    "settings": [],
+    "facets": {
+      "genre": [
+        {
+          "value": "Poetry / Rhyming Books / Songs",
+          "evidence": "https://www.childrenslibrary.org/library/books/h/hosdrop_00500350/index.html"
+        }
+      ],
+      "reality": [
+        {
+          "value": "Fiction",
+          "evidence": "https://www.childrenslibrary.org/library/books/h/hosdrop_00500350/index.html"
+        }
+      ]
+    },
+    "source": "https://www.childrenslibrary.org/library/books/h/hosdrop_00500350/index.html",
+    "reader": "https://www.childrenslibrary.org/library/books/h/hosdrop_00500350/book/index.html",
+    "coverReference": "https://www.childrenslibrary.org/library/books/h/hosdrop_00500350/book/images/hosdrop_00500350-0001-thumb20-mini.jpg",
+    "pageCount": 36,
+    "reuse": "link-only",
+    "checkedOn": "2026-12-10"
+  },
+  {
+    "key": "isaatan_00510036",
+    "title": "Ataniel, el último dragón volador",
+    "alternativeTitles": [],
+    "originalTitle": null,
+    "contributors": [
+      {
+        "name": "Martha Isarra",
+        "roles": [
+          "Author"
+        ]
+      },
+      {
+        "name": "Asociación Profesional de Investigación en Ciencias Sociales (APICS)",
+        "roles": [
+          "Illustrator"
+        ]
+      }
+    ],
+    "languageLabels": [
+      "Español"
+    ],
+    "languages": [
+      "es"
+    ],
+    "summary": "Four stories use encounters with animals to pose moral questions.",
+    "publisher": "Editorial San Marcos",
+    "year": 1999,
+    "sourceDate": "1999",
+    "sourceIsbn": null,
+    "isbn13": null,
+    "publicationPlaces": [
+      "Peru"
+    ],
+    "settings": [],
+    "facets": {
+      "shape": [
+        {
+          "value": "Rectangle",
+          "evidence": "https://www.childrenslibrary.org/library/shape5.html"
+        }
+      ],
+      "format": [
+        {
+          "value": "Short Story",
+          "evidence": "https://www.childrenslibrary.org/library/format5.html"
+        }
+      ],
+      "genre": [
+        {
+          "value": "Fantasy / Science Fiction",
+          "evidence": "https://www.childrenslibrary.org/library/genre3.html"
+        },
+        {
+          "value": "Short Story Collections",
+          "evidence": "https://www.childrenslibrary.org/library/genre9.html"
+        }
+      ],
+      "character": [
+        {
+          "value": "Imaginary Creature Characters",
+          "evidence": "https://www.childrenslibrary.org/library/character1.html"
+        },
+        {
+          "value": "Real Animal Characters",
+          "evidence": "https://www.childrenslibrary.org/library/character2.html"
+        }
+      ],
+      "reality": [
+        {
+          "value": "Fiction",
+          "evidence": "https://www.childrenslibrary.org/library/fiction1.html"
+        }
+      ]
+    },
+    "source": "https://www.childrenslibrary.org/library/books/i/isaatan_00510036/index.html",
+    "reader": "https://www.childrenslibrary.org/library/books/i/isaatan_00510036/book/index.html",
+    "coverReference": "https://www.childrenslibrary.org/library/books/i/isaatan_00510036/book/images/isaatan_00510036-0001-thumb20-mini.jpg",
+    "pageCount": 100,
+    "reuse": "link-only",
+    "checkedOn": "2026-12-10"
+  },
+  {
+    "key": "ivnwhtp_00330001",
+    "title": "Белый пудель",
+    "alternativeTitles": [],
+    "originalTitle": null,
+    "contributors": [
+      {
+        "name": "Александр Иванович Куприн",
+        "roles": [
+          "Author"
+        ]
+      },
+      {
+        "name": "Покровская",
+        "roles": [
+          "Illustrator"
+        ]
+      }
+    ],
+    "languageLabels": [
+      "Русский"
+    ],
+    "languages": [
+      "ru"
+    ],
+    "summary": "A travelling organ player and a young acrobat face a wealthy family's demand for their performing dog.",
+    "publisher": "Август",
+    "year": 2000,
+    "sourceDate": "2000",
+    "sourceIsbn": "5-93589-001-1",
+    "isbn13": "9785935890018",
+    "publicationPlaces": [
+      "Russia"
+    ],
+    "settings": [],
+    "facets": {
+      "shape": [
+        {
+          "value": "Rectangle",
+          "evidence": "https://www.childrenslibrary.org/library/shape5.html"
+        }
+      ],
+      "format": [
+        {
+          "value": "Picture Books",
+          "evidence": "https://www.childrenslibrary.org/library/format1.html"
+        }
+      ],
+      "genre": [
+        {
+          "value": "Action / Adventure",
+          "evidence": "https://www.childrenslibrary.org/library/genre1.html"
+        }
+      ],
+      "character": [
+        {
+          "value": "Real Animal Characters",
+          "evidence": "https://www.childrenslibrary.org/library/character2.html"
+        }
+      ],
+      "reality": [
+        {
+          "value": "Fiction",
+          "evidence": "https://www.childrenslibrary.org/library/fiction1.html"
+        }
+      ]
+    },
+    "source": "https://www.childrenslibrary.org/library/books/i/ivnwhtp_00330001/index.html",
+    "reader": "https://www.childrenslibrary.org/library/books/i/ivnwhtp_00330001/book/index.html",
+    "coverReference": "https://www.childrenslibrary.org/library/books/i/ivnwhtp_00330001/book/images/ivnwhtp_00330001-0001-thumb20-mini.jpg",
+    "pageCount": 70,
+    "reuse": "link-only",
+    "checkedOn": "2026-12-10"
+  },
+  {
+    "key": "kibofuc_00460015",
+    "title": "Kibofu cha ajabu",
+    "alternativeTitles": [],
+    "originalTitle": null,
+    "contributors": [
+      {
+        "name": "Ruth Wairimu Karani",
+        "roles": [
+          "Author"
+        ]
+      }
+    ],
+    "languageLabels": [
+      "Kiswahili"
+    ],
+    "languages": [
+      "sw"
+    ],
+    "summary": "A birthday balloon lifts a girl over Kenya, bringing elephants and monkeys into view.",
+    "publisher": "Machapisho ya Sasa Sema",
+    "year": 2001,
+    "sourceDate": "2001",
+    "sourceIsbn": "9966-951-15-6",
+    "isbn13": "9789966951151",
+    "publicationPlaces": [
+      "Kenya"
+    ],
+    "settings": [
+      "Kenya"
+    ],
+    "facets": {
+      "shape": [
+        {
+          "value": "Rectangle",
+          "evidence": "https://www.childrenslibrary.org/library/shape5.html"
+        }
+      ],
+      "format": [
+        {
+          "value": "Picture Books",
+          "evidence": "https://www.childrenslibrary.org/library/format1.html"
+        }
+      ],
+      "genre": [
+        {
+          "value": "Action / Adventure",
+          "evidence": "https://www.childrenslibrary.org/library/genre1.html"
+        }
+      ],
+      "character": [
+        {
+          "value": "Real Animal Characters",
+          "evidence": "https://www.childrenslibrary.org/library/character2.html"
+        }
+      ],
+      "reality": [
+        {
+          "value": "Fiction",
+          "evidence": "https://www.childrenslibrary.org/library/fiction1.html"
+        }
+      ]
+    },
+    "source": "https://www.childrenslibrary.org/library/books/k/kibofuc_00460015/index.html",
+    "reader": "https://www.childrenslibrary.org/library/books/k/kibofuc_00460015/book/index.html",
+    "coverReference": "https://www.childrenslibrary.org/library/books/k/kibofuc_00460015/book/images/kibofuc_00460015-0001-thumb20-mini.jpg",
+    "pageCount": 36,
+    "reuse": "link-only",
+    "checkedOn": "2026-12-10"
+  },
+  {
+    "key": "kotmyan_00500359",
+    "title": "My ant",
+    "alternativeTitles": [],
+    "originalTitle": null,
+    "contributors": [
+      {
+        "name": "سرور کتوبی",
+        "roles": [
+          "Author"
+        ]
+      },
+      {
+        "name": "Saedeh Sabetniya",
+        "roles": [
+          "Illustrator"
+        ]
+      }
+    ],
+    "languageLabels": [
+      "Persian / Farsi"
+    ],
+    "languages": [
+      "fa"
+    ],
+    "summary": "A child tries to care for a tiny ant with a stomachache.",
+    "publisher": "Shabaviz Publishing Company",
+    "year": null,
+    "sourceDate": "1390",
+    "sourceIsbn": "978-964-505-342-8",
+    "isbn13": "9789645053428",
+    "publicationPlaces": [
+      "Iran"
+    ],
+    "settings": [],
+    "facets": {
+      "reality": [
+        {
+          "value": "Fiction",
+          "evidence": "https://www.childrenslibrary.org/library/books/k/kotmyan_00500359/index.html"
+        }
+      ]
+    },
+    "source": "https://www.childrenslibrary.org/library/books/k/kotmyan_00500359/index.html",
+    "reader": "https://www.childrenslibrary.org/library/books/k/kotmyan_00500359/book/index.html",
+    "coverReference": "https://www.childrenslibrary.org/library/books/k/kotmyan_00500359/book/images/kotmyan_00500359-0001-thumb20-mini.jpg",
+    "pageCount": 24,
+    "reuse": "link-only",
+    "checkedOn": "2026-12-10"
+  },
+  {
+    "key": "lovbajk_00040019",
+    "title": "Bajka o Sigismundi i Krpimiru",
+    "alternativeTitles": [],
+    "originalTitle": null,
+    "contributors": [
+      {
+        "name": "Sanja Lovrenčić",
+        "roles": [
+          "Author"
+        ]
+      },
+      {
+        "name": "Pika Vončina",
+        "roles": [
+          "Illustrator"
+        ]
+      }
+    ],
+    "languageLabels": [
+      "hrvatski"
+    ],
+    "languages": [
+      "hr"
+    ],
+    "summary": "Two kings hope to marry Sigismunda, whose heart belongs to a baker's apprentice.",
+    "publisher": "Autorska Kuća",
+    "year": 2004,
+    "sourceDate": "2004",
+    "sourceIsbn": "953-99400-5-2",
+    "isbn13": "9789539940056",
+    "publicationPlaces": [
+      "Croatia"
+    ],
+    "settings": [],
+    "facets": {
+      "shape": [
+        {
+          "value": "Wide",
+          "evidence": "https://www.childrenslibrary.org/library/shape2.html"
+        }
+      ],
+      "format": [
+        {
+          "value": "Picture Books",
+          "evidence": "https://www.childrenslibrary.org/library/format1.html"
+        }
+      ],
+      "genre": [
+        {
+          "value": "Fairy Tales and Folk Tales",
+          "evidence": "https://www.childrenslibrary.org/library/genre6.html"
+        }
+      ],
+      "reality": [
+        {
+          "value": "Fiction",
+          "evidence": "https://www.childrenslibrary.org/library/fiction1.html"
+        }
+      ]
+    },
+    "source": "https://www.childrenslibrary.org/library/books/l/lovbajk_00040019/index.html",
+    "reader": "https://www.childrenslibrary.org/library/books/l/lovbajk_00040019/book/index.html",
+    "coverReference": "https://www.childrenslibrary.org/library/books/l/lovbajk_00040019/book/images/lovbajk_00040019-0001-thumb20-mini.jpg",
+    "pageCount": 48,
+    "reuse": "link-only",
+    "checkedOn": "2026-12-10"
+  },
+  {
+    "key": "lvvlitt_00330002",
+    "title": "Фонарик",
+    "alternativeTitles": [],
+    "originalTitle": null,
+    "contributors": [
+      {
+        "name": "Агния Львовна Барто",
+        "roles": [
+          "Author"
+        ]
+      },
+      {
+        "name": "Юрий Александрович Молоканов",
+        "roles": [
+          "Illustrator"
+        ]
+      }
+    ],
+    "languageLabels": [
+      "Русский"
+    ],
+    "languages": [
+      "ru"
+    ],
+    "summary": "Children's poems bring toy animals, a toy truck and imaginary adventures together.",
+    "publisher": "Мурзилка",
+    "year": 1996,
+    "sourceDate": "1996",
+    "sourceIsbn": "5-7735-0007-8",
+    "isbn13": "9785773500070",
+    "publicationPlaces": [
+      "Russia"
+    ],
+    "settings": [],
+    "facets": {
+      "shape": [
+        {
+          "value": "Rectangle",
+          "evidence": "https://www.childrenslibrary.org/library/shape5.html"
+        }
+      ],
+      "format": [
+        {
+          "value": "Picture Books",
+          "evidence": "https://www.childrenslibrary.org/library/format1.html"
+        }
+      ],
+      "genre": [
+        {
+          "value": "Poems / Songs / Rhymes",
+          "evidence": "https://www.childrenslibrary.org/library/genre7.html"
+        }
+      ],
+      "reality": [
+        {
+          "value": "Fiction",
+          "evidence": "https://www.childrenslibrary.org/library/fiction1.html"
+        }
+      ]
+    },
+    "source": "https://www.childrenslibrary.org/library/books/l/lvvlitt_00330002/index.html",
+    "reader": "https://www.childrenslibrary.org/library/books/l/lvvlitt_00330002/book/index.html",
+    "coverReference": "https://www.childrenslibrary.org/library/books/l/lvvlitt_00330002/book/images/lvvlitt_00330002-0001-thumb20-mini.jpg",
+    "pageCount": 36,
+    "reuse": "link-only",
+    "checkedOn": "2026-12-10"
+  },
+  {
+    "key": "marlafa_00510009",
+    "title": "La fábula quechua",
+    "alternativeTitles": [],
+    "originalTitle": null,
+    "contributors": [
+      {
+        "name": "Reynaldo Martínez Parra",
+        "roles": [
+          "Author"
+        ]
+      },
+      {
+        "name": "Juan Polo Martínez",
+        "roles": [
+          "Illustrator"
+        ]
+      }
+    ],
+    "languageLabels": [
+      "Español",
+      "Quechua"
+    ],
+    "languages": [
+      "es",
+      "qu"
+    ],
+    "summary": "Animal fables recount conversations and conflicts passed on through Quechua oral storytelling.",
+    "publisher": "Editorial San Marcos",
+    "year": 1999,
+    "sourceDate": "1999",
+    "sourceIsbn": null,
+    "isbn13": null,
+    "publicationPlaces": [
+      "Peru"
+    ],
+    "settings": [],
+    "facets": {
+      "shape": [
+        {
+          "value": "Rectangle",
+          "evidence": "https://www.childrenslibrary.org/library/shape5.html"
+        }
+      ],
+      "format": [
+        {
+          "value": "Chapter Books",
+          "evidence": "https://www.childrenslibrary.org/library/format2.html"
+        }
+      ],
+      "genre": [
+        {
+          "value": "Fairy Tales and Folk Tales",
+          "evidence": "https://www.childrenslibrary.org/library/genre6.html"
+        },
+        {
+          "value": "Poems / Songs / Rhymes",
+          "evidence": "https://www.childrenslibrary.org/library/genre7.html"
+        },
+        {
+          "value": "Short Story Collections",
+          "evidence": "https://www.childrenslibrary.org/library/genre9.html"
+        }
+      ],
+      "character": [
+        {
+          "value": "Real Animal Characters",
+          "evidence": "https://www.childrenslibrary.org/library/character2.html"
+        }
+      ],
+      "reality": [
+        {
+          "value": "Fiction",
+          "evidence": "https://www.childrenslibrary.org/library/fiction1.html"
+        }
+      ]
+    },
+    "source": "https://www.childrenslibrary.org/library/books/m/marlafa_00510009/index.html",
+    "reader": "https://www.childrenslibrary.org/library/books/m/marlafa_00510009/book/index.html",
+    "coverReference": "https://www.childrenslibrary.org/library/books/m/marlafa_00510009/book/images/marlafa_00510009-0001-thumb20-mini.jpg",
+    "pageCount": 208,
+    "reuse": "link-only",
+    "checkedOn": "2026-12-10"
+  },
+  {
+    "key": "maymund_00510055",
+    "title": "El mundo de Santiago",
+    "alternativeTitles": [],
+    "originalTitle": null,
+    "contributors": [
+      {
+        "name": "Ana Mayer",
+        "roles": [
+          "Author",
+          "Illustrator"
+        ]
+      },
+      {
+        "name": "Lilly de Cueto",
+        "roles": [
+          "Prologuiste"
+        ]
+      },
+      {
+        "name": "Alina Cavero de Galdo",
+        "roles": [
+          "Translator"
+        ]
+      },
+      {
+        "name": "Esther Zumbühl",
+        "roles": [
+          "Illustrator"
+        ]
+      }
+    ],
+    "languageLabels": [
+      "Español",
+      "Quechua"
+    ],
+    "languages": [
+      "es",
+      "qu"
+    ],
+    "summary": "Santiago's account of school, family and festivals introduces daily life in the Peruvian Andes.",
+    "publisher": "Centro de Documentación e Información de Literatura Infantil",
+    "year": 2002,
+    "sourceDate": "2002",
+    "sourceIsbn": null,
+    "isbn13": null,
+    "publicationPlaces": [
+      "Peru"
+    ],
+    "settings": [
+      "Peru"
+    ],
+    "facets": {
+      "shape": [
+        {
+          "value": "Square",
+          "evidence": "https://www.childrenslibrary.org/library/shape1.html"
+        }
+      ],
+      "format": [
+        {
+          "value": "Picture Books",
+          "evidence": "https://www.childrenslibrary.org/library/format1.html"
+        }
+      ],
+      "reality": [
+        {
+          "value": "Fiction",
+          "evidence": "https://www.childrenslibrary.org/library/fiction1.html"
+        }
+      ],
+      "genre": [
+        {
+          "value": "Action Adventure",
+          "evidence": "https://www.childrenslibrary.org/library/books/m/maymund_00510055/index.html"
+        }
+      ]
+    },
+    "source": "https://www.childrenslibrary.org/library/books/m/maymund_00510055/index.html",
+    "reader": "https://www.childrenslibrary.org/library/books/m/maymund_00510055/book/index.html",
+    "coverReference": "https://www.childrenslibrary.org/library/books/m/maymund_00510055/book/images/maymund_00510055-0001-thumb20-mini.jpg",
+    "pageCount": 52,
+    "reuse": "link-only",
+    "checkedOn": "2026-12-10"
+  },
+  {
+    "key": "nlskttn_00140002",
+    "title": "Ko te Tua i a Aiani 'ē te Tūpāpaku Pia Māori",
+    "alternativeTitles": [],
+    "originalTitle": null,
+    "contributors": [
+      {
+        "name": "Lino Nelisi",
+        "roles": [
+          "Author"
+        ]
+      },
+      {
+        "name": "Falcon Halo",
+        "roles": [
+          "Illustrator"
+        ]
+      }
+    ],
+    "languageLabels": [
+      "Rarotongan"
+    ],
+    "languages": [
+      "rar"
+    ],
+    "summary": null,
+    "publisher": "Te Pou Taki Korero",
+    "year": 1994,
+    "sourceDate": "1994",
+    "sourceIsbn": "0 478 05707 5",
+    "isbn13": "9780478057072",
+    "publicationPlaces": [
+      "New Zealand"
+    ],
+    "settings": [],
+    "facets": {
+      "shape": [
+        {
+          "value": "Rectangle",
+          "evidence": "https://www.childrenslibrary.org/library/shape5.html"
+        }
+      ],
+      "format": [
+        {
+          "value": "Picture Books",
+          "evidence": "https://www.childrenslibrary.org/library/format1.html"
+        }
+      ],
+      "reality": [
+        {
+          "value": "Fiction",
+          "evidence": "https://www.childrenslibrary.org/library/fiction1.html"
+        }
+      ]
+    },
+    "source": "https://www.childrenslibrary.org/library/books/n/nlskttn_00140002/index.html",
+    "reader": "https://www.childrenslibrary.org/library/books/n/nlskttn_00140002/book/index.html",
+    "coverReference": "https://www.childrenslibrary.org/library/books/n/nlskttn_00140002/book/images/nlskttn_00140002-0001-thumb20-mini.jpg",
+    "pageCount": 16,
+    "reuse": "link-only",
+    "checkedOn": "2026-12-10"
+  },
+  {
+    "key": "nlsttrs_00270003",
+    "title": "Te taro a Sione",
+    "alternativeTitles": [],
+    "originalTitle": null,
+    "contributors": [
+      {
+        "name": "Lino Nelisi",
+        "roles": [
+          "Author"
+        ]
+      },
+      {
+        "name": "Elspeth Williamson",
+        "roles": [
+          "Illustrator"
+        ]
+      }
+    ],
+    "languageLabels": [
+      "Māori"
+    ],
+    "languages": [
+      "mi"
+    ],
+    "summary": "Sione tries to pull an enormous taro out of his garden.",
+    "publisher": "Ashton Scholastic",
+    "year": 1992,
+    "sourceDate": "1992",
+    "sourceIsbn": "1-86943-176-6",
+    "isbn13": "9781869431761",
+    "publicationPlaces": [
+      "New Zealand"
+    ],
+    "settings": [],
+    "facets": {
+      "shape": [
+        {
+          "value": "Rectangle",
+          "evidence": "https://www.childrenslibrary.org/library/shape5.html"
+        }
+      ],
+      "format": [
+        {
+          "value": "Picture Books",
+          "evidence": "https://www.childrenslibrary.org/library/format1.html"
+        }
+      ],
+      "character": [
+        {
+          "value": "Real Animal Characters",
+          "evidence": "https://www.childrenslibrary.org/library/character2.html"
+        }
+      ],
+      "reality": [
+        {
+          "value": "Fiction",
+          "evidence": "https://www.childrenslibrary.org/library/fiction1.html"
+        }
+      ]
+    },
+    "source": "https://www.childrenslibrary.org/library/books/n/nlsttrs_00270003/index.html",
+    "reader": "https://www.childrenslibrary.org/library/books/n/nlsttrs_00270003/book/index.html",
+    "coverReference": "https://www.childrenslibrary.org/library/books/n/nlsttrs_00270003/book/images/nlsttrs_00270003-0001-thumb20-mini.jpg",
+    "pageCount": 20,
+    "reuse": "link-only",
+    "checkedOn": "2026-12-10"
+  },
+  {
+    "key": "nyafrom_00900033",
+    "title": "А-Я анхны алхам",
+    "alternativeTitles": [],
+    "originalTitle": null,
+    "contributors": [
+      {
+        "name": "З. Нямцэрэн",
+        "roles": [
+          "Author"
+        ]
+      }
+    ],
+    "languageLabels": [
+      "Монгол"
+    ],
+    "languages": [
+      "mn"
+    ],
+    "summary": "An introduction to letters pairs the alphabet with animals and plants.",
+    "publisher": "Сэлэнгэпресс ХХК",
+    "year": 2007,
+    "sourceDate": "2007",
+    "sourceIsbn": "978-99929-70-10-3",
+    "isbn13": null,
+    "publicationPlaces": [
+      "Mongolia"
+    ],
+    "settings": [],
+    "facets": {
+      "shape": [
+        {
+          "value": "Rectangle",
+          "evidence": "https://www.childrenslibrary.org/library/shape5.html"
+        }
+      ],
+      "reality": [
+        {
+          "value": "Non-fiction",
+          "evidence": "https://www.childrenslibrary.org/library/fiction2.html"
+        }
+      ]
+    },
+    "source": "https://www.childrenslibrary.org/library/books/n/nyafrom_00900033/index.html",
+    "reader": "https://www.childrenslibrary.org/library/books/n/nyafrom_00900033/book/index.html",
+    "coverReference": "https://www.childrenslibrary.org/library/books/n/nyafrom_00900033/book/images/nyafrom_00900033-0001-thumb20-mini.jpg",
+    "pageCount": 24,
+    "reuse": "link-only",
+    "checkedOn": "2026-12-10"
+  },
+  {
+    "key": "osakonc_01140002",
+    "title": "昆虫たちの国",
+    "alternativeTitles": [],
+    "originalTitle": null,
+    "contributors": [
+      {
+        "name": "小山内龍",
+        "roles": [
+          "Author",
+          "Illustrator"
+        ]
+      }
+    ],
+    "languageLabels": [
+      "日本語"
+    ],
+    "languages": [
+      "ja"
+    ],
+    "summary": "Insects take on human personalities in stories about their habits.",
+    "publisher": "組合書店",
+    "year": null,
+    "sourceDate": "昭和23年",
+    "sourceIsbn": null,
+    "isbn13": null,
+    "publicationPlaces": [
+      "Japan"
+    ],
+    "settings": [],
+    "facets": {
+      "shape": [
+        {
+          "value": "Rectangle",
+          "evidence": "https://www.childrenslibrary.org/library/shape5.html"
+        }
+      ],
+      "format": [
+        {
+          "value": "Short Story",
+          "evidence": "https://www.childrenslibrary.org/library/format5.html"
+        }
+      ],
+      "genre": [
+        {
+          "value": "Funny / Humorous",
+          "evidence": "https://www.childrenslibrary.org/library/genre5.html"
+        },
+        {
+          "value": "Short Story Collections",
+          "evidence": "https://www.childrenslibrary.org/library/genre9.html"
+        }
+      ],
+      "reality": [
+        {
+          "value": "Fiction",
+          "evidence": "https://www.childrenslibrary.org/library/fiction1.html"
+        }
+      ]
+    },
+    "source": "https://www.childrenslibrary.org/library/books/o/osakonc_01140002/index.html",
+    "reader": "https://www.childrenslibrary.org/library/books/o/osakonc_01140002/book/index.html",
+    "coverReference": "https://www.childrenslibrary.org/library/books/o/osakonc_01140002/book/images/osakonc_01140002-0001-thumb20-mini.jpg",
+    "pageCount": 142,
+    "reuse": "link-only",
+    "checkedOn": "2026-12-10"
+  },
+  {
+    "key": "pebcuen_00510056",
+    "title": "Cuentos de Huaralín",
+    "alternativeTitles": [],
+    "originalTitle": null,
+    "contributors": [
+      {
+        "name": "Fernando Pebe",
+        "roles": [
+          "Author"
+        ]
+      },
+      {
+        "name": "Giselle Beck",
+        "roles": [
+          "Illustrator"
+        ]
+      },
+      {
+        "name": "Carmen Checa de Silva",
+        "roles": [
+          "Prologuiste"
+        ]
+      }
+    ],
+    "languageLabels": [
+      "Español"
+    ],
+    "languages": [
+      "es"
+    ],
+    "summary": "A sprite named Huaralín intervenes in the lives of children and their elders.",
+    "publisher": "Centro de Documentación e Información de Literatura Infantil",
+    "year": 2004,
+    "sourceDate": "2004",
+    "sourceIsbn": null,
+    "isbn13": null,
+    "publicationPlaces": [
+      "Peru"
+    ],
+    "settings": [],
+    "facets": {
+      "shape": [
+        {
+          "value": "Square",
+          "evidence": "https://www.childrenslibrary.org/library/shape1.html"
+        }
+      ],
+      "format": [
+        {
+          "value": "Short Story",
+          "evidence": "https://www.childrenslibrary.org/library/format5.html"
+        }
+      ],
+      "genre": [
+        {
+          "value": "Fairy Tales and Folk Tales",
+          "evidence": "https://www.childrenslibrary.org/library/genre6.html"
+        },
+        {
+          "value": "Short Story Collections",
+          "evidence": "https://www.childrenslibrary.org/library/genre9.html"
+        }
+      ],
+      "character": [
+        {
+          "value": "Imaginary Creature Characters",
+          "evidence": "https://www.childrenslibrary.org/library/character1.html"
+        }
+      ],
+      "reality": [
+        {
+          "value": "Fiction",
+          "evidence": "https://www.childrenslibrary.org/library/fiction1.html"
+        }
+      ]
+    },
+    "source": "https://www.childrenslibrary.org/library/books/p/pebcuen_00510056/index.html",
+    "reader": "https://www.childrenslibrary.org/library/books/p/pebcuen_00510056/book/index.html",
+    "coverReference": "https://www.childrenslibrary.org/library/books/p/pebcuen_00510056/book/images/pebcuen_00510056-0001-thumb20-mini.jpg",
+    "pageCount": 48,
+    "reuse": "link-only",
+    "checkedOn": "2026-12-10"
+  },
+  {
+    "key": "rivanga_00370015",
+    "title": "Ang alamat ng ampalaya = The legend of the bitter gourd",
+    "alternativeTitles": [
+      "Ang alamat ng ampalaya",
+      "The legend of the bitter gourd"
+    ],
+    "originalTitle": null,
+    "contributors": [
+      {
+        "name": "Augie Rivera",
+        "roles": [
+          "Author"
+        ]
+      }
+    ],
+    "languageLabels": [
+      "Filipino / Tagalog",
+      "English"
+    ],
+    "languages": [
+      "tl",
+      "en"
+    ],
+    "summary": "A bitter gourd envies the colours and flavours of its vegetable neighbours.",
+    "publisher": "Adarna House, Inc.",
+    "year": 2003,
+    "sourceDate": "2003",
+    "sourceIsbn": "971-508-018-9",
+    "isbn13": "9789715080187",
+    "publicationPlaces": [
+      "Philippines"
+    ],
+    "settings": [],
+    "facets": {
+      "shape": [
+        {
+          "value": "Rectangle",
+          "evidence": "https://www.childrenslibrary.org/library/shape5.html"
+        }
+      ],
+      "format": [
+        {
+          "value": "Picture Books",
+          "evidence": "https://www.childrenslibrary.org/library/format1.html"
+        }
+      ],
+      "genre": [
+        {
+          "value": "Fairy Tales and Folk Tales",
+          "evidence": "https://www.childrenslibrary.org/library/genre6.html"
+        },
+        {
+          "value": "Award Winning",
+          "evidence": "https://www.childrenslibrary.org/library/genre10.html"
+        }
+      ],
+      "character": [
+        {
+          "value": "Imaginary Creature Characters",
+          "evidence": "https://www.childrenslibrary.org/library/character1.html"
+        }
+      ],
+      "reality": [
+        {
+          "value": "Fiction",
+          "evidence": "https://www.childrenslibrary.org/library/fiction1.html"
+        }
+      ]
+    },
+    "source": "https://www.childrenslibrary.org/library/books/r/rivanga_00370015/index.html",
+    "reader": "https://www.childrenslibrary.org/library/books/r/rivanga_00370015/book/index.html",
+    "coverReference": "https://www.childrenslibrary.org/library/books/r/rivanga_00370015/book/images/rivanga_00370015-0001-thumb20-mini.jpg",
+    "pageCount": 36,
+    "reuse": "link-only",
+    "checkedOn": "2026-12-10"
+  },
+  {
+    "key": "sancuan_00160020",
+    "title": "Cuando el desierto canta",
+    "alternativeTitles": [],
+    "originalTitle": null,
+    "contributors": [
+      {
+        "name": "Liliana Santirso",
+        "roles": [
+          "Author"
+        ]
+      }
+    ],
+    "languageLabels": [
+      "Español"
+    ],
+    "languages": [
+      "es"
+    ],
+    "summary": "A discovery awaits a nine-year-old boy growing up in the desert.",
+    "publisher": "Editorial Amaquemecan, S.A. de C.V.",
+    "year": 1987,
+    "sourceDate": "1987",
+    "sourceIsbn": "968-7205-00-8",
+    "isbn13": "9789687205007",
+    "publicationPlaces": [
+      "Mexico"
+    ],
+    "settings": [],
+    "facets": {
+      "shape": [
+        {
+          "value": "Rectangle",
+          "evidence": "https://www.childrenslibrary.org/library/shape5.html"
+        }
+      ],
+      "format": [
+        {
+          "value": "Series",
+          "evidence": "https://www.childrenslibrary.org/library/format3.html"
+        },
+        {
+          "value": "Short Story",
+          "evidence": "https://www.childrenslibrary.org/library/format5.html"
+        }
+      ],
+      "genre": [
+        {
+          "value": "Action / Adventure",
+          "evidence": "https://www.childrenslibrary.org/library/genre1.html"
+        },
+        {
+          "value": "Mystery",
+          "evidence": "https://www.childrenslibrary.org/library/genre2.html"
+        },
+        {
+          "value": "Award Winning",
+          "evidence": "https://www.childrenslibrary.org/library/genre10.html"
+        }
+      ],
+      "reality": [
+        {
+          "value": "Fiction",
+          "evidence": "https://www.childrenslibrary.org/library/fiction1.html"
+        }
+      ]
+    },
+    "source": "https://www.childrenslibrary.org/library/books/s/sancuan_00160020/index.html",
+    "reader": "https://www.childrenslibrary.org/library/books/s/sancuan_00160020/book/index.html",
+    "coverReference": "https://www.childrenslibrary.org/library/books/s/sancuan_00160020/book/images/sancuan_00160020-0001-thumb20-mini.jpg",
+    "pageCount": 12,
+    "reuse": "link-only",
+    "checkedOn": "2026-12-10"
+  },
+  {
+    "key": "semcarn_00330003",
+    "title": "Karnaval = The carnival",
+    "alternativeTitles": [
+      "Karnaval",
+      "The carnival"
+    ],
+    "originalTitle": null,
+    "contributors": [
+      {
+        "name": "Roman Sef",
+        "roles": [
+          "Author"
+        ]
+      },
+      {
+        "name": "Leonid Požidaev",
+        "roles": [
+          "Illustrator"
+        ]
+      },
+      {
+        "name": "Paul Lewis",
+        "roles": [
+          "Translator"
+        ]
+      },
+      {
+        "name": "I. Kataev",
+        "roles": [
+          "Music"
+        ]
+      },
+      {
+        "name": "M. Minkov",
+        "roles": [
+          "Music"
+        ]
+      }
+    ],
+    "languageLabels": [
+      "English",
+      "Russian"
+    ],
+    "languages": [
+      "en",
+      "ru"
+    ],
+    "summary": "A bilingual collection of humorous poems set to music.",
+    "publisher": "ADP Publishers",
+    "year": 1994,
+    "sourceDate": "1994",
+    "sourceIsbn": "5-87523-012-6",
+    "isbn13": "9785875230127",
+    "publicationPlaces": [
+      "Russia"
+    ],
+    "settings": [],
+    "facets": {
+      "shape": [
+        {
+          "value": "Rectangle",
+          "evidence": "https://www.childrenslibrary.org/library/shape5.html"
+        }
+      ],
+      "format": [
+        {
+          "value": "Picture Books",
+          "evidence": "https://www.childrenslibrary.org/library/format1.html"
+        }
+      ],
+      "genre": [
+        {
+          "value": "Fantasy / Science Fiction",
+          "evidence": "https://www.childrenslibrary.org/library/genre3.html"
+        },
+        {
+          "value": "Funny / Humorous",
+          "evidence": "https://www.childrenslibrary.org/library/genre5.html"
+        },
+        {
+          "value": "Poems / Songs / Rhymes",
+          "evidence": "https://www.childrenslibrary.org/library/genre7.html"
+        },
+        {
+          "value": "Award Winning",
+          "evidence": "https://www.childrenslibrary.org/library/genre10.html"
+        }
+      ],
+      "reality": [
+        {
+          "value": "Fiction",
+          "evidence": "https://www.childrenslibrary.org/library/fiction1.html"
+        }
+      ]
+    },
+    "source": "https://www.childrenslibrary.org/library/books/s/semcarn_00330003/index.html",
+    "reader": "https://www.childrenslibrary.org/library/books/s/semcarn_00330003/book/index.html",
+    "coverReference": "https://www.childrenslibrary.org/library/books/s/semcarn_00330003/book/images/semcarn_00330003-0001-thumb20-mini.jpg",
+    "pageCount": 64,
+    "reuse": "link-only",
+    "checkedOn": "2026-12-10"
+  },
+  {
+    "key": "shaoldw_01010011",
+    "title": "The old woman and the eagle",
+    "alternativeTitles": [],
+    "originalTitle": null,
+    "contributors": [
+      {
+        "name": "Idries Shah",
+        "roles": [
+          "Author"
+        ]
+      },
+      {
+        "name": "Natasha Delmar",
+        "roles": [
+          "Illustrator"
+        ]
+      }
+    ],
+    "languageLabels": [
+      "Dari",
+      "Pashto"
+    ],
+    "languages": [
+      "prs",
+      "ps"
+    ],
+    "summary": "An old woman who has never seen an eagle tries to make it look more like the birds she knows.",
+    "publisher": "Hoopoe Books - ISHK",
+    "year": 2010,
+    "sourceDate": "2010",
+    "sourceIsbn": "1-883536-28-6",
+    "isbn13": "9781883536282",
+    "publicationPlaces": [
+      "United States"
+    ],
+    "settings": [],
+    "facets": {
+      "shape": [
+        {
+          "value": "Rectangle",
+          "evidence": "https://www.childrenslibrary.org/library/shape5.html"
+        }
+      ],
+      "format": [
+        {
+          "value": "Picture Books",
+          "evidence": "https://www.childrenslibrary.org/library/format1.html"
+        }
+      ],
+      "genre": [
+        {
+          "value": "Fairy Tales and Folk Tales",
+          "evidence": "https://www.childrenslibrary.org/library/genre6.html"
+        }
+      ],
+      "reality": [
+        {
+          "value": "Fiction",
+          "evidence": "https://www.childrenslibrary.org/library/fiction1.html"
+        }
+      ]
+    },
+    "source": "https://www.childrenslibrary.org/library/books/s/shaoldw_01010011/index.html",
+    "reader": "https://www.childrenslibrary.org/library/books/s/shaoldw_01010011/book/index.html",
+    "coverReference": "https://www.childrenslibrary.org/library/books/s/shaoldw_01010011/book/images/shaoldw_01010011-0001-thumb20-mini.jpg",
+    "pageCount": 36,
+    "reuse": "link-only",
+    "checkedOn": "2026-12-10"
+  },
+  {
+    "key": "soblttr_00330004",
+    "title": "Из переписки с Коровой",
+    "alternativeTitles": [],
+    "originalTitle": null,
+    "contributors": [
+      {
+        "name": "Тим Собакин",
+        "roles": [
+          "Author"
+        ]
+      },
+      {
+        "name": "Вадим Меджибовский",
+        "roles": [
+          "Illustrator"
+        ]
+      }
+    ],
+    "languageLabels": [
+      "Русский"
+    ],
+    "languages": [
+      "ru"
+    ],
+    "summary": "A poet and a cow exchange letters about village life, dreams and friendship.",
+    "publisher": "Детская Литература",
+    "year": 1991,
+    "sourceDate": "1991",
+    "sourceIsbn": "5-08-002419-4",
+    "isbn13": "9785080024191",
+    "publicationPlaces": [
+      "Russia"
+    ],
+    "settings": [],
+    "facets": {
+      "shape": [
+        {
+          "value": "Rectangle",
+          "evidence": "https://www.childrenslibrary.org/library/shape5.html"
+        }
+      ],
+      "format": [
+        {
+          "value": "Picture Books",
+          "evidence": "https://www.childrenslibrary.org/library/format1.html"
+        }
+      ],
+      "genre": [
+        {
+          "value": "Poems / Songs / Rhymes",
+          "evidence": "https://www.childrenslibrary.org/library/genre7.html"
+        }
+      ],
+      "character": [
+        {
+          "value": "Real Animal Characters",
+          "evidence": "https://www.childrenslibrary.org/library/character2.html"
+        }
+      ],
+      "reality": [
+        {
+          "value": "Fiction",
+          "evidence": "https://www.childrenslibrary.org/library/fiction1.html"
+        }
+      ]
+    },
+    "source": "https://www.childrenslibrary.org/library/books/s/soblttr_00330004/index.html",
+    "reader": "https://www.childrenslibrary.org/library/books/s/soblttr_00330004/book/index.html",
+    "coverReference": "https://www.childrenslibrary.org/library/books/s/soblttr_00330004/book/images/soblttr_00330004-0001-thumb20-mini.jpg",
+    "pageCount": 32,
+    "reuse": "link-only",
+    "checkedOn": "2026-12-10"
+  },
+  {
+    "key": "takspri_01140001",
+    "title": "春",
+    "alternativeTitles": [],
+    "originalTitle": null,
+    "contributors": [
+      {
+        "name": "竹久夢二",
+        "roles": [
+          "Author",
+          "Illustrator"
+        ]
+      }
+    ],
+    "languageLabels": [
+      "日本語"
+    ],
+    "languages": [
+      "ja"
+    ],
+    "summary": null,
+    "publisher": "研究社",
+    "year": null,
+    "sourceDate": "大正15年",
+    "sourceIsbn": null,
+    "isbn13": null,
+    "publicationPlaces": [
+      "Japan"
+    ],
+    "settings": [],
+    "facets": {
+      "shape": [
+        {
+          "value": "Rectangle",
+          "evidence": "https://www.childrenslibrary.org/library/shape5.html"
+        }
+      ],
+      "reality": [
+        {
+          "value": "Fiction",
+          "evidence": "https://www.childrenslibrary.org/library/books/t/takspri_01140001/index.html"
+        }
+      ]
+    },
+    "source": "https://www.childrenslibrary.org/library/books/t/takspri_01140001/index.html",
+    "reader": "https://www.childrenslibrary.org/library/books/t/takspri_01140001/book/index.html",
+    "coverReference": "https://www.childrenslibrary.org/library/books/t/takspri_01140001/book/images/takspri_01140001-0001-thumb20-mini.jpg",
+    "pageCount": 244,
+    "reuse": "link-only",
+    "checkedOn": "2026-12-10"
+  },
+  {
+    "key": "tansonm_00020008",
+    "title": "ابن الوزير",
+    "alternativeTitles": [],
+    "originalTitle": null,
+    "contributors": [
+      {
+        "name": "على الطنطاوى",
+        "roles": [
+          "Author"
+        ]
+      },
+      {
+        "name": "احمد المفتى",
+        "roles": [
+          "Illustrator"
+        ]
+      }
+    ],
+    "languageLabels": [
+      "عربى"
+    ],
+    "languages": [
+      "ar"
+    ],
+    "summary": "A volume in a series of historical stories.",
+    "publisher": "دار الفك",
+    "year": 1981,
+    "sourceDate": "١٩٨١",
+    "sourceIsbn": null,
+    "isbn13": null,
+    "publicationPlaces": [
+      "Syria"
+    ],
+    "settings": [],
+    "facets": {
+      "shape": [
+        {
+          "value": "Rectangle",
+          "evidence": "https://www.childrenslibrary.org/library/shape5.html"
+        }
+      ],
+      "format": [
+        {
+          "value": "Series",
+          "evidence": "https://www.childrenslibrary.org/library/format3.html"
+        }
+      ]
+    },
+    "source": "https://www.childrenslibrary.org/library/books/t/tansonm_00020008/index.html",
+    "reader": "https://www.childrenslibrary.org/library/books/t/tansonm_00020008/book/index.html",
+    "coverReference": "https://www.childrenslibrary.org/library/books/t/tansonm_00020008/book/images/tansonm_00020008-0001-thumb20-mini.jpg",
+    "pageCount": 48,
+    "reuse": "link-only",
+    "checkedOn": "2026-12-10"
+  },
+  {
+    "key": "tiwflyi_01060017",
+    "title": "Flying high",
+    "alternativeTitles": [],
+    "originalTitle": null,
+    "contributors": [
+      {
+        "name": "Vidya Tiware",
+        "roles": [
+          "Author"
+        ]
+      },
+      {
+        "name": "Rijuta Ghate",
+        "roles": [
+          "Illustrator"
+        ]
+      },
+      {
+        "name": "Pratham Books Team",
+        "roles": [
+          "Translator"
+        ]
+      }
+    ],
+    "languageLabels": [
+      "Hindi"
+    ],
+    "languages": [
+      "hi"
+    ],
+    "summary": "An early-reading primer from India.",
+    "publisher": "Pratham Books",
+    "year": 2008,
+    "sourceDate": "2008",
+    "sourceIsbn": "81-8263-067-3",
+    "isbn13": "9788182630673",
+    "publicationPlaces": [
+      "India"
+    ],
+    "settings": [],
+    "facets": {
+      "shape": [
+        {
+          "value": "Wide",
+          "evidence": "https://www.childrenslibrary.org/library/shape2.html"
+        }
+      ],
+      "format": [
+        {
+          "value": "Picture Books",
+          "evidence": "https://www.childrenslibrary.org/library/format1.html"
+        }
+      ],
+      "reality": [
+        {
+          "value": "Fiction",
+          "evidence": "https://www.childrenslibrary.org/library/fiction1.html"
+        }
+      ]
+    },
+    "source": "https://www.childrenslibrary.org/library/books/t/tiwflyi_01060017/index.html",
+    "reader": "https://www.childrenslibrary.org/library/books/t/tiwflyi_01060017/book/index.html",
+    "coverReference": "https://www.childrenslibrary.org/library/books/t/tiwflyi_01060017/book/images/tiwflyi_01060017-0001-thumb20-mini.jpg",
+    "pageCount": 20,
+    "reuse": "link-only",
+    "checkedOn": "2026-12-10"
+  },
+  {
+    "key": "veichin_00900009",
+    "title": "Амьтдын ертөнц",
+    "alternativeTitles": [],
+    "originalTitle": null,
+    "contributors": [
+      {
+        "name": "Сюй Вэйчэн",
+        "roles": [
+          "Author"
+        ]
+      }
+    ],
+    "languageLabels": [
+      "Монгол"
+    ],
+    "languages": [
+      "mn"
+    ],
+    "summary": "An illustrated introduction to the lives of animals.",
+    "publisher": "Экимто",
+    "year": 2007,
+    "sourceDate": "2007",
+    "sourceIsbn": "978-99929-69-02-4",
+    "isbn13": null,
+    "publicationPlaces": [
+      "Mongolia"
+    ],
+    "settings": [],
+    "facets": {
+      "shape": [
+        {
+          "value": "Rectangle",
+          "evidence": "https://www.childrenslibrary.org/library/shape5.html"
+        }
+      ],
+      "reality": [
+        {
+          "value": "Non-fiction",
+          "evidence": "https://www.childrenslibrary.org/library/fiction2.html"
+        }
+      ],
+      "genre": [
+        {
+          "value": "Science Fiction and Fantasy",
+          "evidence": "https://www.childrenslibrary.org/library/books/v/veichin_00900009/index.html"
+        }
+      ]
+    },
+    "source": "https://www.childrenslibrary.org/library/books/v/veichin_00900009/index.html",
+    "reader": "https://www.childrenslibrary.org/library/books/v/veichin_00900009/book/index.html",
+    "coverReference": "https://www.childrenslibrary.org/library/books/v/veichin_00900009/book/images/veichin_00900009-0001-thumb20-mini.jpg",
+    "pageCount": 142,
+    "reuse": "link-only",
+    "checkedOn": "2026-12-10"
+  },
+  {
+    "key": "vilangp_00370004",
+    "title": "Ang pambihirang buhok ni Lola = Lola's extraordinary hair",
+    "alternativeTitles": [
+      "Ang pambihirang buhok ni Lola",
+      "Lola's extraordinary hair"
+    ],
+    "originalTitle": null,
+    "contributors": [
+      {
+        "name": "Rene Villanueva",
+        "roles": [
+          "Author"
+        ]
+      },
+      {
+        "name": "Ibarra Crisostomo",
+        "roles": [
+          "Illustrator"
+        ]
+      }
+    ],
+    "languageLabels": [
+      "Filipino / Tagalog",
+      "English"
+    ],
+    "languages": [
+      "tl",
+      "en"
+    ],
+    "summary": "A grandmother is remembered for her courage and her unusual hair.",
+    "publisher": "Adarna House, Inc.",
+    "year": 2000,
+    "sourceDate": "2000",
+    "sourceIsbn": "971-508-123-1",
+    "isbn13": "9789715081238",
+    "publicationPlaces": [
+      "Philippines"
+    ],
+    "settings": [],
+    "facets": {
+      "shape": [
+        {
+          "value": "Rectangle",
+          "evidence": "https://www.childrenslibrary.org/library/shape5.html"
+        }
+      ],
+      "format": [
+        {
+          "value": "Picture Books",
+          "evidence": "https://www.childrenslibrary.org/library/format1.html"
+        }
+      ],
+      "genre": [
+        {
+          "value": "Fairy Tales and Folk Tales",
+          "evidence": "https://www.childrenslibrary.org/library/genre6.html"
+        }
+      ],
+      "reality": [
+        {
+          "value": "Fiction",
+          "evidence": "https://www.childrenslibrary.org/library/fiction1.html"
+        }
+      ]
+    },
+    "source": "https://www.childrenslibrary.org/library/books/v/vilangp_00370004/index.html",
+    "reader": "https://www.childrenslibrary.org/library/books/v/vilangp_00370004/book/index.html",
+    "coverReference": "https://www.childrenslibrary.org/library/books/v/vilangp_00370004/book/images/vilangp_00370004-0001-thumb20-mini.jpg",
+    "pageCount": 36,
+    "reuse": "link-only",
+    "checkedOn": "2026-12-10"
+  },
+  {
+    "key": "vizangi_00370014",
+    "title": "Ang itim na kuting = The black kitten",
+    "alternativeTitles": [
+      "Ang itim na kuting",
+      "The black kitten"
+    ],
+    "originalTitle": null,
+    "contributors": [
+      {
+        "name": "Natasha Vizcarra",
+        "roles": [
+          "Author"
+        ]
+      },
+      {
+        "name": "Ferdinand Guevara",
+        "roles": [
+          "Illustrator"
+        ]
+      },
+      {
+        "name": "Mary Anne Asico",
+        "roles": [
+          "Translator"
+        ]
+      }
+    ],
+    "languageLabels": [
+      "Filipino / Tagalog",
+      "English"
+    ],
+    "languages": [
+      "tl",
+      "en"
+    ],
+    "summary": "A black kitten called Ignacia faces rejection because of the colour of her fur.",
+    "publisher": "Adarna House, Inc.",
+    "year": null,
+    "sourceDate": null,
+    "sourceIsbn": "971-508-024-3",
+    "isbn13": "9789715080248",
+    "publicationPlaces": [
+      "Philippines"
+    ],
+    "settings": [],
+    "facets": {
+      "shape": [
+        {
+          "value": "Rectangle",
+          "evidence": "https://www.childrenslibrary.org/library/shape5.html"
+        }
+      ],
+      "genre": [
+        {
+          "value": "Fairy Tales and Folk Tales",
+          "evidence": "https://www.childrenslibrary.org/library/genre6.html"
+        },
+        {
+          "value": "Award Winning",
+          "evidence": "https://www.childrenslibrary.org/library/genre10.html"
+        }
+      ],
+      "reality": [
+        {
+          "value": "Fiction",
+          "evidence": "https://www.childrenslibrary.org/library/fiction1.html"
+        }
+      ]
+    },
+    "source": "https://www.childrenslibrary.org/library/books/v/vizangi_00370014/index.html",
+    "reader": "https://www.childrenslibrary.org/library/books/v/vizangi_00370014/book/index.html",
+    "coverReference": "https://www.childrenslibrary.org/library/books/v/vizangi_00370014/book/images/vizangi_00370014-0001-thumb20-mini.jpg",
+    "pageCount": 36,
+    "reuse": "link-only",
+    "checkedOn": "2026-12-10"
+  },
+  {
+    "key": "vtzazas_00040003",
+    "title": "A zašto ne bi",
+    "alternativeTitles": [],
+    "originalTitle": null,
+    "contributors": [
+      {
+        "name": "Grigor Vitez",
+        "roles": [
+          "Author"
+        ]
+      },
+      {
+        "name": "Ivan Vitez",
+        "roles": [
+          "Illustrator"
+        ]
+      }
+    ],
+    "languageLabels": [
+      "hrvatski"
+    ],
+    "languages": [
+      "hr"
+    ],
+    "summary": "Antuntun is a boy with an inventive streak and a taste for boasting.",
+    "publisher": "Alfa",
+    "year": 1993,
+    "sourceDate": "1993",
+    "sourceIsbn": "953-168-009-4",
+    "isbn13": "9789531680097",
+    "publicationPlaces": [
+      "Croatia"
+    ],
+    "settings": [],
+    "facets": {
+      "shape": [
+        {
+          "value": "Square",
+          "evidence": "https://www.childrenslibrary.org/library/shape1.html"
+        }
+      ],
+      "format": [
+        {
+          "value": "Picture Books",
+          "evidence": "https://www.childrenslibrary.org/library/format1.html"
+        }
+      ],
+      "genre": [
+        {
+          "value": "Funny / Humorous",
+          "evidence": "https://www.childrenslibrary.org/library/genre5.html"
+        },
+        {
+          "value": "Poems / Songs / Rhymes",
+          "evidence": "https://www.childrenslibrary.org/library/genre7.html"
+        },
+        {
+          "value": "Award Winning",
+          "evidence": "https://www.childrenslibrary.org/library/genre10.html"
+        }
+      ],
+      "character": [
+        {
+          "value": "Real Animal Characters",
+          "evidence": "https://www.childrenslibrary.org/library/character2.html"
+        }
+      ],
+      "reality": [
+        {
+          "value": "Fiction",
+          "evidence": "https://www.childrenslibrary.org/library/fiction1.html"
+        }
+      ]
+    },
+    "source": "https://www.childrenslibrary.org/library/books/v/vtzazas_00040003/index.html",
+    "reader": "https://www.childrenslibrary.org/library/books/v/vtzazas_00040003/book/index.html",
+    "coverReference": "https://www.childrenslibrary.org/library/books/v/vtzazas_00040003/book/images/vtzazas_00040003-0001-thumb20-mini.jpg",
+    "pageCount": 28,
+    "reuse": "link-only",
+    "checkedOn": "2026-12-10"
+  },
+  {
+    "key": "zubnaji_00040027",
+    "title": "Najljepša stonoga sunčanih vrtova",
+    "alternativeTitles": [],
+    "originalTitle": null,
+    "contributors": [
+      {
+        "name": "Sonja Zubović",
+        "roles": [
+          "Author"
+        ]
+      },
+      {
+        "name": "Željka Mezić",
+        "roles": [
+          "Illustrator"
+        ]
+      }
+    ],
+    "languageLabels": [
+      "hrvatski"
+    ],
+    "languages": [
+      "hr"
+    ],
+    "summary": "A centipede shares her many dancing shoes with friends.",
+    "publisher": "Mozaik knjiga",
+    "year": 2004,
+    "sourceDate": "[2004]",
+    "sourceIsbn": "953-196-336-3",
+    "isbn13": "9789531963367",
+    "publicationPlaces": [
+      "Croatia"
+    ],
+    "settings": [],
+    "facets": {
+      "shape": [
+        {
+          "value": "Rectangle",
+          "evidence": "https://www.childrenslibrary.org/library/shape5.html"
+        }
+      ],
+      "format": [
+        {
+          "value": "Picture Books",
+          "evidence": "https://www.childrenslibrary.org/library/format1.html"
+        }
+      ],
+      "character": [
+        {
+          "value": "Real Animal Characters",
+          "evidence": "https://www.childrenslibrary.org/library/character2.html"
+        }
+      ],
+      "reality": [
+        {
+          "value": "Fiction",
+          "evidence": "https://www.childrenslibrary.org/library/fiction1.html"
+        }
+      ],
+      "genre": [
+        {
+          "value": "Concept Books",
+          "evidence": "https://www.childrenslibrary.org/library/books/z/zubnaji_00040027/index.html"
+        },
+        {
+          "value": "Funny / Humorous",
+          "evidence": "https://www.childrenslibrary.org/library/books/z/zubnaji_00040027/index.html"
+        }
+      ]
+    },
+    "source": "https://www.childrenslibrary.org/library/books/z/zubnaji_00040027/index.html",
+    "reader": "https://www.childrenslibrary.org/library/books/z/zubnaji_00040027/book/index.html",
+    "coverReference": "https://www.childrenslibrary.org/library/books/z/zubnaji_00040027/book/images/zubnaji_00040027-0001-thumb20-mini.jpg",
+    "pageCount": 24,
+    "reuse": "link-only",
+    "checkedOn": "2026-12-10"
+  }
+]

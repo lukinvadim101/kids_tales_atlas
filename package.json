@@ -1,0 +1,27 @@
+{
+  "name": "kids-tales-echo",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.mjs",
+    "ingest": "node scripts/import.mjs",
+    "check": "node scripts/check.mjs && node scripts/check-reader.mjs && ATLAS_ONLINE=1 node scripts/check-online.mjs && npm run check:public && npm run check:hosted",
+    "start:online": "ATLAS_ONLINE=1 node --env-file-if-exists=.env.online server/index.mjs",
+    "check:online": "ATLAS_ONLINE=1 node --env-file-if-exists=.env.online scripts/check-online.mjs --live",
+    "build": "npm run build:public",
+    "build:public": "node scripts/build-public.mjs",
+    "preview": "npm run build:public && node scripts/preview.mjs",
+    "check:public": "npm run build:public && node scripts/check-public.mjs",
+    "check:hosted": "node scripts/check-hosted.mjs"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.6.3",
+    "image-size": "^2.4.0",
+    "jpeg-js": "^0.4.4",
+    "proper-lockfile": "4.1.2"
+  },
+  "engines": {
+    "node": ">=22.9.0"
+  }
+}

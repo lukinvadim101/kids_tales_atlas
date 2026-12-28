@@ -1,0 +1,386 @@
+{
+  "source": "https://www.childrenslibrary.org/library/books_by_language.html",
+  "scope": "ICDL index categories, including multilingual editions",
+  "categories": [
+    {
+      "label": "Arabic:::English",
+      "count": 2,
+      "url": "https://www.childrenslibrary.org/library/lang1.html"
+    },
+    {
+      "label": "Bahasa Melayu",
+      "count": 8,
+      "url": "https://www.childrenslibrary.org/library/lang2.html"
+    },
+    {
+      "label": "Bahasa Melayu (Jawi)",
+      "count": 6,
+      "url": "https://www.childrenslibrary.org/library/lang3.html"
+    },
+    {
+      "label": "ChiShona",
+      "count": 1,
+      "url": "https://www.childrenslibrary.org/library/lang4.html"
+    },
+    {
+      "label": "Dari:::Pashto",
+      "count": 1,
+      "url": "https://www.childrenslibrary.org/library/lang5.html"
+    },
+    {
+      "label": "Deutsch",
+      "count": 35,
+      "url": "https://www.childrenslibrary.org/library/lang6.html"
+    },
+    {
+      "label": "Deutsch:::Französisch",
+      "count": 1,
+      "url": "https://www.childrenslibrary.org/library/lang7.html"
+    },
+    {
+      "label": "English",
+      "count": 3142,
+      "url": "https://www.childrenslibrary.org/library/lang8.html"
+    },
+    {
+      "label": "English:::Amharic",
+      "count": 2,
+      "url": "https://www.childrenslibrary.org/library/lang9.html"
+    },
+    {
+      "label": "English:::Filipino / Tagalog",
+      "count": 2,
+      "url": "https://www.childrenslibrary.org/library/lang10.html"
+    },
+    {
+      "label": "English:::French",
+      "count": 1,
+      "url": "https://www.childrenslibrary.org/library/lang11.html"
+    },
+    {
+      "label": "English:::French:::German:::Italian:::Japanese:::Spanish",
+      "count": 1,
+      "url": "https://www.childrenslibrary.org/library/lang12.html"
+    },
+    {
+      "label": "English:::German",
+      "count": 1,
+      "url": "https://www.childrenslibrary.org/library/lang13.html"
+    },
+    {
+      "label": "English:::Latin",
+      "count": 2,
+      "url": "https://www.childrenslibrary.org/library/lang14.html"
+    },
+    {
+      "label": "English:::Maori",
+      "count": 2,
+      "url": "https://www.childrenslibrary.org/library/lang15.html"
+    },
+    {
+      "label": "English:::Russian",
+      "count": 1,
+      "url": "https://www.childrenslibrary.org/library/lang16.html"
+    },
+    {
+      "label": "English:::Spanish",
+      "count": 7,
+      "url": "https://www.childrenslibrary.org/library/lang17.html"
+    },
+    {
+      "label": "Español",
+      "count": 119,
+      "url": "https://www.childrenslibrary.org/library/lang18.html"
+    },
+    {
+      "label": "Español:::Inglés",
+      "count": 1,
+      "url": "https://www.childrenslibrary.org/library/lang19.html"
+    },
+    {
+      "label": "Español:::Quechua",
+      "count": 2,
+      "url": "https://www.childrenslibrary.org/library/lang20.html"
+    },
+    {
+      "label": "Filipino / Tagalog",
+      "count": 7,
+      "url": "https://www.childrenslibrary.org/library/lang21.html"
+    },
+    {
+      "label": "Filipino / Tagalog:::English",
+      "count": 13,
+      "url": "https://www.childrenslibrary.org/library/lang22.html"
+    },
+    {
+      "label": "Filipino / Tagalog:::Ingles",
+      "count": 1,
+      "url": "https://www.childrenslibrary.org/library/lang23.html"
+    },
+    {
+      "label": "Français",
+      "count": 18,
+      "url": "https://www.childrenslibrary.org/library/lang24.html"
+    },
+    {
+      "label": "Français:::Anglais",
+      "count": 1,
+      "url": "https://www.childrenslibrary.org/library/lang25.html"
+    },
+    {
+      "label": "French",
+      "count": 2,
+      "url": "https://www.childrenslibrary.org/library/lang26.html"
+    },
+    {
+      "label": "German",
+      "count": 1,
+      "url": "https://www.childrenslibrary.org/library/lang27.html"
+    },
+    {
+      "label": "Greek",
+      "count": 1,
+      "url": "https://www.childrenslibrary.org/library/lang28.html"
+    },
+    {
+      "label": "Greek:::Latin",
+      "count": 14,
+      "url": "https://www.childrenslibrary.org/library/lang29.html"
+    },
+    {
+      "label": "Greek:::Latin:::Hebrew:::Arabic",
+      "count": 1,
+      "url": "https://www.childrenslibrary.org/library/lang30.html"
+    },
+    {
+      "label": "Gujarati",
+      "count": 4,
+      "url": "https://www.childrenslibrary.org/library/lang31.html"
+    },
+    {
+      "label": "Hindi",
+      "count": 29,
+      "url": "https://www.childrenslibrary.org/library/lang32.html"
+    },
+    {
+      "label": "Italiano",
+      "count": 1,
+      "url": "https://www.childrenslibrary.org/library/lang33.html"
+    },
+    {
+      "label": "Kannada",
+      "count": 15,
+      "url": "https://www.childrenslibrary.org/library/lang34.html"
+    },
+    {
+      "label": "Kiswahili",
+      "count": 17,
+      "url": "https://www.childrenslibrary.org/library/lang35.html"
+    },
+    {
+      "label": "Latin",
+      "count": 7,
+      "url": "https://www.childrenslibrary.org/library/lang36.html"
+    },
+    {
+      "label": "Latin:::Greek",
+      "count": 1,
+      "url": "https://www.childrenslibrary.org/library/lang37.html"
+    },
+    {
+      "label": "Magyar",
+      "count": 16,
+      "url": "https://www.childrenslibrary.org/library/lang38.html"
+    },
+    {
+      "label": "Marathi",
+      "count": 14,
+      "url": "https://www.childrenslibrary.org/library/lang39.html"
+    },
+    {
+      "label": "Māori",
+      "count": 1,
+      "url": "https://www.childrenslibrary.org/library/lang40.html"
+    },
+    {
+      "label": "Nederlands",
+      "count": 1,
+      "url": "https://www.childrenslibrary.org/library/lang41.html"
+    },
+    {
+      "label": "Norsk",
+      "count": 1,
+      "url": "https://www.childrenslibrary.org/library/lang42.html"
+    },
+    {
+      "label": "Persian / Farsi",
+      "count": 22,
+      "url": "https://www.childrenslibrary.org/library/lang43.html"
+    },
+    {
+      "label": "Polski",
+      "count": 12,
+      "url": "https://www.childrenslibrary.org/library/lang44.html"
+    },
+    {
+      "label": "Portuguese",
+      "count": 1,
+      "url": "https://www.childrenslibrary.org/library/lang45.html"
+    },
+    {
+      "label": "Português",
+      "count": 11,
+      "url": "https://www.childrenslibrary.org/library/lang46.html"
+    },
+    {
+      "label": "Rarotongan",
+      "count": 1,
+      "url": "https://www.childrenslibrary.org/library/lang47.html"
+    },
+    {
+      "label": "Suomi",
+      "count": 8,
+      "url": "https://www.childrenslibrary.org/library/lang48.html"
+    },
+    {
+      "label": "Svenska",
+      "count": 4,
+      "url": "https://www.childrenslibrary.org/library/lang49.html"
+    },
+    {
+      "label": "Tamil",
+      "count": 14,
+      "url": "https://www.childrenslibrary.org/library/lang50.html"
+    },
+    {
+      "label": "Telugu",
+      "count": 33,
+      "url": "https://www.childrenslibrary.org/library/lang51.html"
+    },
+    {
+      "label": "Türkçe",
+      "count": 2,
+      "url": "https://www.childrenslibrary.org/library/lang52.html"
+    },
+    {
+      "label": "Urdu",
+      "count": 14,
+      "url": "https://www.childrenslibrary.org/library/lang53.html"
+    },
+    {
+      "label": "engleski",
+      "count": 1,
+      "url": "https://www.childrenslibrary.org/library/lang54.html"
+    },
+    {
+      "label": "hrvatski",
+      "count": 16,
+      "url": "https://www.childrenslibrary.org/library/lang55.html"
+    },
+    {
+      "label": "slovenacki",
+      "count": 1,
+      "url": "https://www.childrenslibrary.org/library/lang56.html"
+    },
+    {
+      "label": "slovenský jazyk",
+      "count": 1,
+      "url": "https://www.childrenslibrary.org/library/lang57.html"
+    },
+    {
+      "label": "srpski",
+      "count": 77,
+      "url": "https://www.childrenslibrary.org/library/lang58.html"
+    },
+    {
+      "label": "Ελληνικά",
+      "count": 16,
+      "url": "https://www.childrenslibrary.org/library/lang59.html"
+    },
+    {
+      "label": "Македонски",
+      "count": 3,
+      "url": "https://www.childrenslibrary.org/library/lang60.html"
+    },
+    {
+      "label": "Монгол",
+      "count": 219,
+      "url": "https://www.childrenslibrary.org/library/lang61.html"
+    },
+    {
+      "label": "Монгол:::Англи",
+      "count": 4,
+      "url": "https://www.childrenslibrary.org/library/lang62.html"
+    },
+    {
+      "label": "Монгол:::Англи хэл",
+      "count": 1,
+      "url": "https://www.childrenslibrary.org/library/lang63.html"
+    },
+    {
+      "label": "Русский",
+      "count": 5,
+      "url": "https://www.childrenslibrary.org/library/lang64.html"
+    },
+    {
+      "label": "монгол",
+      "count": 13,
+      "url": "https://www.childrenslibrary.org/library/lang65.html"
+    },
+    {
+      "label": "העברי",
+      "count": 1,
+      "url": "https://www.childrenslibrary.org/library/lang66.html"
+    },
+    {
+      "label": "יידיש",
+      "count": 23,
+      "url": "https://www.childrenslibrary.org/library/lang67.html"
+    },
+    {
+      "label": "עברית",
+      "count": 12,
+      "url": "https://www.childrenslibrary.org/library/lang68.html"
+    },
+    {
+      "label": "עברית:::ערבית:::אנגלית:::גרמנית",
+      "count": 1,
+      "url": "https://www.childrenslibrary.org/library/lang69.html"
+    },
+    {
+      "label": "دری:::پشتو",
+      "count": 5,
+      "url": "https://www.childrenslibrary.org/library/lang70.html"
+    },
+    {
+      "label": "عربى",
+      "count": 1,
+      "url": "https://www.childrenslibrary.org/library/lang71.html"
+    },
+    {
+      "label": "عربي",
+      "count": 20,
+      "url": "https://www.childrenslibrary.org/library/lang72.html"
+    },
+    {
+      "label": "فارسى",
+      "count": 1,
+      "url": "https://www.childrenslibrary.org/library/lang73.html"
+    },
+    {
+      "label": "فارسي",
+      "count": 413,
+      "url": "https://www.childrenslibrary.org/library/lang74.html"
+    },
+    {
+      "label": "فارسي:::انگلیسی",
+      "count": 1,
+      "url": "https://www.childrenslibrary.org/library/lang75.html"
+    },
+    {
+      "label": "日本語",
+      "count": 10,
+      "url": "https://www.childrenslibrary.org/library/lang76.html"
+    }
+  ]
+}

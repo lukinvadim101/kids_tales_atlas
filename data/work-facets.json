@@ -1,0 +1,15 @@
+{
+  "the-odyssey": {"theme": ["Homecoming", "Journeys"]},
+  "the-shipwrecked-traveller": {"theme": ["Journeys", "Survival"]},
+  "sinbad-the-voyager": {"theme": ["Journeys"]},
+  "pg-35853-green-willow": {"theme": ["Love", "Loss"]},
+  "pg-35853-the-star-lovers": {"theme": ["Love"], "motif": ["Birds bridge a celestial river"]},
+  "pg-29939-the-herd-boy-and-the-weaving-maiden": {"theme": ["Love"], "motif": ["Birds bridge a celestial river"]},
+  "pg-24714-how-night-came": {"theme": ["Origins"]},
+  "pg-34655-why-the-sun-and-the-moon-live-in-the-sky": {"theme": ["Origins"]},
+  "pg-7128-the-lion-and-the-crane": {"theme": ["Gratitude"], "character": ["Real Animal Characters"]},
+  "aesop-the-lion-and-the-mouse": {"theme": ["Gratitude"], "character": ["Real Animal Characters"]},
+  "aesop-the-fox-and-the-grapes": {"character": ["Real Animal Characters"]},
+  "pg-18450-snaring-the-sun": {"theme": ["Origins"]},
+  "pg-28932-the-two-friends-who-set-off-to-travel-round-the-world": {"theme": ["Journeys", "Friendship"]}
+}

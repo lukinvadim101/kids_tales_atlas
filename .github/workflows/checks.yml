@@ -1,0 +1,42 @@
+name: Checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  project:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run check
+
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: docker build -t atlas:test .
+      - name: Check container startup and OCR without provider keys
+        run: |
+          export ATLAS_PASSWORD="$(openssl rand -hex 24)"
+          docker run --detach --name atlas --env ATLAS_PASSWORD -p 127.0.0.1:10000:10000 atlas:test
+          trap 'docker logs atlas; docker stop atlas' EXIT
+          curl --retry 15 --retry-connrefused --retry-delay 2 --retry-all-errors --fail http://127.0.0.1:10000/healthz
+          curl --fail --user "reader:$ATLAS_PASSWORD" --request POST \
+            -H 'X-Atlas-Reader: 1' -H 'X-Atlas-Online: 1' \
+            'http://127.0.0.1:10000/api/scan-translation?work=online-fox&page=1&source=en&target=en&fragments=1&transcribe=1' \
+            | grep -i 'little fox found a red apple'

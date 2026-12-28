@@ -1,0 +1,95 @@
+.spherical-atlas {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+.spherical-atlas[data-dragging] {
+  cursor: grabbing;
+}
+.spherical-atlas > canvas,
+.globe-pins {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.globe-pins {
+  z-index: 1;
+}
+.globe-pin {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  padding: 0;
+  width: 29px;
+  height: 29px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.globe-pin::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  box-sizing: border-box;
+  border: 1.5px solid #fff1b9;
+  border-radius: 50%;
+  background: #aa4e23;
+  box-shadow:
+    0 0 0 2px #483a2466,
+    0 0 0 4px #ffdfa653,
+    0 0 9px #ffe19c;
+}
+.globe-pin[data-selected]::before,
+.globe-pin:focus-visible::before,
+.globe-pin:hover::before {
+  background: #edaa4a;
+  box-shadow:
+    0 0 0 2px #4a361f,
+    0 0 0 5px #ffe8a782;
+}
+.globe-pin[hidden] {
+  display: none;
+}
+.globe-pin:focus-visible {
+  outline: 2px solid #fff4ce;
+  outline-offset: 0;
+}
+.globe-pin-label {
+  position: absolute;
+  left: calc(100% - 4px);
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  line-height: 1.2;
+  padding: 3px 6px;
+  color: #fff1d0;
+  background: #24352bed;
+  border: 1px solid #e4d49c66;
+  border-radius: 3px;
+  font:
+    500 12px/1.2 Georgia,
+    serif;
+  pointer-events: none;
+  display: none;
+}
+.globe-pin:hover .globe-pin-label,
+.globe-pin:focus-visible .globe-pin-label,
+.globe-pin[data-selected] .globe-pin-label,
+.spherical-atlas[data-close] .globe-pin-label {
+  display: block;
+}
+.spherical-atlas[data-hide-labels] .globe-pin-label {
+  display: none;
+}
+.spherical-atlas[data-dragging] .globe-pin {
+  cursor: grabbing;
+}
