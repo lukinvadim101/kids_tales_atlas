@@ -5,7 +5,7 @@ export const locale = supported.includes(saved) ? saved : "ru";
 
 // Russian UI text is also the fallback in the HTML. Values are English and Spanish.
 const messages = {
-  "Kids' Tales Echo · Сказки для чтения вслух": ["Kids' Tales Echo · Stories to read aloud", "Kids' Tales Echo · Cuentos para leer en voz alta"],
+  "Kids' Tales Atlas · Сказки для чтения вслух": ["Kids' Tales Atlas · Stories to read aloud", "Kids' Tales Atlas · Cuentos para leer en voz alta"],
   "Поиск": ["Search", "Buscar"],
   "Название или автор": ["Title or author", "Título o autor"],
   "Тогда × МИРА": ["Togda × MIRA", "Togda × MIRA"],

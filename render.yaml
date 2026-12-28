@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: kids-tales-echo
+    name: kids-tales-atlas
     runtime: docker
     plan: standard
     numInstances: 1

@@ -50,7 +50,7 @@ const server = http.createServer(async (req, res) => {
       name = decodeURIComponent(url.pathname);
     if (name === "/healthz" && req.method === "GET") return json(res, 200, { ok: true });
     if (!authorized(req)) {
-      res.setHeader("WWW-Authenticate", 'Basic realm="Kids Tales Echo", charset="UTF-8"');
+      res.setHeader("WWW-Authenticate", 'Basic realm="Kids\' Tales Atlas", charset="UTF-8"');
       return json(res, 401, { error: "Sign in to read" });
     }
     if (hosted) {
@@ -111,7 +111,7 @@ const server = http.createServer(async (req, res) => {
 });
 const host = hosted && process.env.ATLAS_BIND !== "127.0.0.1" ? "0.0.0.0" : "127.0.0.1";
 server.listen(Number(process.env.PORT || (online ? 4179 : 4178)), host, () =>
-  console.log("Kids' Tales Echo at http://" + host + ":" + server.address().port),
+  console.log("Kids' Tales Atlas at http://" + host + ":" + server.address().port),
 );
 let stopping = false;
 function stopServer() {

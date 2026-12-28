@@ -18,7 +18,7 @@ NS = {"pg": "http://www.gutenberg.org/2009/pgterms/", "dct": "http://purl.org/dc
 
 def verify(book):
     url = f"https://www.gutenberg.org/cache/epub/{book}/pg{book}.rdf"
-    request = Request(url, headers={"User-Agent": "KidsTalesEcho/1.0 (per-book catalog RDF)"})
+    request = Request(url, headers={"User-Agent": "KidsTalesAtlas/1.0 (per-book catalog RDF)"})
     with urlopen(request, timeout=45) as response:
         catalog = ElementTree.parse(response)
     record = catalog.find(f"./pg:ebook[@rdf:about='ebooks/{book}']", NS)

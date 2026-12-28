@@ -2,7 +2,7 @@ import http from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname } from "node:path";
 
-const base = "/world-story-atlas/";
+const base = "/kids_tales_atlas/";
 const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css",
   ".json": "application/json", ".jpg": "image/jpeg" };
 

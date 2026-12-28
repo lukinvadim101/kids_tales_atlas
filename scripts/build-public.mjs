@@ -6,7 +6,7 @@ const dist = new URL("dist/", root);
 const read = file => readFile(new URL(file, root), "utf8");
 const assets = [
   "library.css", "globe.css", "assets/world.json", "assets/relief.jpg",
-  "js/catalog.js", "js/catalog-language.js", "js/catalog-terms.js", "js/source-card.js",
+  "js/catalog.js", "js/catalog-language.js", "js/catalog-terms.js", "js/source-card.js", "js/storage.js",
   "js/globe.js", "js/globe-surface.js", "js/map.js", "js/book-card.js", "js/ui.js",
 ];
 

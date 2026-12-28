@@ -17,7 +17,7 @@ export class AudioStoryService {
     if (!rights) throw Error("This edition has no clearance for audio preparation.");
     const covers = work.media.filter(m => m.license === PUBLIC_DOMAIN && m.url && m.source_url);
     return {
-      schema: "kids-tales-echo/audio-tale/1", workId: work.id, versionId: version.id,
+      schema: "kids-tales-atlas/audio-tale/1", workId: work.id, versionId: version.id,
       title: work.title, edition: version.title, author: work.author, translator: version.translator || null,
       language: version.language, source: version.source_url, license: rights.license,
       jurisdiction: rights.jurisdiction, rightsEvidence: rights.evidence_url, settings,

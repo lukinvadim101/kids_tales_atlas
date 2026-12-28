@@ -1,13 +1,11 @@
+import { readStored, storageKey } from "./storage.js";
 import { $, lang } from "./ui.js";
 import { t } from "./catalog-language.js";
 import { countryName, term } from "./catalog-terms.js";
 
-const key = "kids-tales-echo.books";
-const marks = new Set();
-try {
-  const stored = JSON.parse(localStorage.getItem(key));
-  if (Array.isArray(stored)) for (const id of stored) marks.add(id);
-} catch { /* Storage may be unavailable in private browsing. */ }
+const key = storageKey("books");
+const stored = readStored("books");
+const marks = new Set(Array.isArray(stored) ? stored : []);
 
 export function listBookmarks(books) {
   const list = $("#catalog-marks ul");

@@ -1,3 +1,4 @@
+import { readStored, storageKey } from "./storage.js";
 import { cleanScanText } from "./scan-text.js";
 import { locale, t, requestError } from "./catalog-language.js";
 import { GooglePlayer } from "./google-speech.js";
@@ -36,16 +37,9 @@ export function openReadingRoom(work, dismiss, details, initialPage) {
     play = find("#scan-play");
   const count = work.scan_page_count,
     sample = work.id === sampleId,
-    key = "kids-tales-echo.scan." + work.id;
-  let saved = {};
-  try {
-    saved =
-      JSON.parse(
-        localStorage.getItem(key) ||
-          localStorage.getItem(key.replace("kids-tales-echo", "world-story-atlas")) ||
-          "{}",
-      ) || {};
-  } catch {}
+    suffix = "scan." + work.id,
+    key = storageKey(suffix);
+  const saved = readStored(suffix) || {};
   let page = clamp(initialPage || Number(saved.page) || (sample ? 13 : 1), 1, count),
     mode = ["translation", "parallel"].includes(saved.mode) ? "parallel" : "original";
   let zoom = clamp(Number(saved.zoom) || 1, 1, 3),

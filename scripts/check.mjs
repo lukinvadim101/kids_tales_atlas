@@ -5,7 +5,7 @@ import path from "node:path";
 import { openDatabase, root, readData } from "../server/db.mjs";
 import { importSeed } from "./import.mjs";
 import { catalogService } from "../server/catalog.mjs";
-const dir = await mkdtemp(path.join(tmpdir(), "story-atlas-check-"));
+const dir = await mkdtemp(path.join(tmpdir(), "kids-tales-atlas-check-"));
 const db = await openDatabase(dir);
 try {
   const count = await importSeed(db);

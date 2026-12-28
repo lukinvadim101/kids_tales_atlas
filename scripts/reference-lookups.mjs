@@ -7,7 +7,7 @@ import { isbn13 } from "./identifiers.mjs";
 
 async function metadata(url) {
   const res = await fetch(url, {
-    headers:{Accept:"application/json","User-Agent":"KidsTalesEcho/2.0 (bibliographic lookup)"},
+    headers:{Accept:"application/json","User-Agent":"KidsTalesAtlas/2.0 (bibliographic lookup)"},
     signal:AbortSignal.timeout(20000),
   });
   if (!res.ok) throw Error("Metadata lookup failed: " + res.status + " at " + url);

@@ -25,7 +25,7 @@ SPECIAL = {
 
 
 def read_url(url):
-    request = Request(url, headers={"User-Agent": "KidsTalesEcho/1.0 (geographic reference data)"})
+    request = Request(url, headers={"User-Agent": "KidsTalesAtlas/1.0 (geographic reference data)"})
     with urlopen(request, timeout=45) as response:
         return response.read()
 

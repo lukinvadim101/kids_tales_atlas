@@ -40,7 +40,7 @@ assert.equal(defaults.books[0].pages, null);
 const files = new Set(await readdir(root, { recursive: true }));
 for (const file of files) {
   if (["assets", "js", "assets/relief.jpg", "assets/world.json"].includes(file)) continue;
-  assert.match(file, /^(index\.html|catalog\.json|(?:library|globe)\.css|js\/(?:app|catalog|catalog-terms|catalog-language|source-card|ui|map|book-card|globe|globe-surface)\.js)$/);
+  assert.match(file, /^(index\.html|catalog\.json|(?:library|globe)\.css|js\/(?:app|catalog|catalog-terms|catalog-language|source-card|storage|ui|map|book-card|globe|globe-surface)\.js)$/);
   const text = await read(file);
   assert.doesNotMatch(text, /\/api\/|OCR_SPACE_API_KEY|ATLAS_PASSWORD|peter-rabbit|thumb20|\.env\.online|\.local\/|["']\/(assets|js)\//);
   if (file.endsWith(".js")) {

@@ -1,3 +1,4 @@
+import { readStored, storageKey } from "./storage.js";
 import { t } from "./catalog-language.js";
 import { countryName, term } from "./catalog-terms.js";
 import { openReadingRoom } from "./reading-room.js";
@@ -99,10 +100,6 @@ function download(blob, filename) {
   a.href = url; a.download = filename; a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
-function savedSettings(key) {
-  try { return JSON.parse(localStorage.getItem(key) ?? localStorage.getItem(key.replace("kids-tales-echo.", "world-story-atlas."))) || {}; } catch { return {}; }
-}
-
 export function showScanReader(work, dismiss, initialPage) {
   closeReader();
   dispose = openReadingRoom(work, dismiss, details(work, false), initialPage);
@@ -130,7 +127,8 @@ export function showReader(work, back = "#explore", { audioProvider = null } = {
   }
 
   const speech = new GoogleSpeechService(), audio = new AudioStoryService(audioProvider);
-  const savedKey = 'kids-tales-echo.audio-tale.' + work.id, saved = savedSettings(savedKey);
+  const suffix = "audio-tale." + work.id;
+  const savedKey = storageKey(suffix), saved = readStored(suffix) || {};
   const books = new Map();
   let version = versions.find(v => v.id === saved.versionId) || versions[0], pageIndex = 0, panel = "read";
   const recorder = new GoogleRecordingProvider();

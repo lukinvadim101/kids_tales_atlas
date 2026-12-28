@@ -1,4 +1,4 @@
-# Deploy Kids’ Tales Echo
+# Deploy Kids' Tales Atlas
 
 ## Choose what readers see
 
@@ -14,7 +14,7 @@ Both use the same 4,851-book index, search, filters, globe, random selection and
 
 ## First release of the full reader
 
-1. Use a **private GitHub repository** for this project. The source tree contains research snapshots, sample scans and translations outside the public export. Verify `git status --ignored --short` excludes `.env.online`, `.local/`, `node_modules/` and `dist/`. Push the committed `main` branch to an empty private repository. With an authenticated GitHub CLI, `gh repo create world-story-atlas --private --source=. --remote=origin --push` creates and uploads it. Skip creation if a remote already exists.
+1. Use a **private GitHub repository** for this project. The source tree contains research snapshots, sample scans and translations outside the public export. Verify `git status --ignored --short` excludes `.env.online`, `.local/`, `node_modules/` and `dist/`. Push the committed `main` branch to an empty private repository. With an authenticated GitHub CLI, `gh repo create kids_tales_atlas --private --source=. --remote=origin --push` creates and uploads it. Skip creation if a remote already exists.
 2. Wait for the **Checks** workflow to pass. It tests both builds, starts a container with temporary credentials and transcribes the supplied fox image without an external OCR account.
 3. In the [Render dashboard](https://dashboard.render.com/), select **New → Blueprint**, connect that repository and choose `main`. Review [render.yaml](../render.yaml) and the quoted cost before applying. It provisions a paid Standard service and 1 GB [persistent disk](https://render.com/docs/disks). Keep one instance. PGlite locks its directory exclusively.
 4. Open the service's HTTPS URL. The username is `reader`. Retrieve the generated `ATLAS_PASSWORD` in the service's Environment settings and save it in a password manager. Anyone with this password can read and change shared translations and consume quotas. Rotate it if access changes. For a personal domain, set a subdomain such as `books.example.org` in [Custom Domains](https://render.com/docs/custom-domains) and follow the displayed DNS instructions. The reader expects the root of its hostname.
@@ -40,7 +40,7 @@ Open [the test reader](http://127.0.0.1:10000/#story/online-fox). Use plain HTTP
 
 ## Optional public catalog
 
-1. Run `npm run check:public` and `npm run preview` with Node 24. Open [the subpath preview](http://127.0.0.1:4180/world-story-atlas/). The static build reads local snapshots without a database, installed packages, credentials or network calls. It replaces the generated `dist/` directory.
+1. Run `npm run check:public` and `npm run preview` with Node 24. Open [the subpath preview](http://127.0.0.1:4180/kids_tales_atlas/). The static build reads local snapshots without a database, installed packages, credentials or network calls. It replaces the generated `dist/` directory.
 2. Review catalog metadata reuse, source credits and a corrections contact before publication. Follow [source notes](SOURCES.md) for [ICDL](https://www.childrenslibrary.org/) and [Тогда × МИРА](https://www.togdazine.ru/rubric/15). The export contains bibliographic fields and links. It omits covers, scans, copied summaries, reader code, translations and audio. The future [translation pilot](TRANSLATION-PLAN.md) is separate.
 3. If the repository plan supports [Pages from a private repository](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages), choose **Settings → Pages → Source → GitHub Actions**. Then select **Actions → Publish catalog to GitHub Pages → Run workflow** on `main`. Only `dist/` is uploaded. The resulting site may be public even with private source code. If private-repository Pages is unavailable, publish only the contents of `dist/` from a separate public repository. Keep the full source private.
 4. Test the workflow URL on mobile and desktop. Check the three locales, globe, search, filters, page navigation, random selection, bookmarks, refresh and direct links such as `#story/togda-11430`. Before opening an external link all app requests should stay under the site path. Check the network panel for missing assets or API requests.

@@ -109,7 +109,7 @@ def build(cache):
         f=cache/path.replace("/","-")
         if not f.exists():
             time.sleep(.3)
-            with urlopen(Request(BASE+path,headers={"User-Agent":"KidsTalesEcho/2 (selected catalog metadata)"}),timeout=30) as res:
+            with urlopen(Request(BASE+path,headers={"User-Agent":"KidsTalesAtlas/2 (selected catalog metadata)"}),timeout=30) as res:
                 f.write_bytes(res.read())
         return f.read_text(encoding="utf-8")
     selected = {f"books/{key[0]}/{key}/index.html":key for key in SELECTED}

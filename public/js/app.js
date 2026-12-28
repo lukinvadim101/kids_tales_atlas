@@ -1,3 +1,4 @@
+import { readStored, savedScanIds } from "./storage.js";
 import { startCatalog } from "./catalog.js";
 import { sampleBook, sampleId } from "./peter-rabbit.js";
 import { closeReader, showScanReader } from "./reader.js";
@@ -9,12 +10,10 @@ function showCatalogBookmarks(books) {
   const byId = new Map(books.map(book => [book.id, book]));
   byId.set(sampleId, byId.get(sampleId) || sampleBook);
   try {
-    const ids = new Set(Object.keys(localStorage).filter(key => /^(kids-tales-echo|world-story-atlas)\.scan\./.test(key)).map(key => key.split(".scan.")[1]));
-    for (const id of ids) {
+    for (const id of savedScanIds()) {
       const book = byId.get(id);
       if (!book) continue;
-      let state;
-      try { state = JSON.parse(localStorage.getItem("kids-tales-echo.scan." + id) || localStorage.getItem("world-story-atlas.scan." + id)); } catch { continue; }
+      const state = readStored("scan." + id);
       if (!Array.isArray(state?.marks)) continue;
       for (const n of state.marks.filter(n => Number.isInteger(n) && n > 0).sort((a,b) => a-b)) {
         const link = document.createElement("a");

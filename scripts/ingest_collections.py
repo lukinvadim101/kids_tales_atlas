@@ -123,7 +123,7 @@ def fetch(url, path):
     if path.is_file():
         return path
     print(f"Downloading {url}", flush=True)
-    request = urllib.request.Request(url, headers={"User-Agent": "KidsTalesEcho/1.0 (curated research collection)"})
+    request = urllib.request.Request(url, headers={"User-Agent": "KidsTalesAtlas/1.0 (curated research collection)"})
     with urllib.request.urlopen(request, timeout=60) as response:
         data = response.read()
     if not data:
@@ -287,7 +287,7 @@ def records_for(pg, cache):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--cache", type=Path, default=Path(tempfile.gettempdir())/"kids-tales-echo-sources")
+    parser.add_argument("--cache", type=Path, default=Path(tempfile.gettempdir())/"kids-tales-atlas-sources")
     args = parser.parse_args()
     args.cache.mkdir(parents=True,exist_ok=True)
     records = [r for pg in BOOKS for r in records_for(pg,args.cache)]
