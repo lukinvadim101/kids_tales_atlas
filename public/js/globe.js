@@ -137,35 +137,58 @@ export class Globe3DProvider extends MapProvider {
     this.host.toggleAttribute("data-hide-labels", !this.layers.labels);
     this.draw();
   }
-  setPlaces(groups) {
-    this.places = groups.map((group) => {
-      const node = document.createElement("button");
-      node.type = "button";
-      node.className = "globe-pin";
-      node.dataset.place = group.name;
-      const count = group.workIds.length;
-      const label =
-        countryName(group.name) + " · " + t("Найдено книг: ") + count;
-      node.setAttribute("aria-label", label);
-      node.title = label;
-      const tip = document.createElement("span");
-      tip.className = "globe-pin-label";
-      tip.textContent = countryName(group.name);
-      node.append(tip);
-      return {
-        ...group,
-        node,
-        point: position(group.longitude, group.latitude),
-      };
+  setPlaces(groups, country = "") {
+    const previous = new Map(this.places.map(p => [p.name, p.node]));
+    this.places = groups.map(group => {
+      let node = previous.get(group.name);
+      if (node) previous.delete(group.name);
+      else {
+        node = document.createElement("button");
+        node.type = "button";
+        node.className = "globe-pin";
+        node.dataset.place = group.name;
+        const tip = document.createElement("span");
+        tip.className = "globe-pin-label";
+        node.append(tip);
+        this.pins.append(node);
+      }
+      const name = countryName(group.name), count = group.workIds.length;
+      node.setAttribute("aria-label", name + " · " + t("Найдено книг: ") + count);
+      node.setAttribute("aria-pressed", String(group.name === country));
+      node.firstElementChild.textContent = name + " · " + count;
+      return { ...group, node, point:position(group.longitude, group.latitude) };
     });
-    this.pins.replaceChildren(...this.places.map((x) => x.node));
+    for (const node of previous.values()) node.remove();
+
+    const only = this.places.length === 1 ? this.places[0] : null;
+    this.host.toggleAttribute("data-single", !!only);
+    if (only && country) {
+      this.focus(only.longitude, only.latitude, country, 500);
+    } else {
+      this.selected = 0;
+      this.selectedPlace = null;
+      if (only) this.moveTo(only.longitude, only.latitude, 1, 500);
+      else if (this.places.length && !this.places.some(p => this.pinInView(p.point))) {
+        const first = this.places[0];
+        this.moveTo(first.longitude, first.latitude, 1, 500);
+      } else if (this.single) {
+        this.moveTo(this.lon, this.lat, 1, 400);
+      }
+    }
+    this.single = only;
     this.draw();
+  }
+  pinInView(point) {
+    // A direct search link can load before the first frame has been drawn.
+    if (!this.view) return dot(point, position(this.lon, this.lat)) > 0.1;
+    const [x, y, z] = this.project(point);
+    return z > 0.1 && x >= 0 && y >= 0 && x <= this.view.width && y <= this.view.height;
   }
   // Country and place names are optional, for callers focusing a naked coordinate.
   focus(lon, lat, country, durationMs = 850) {
     if (!Number.isFinite(lon) || !Number.isFinite(lat)) return;
     const id = this.maps.countries.find((x) => x.name === country)?.id;
-    this.selected = id || this.atCoordinate(lon, lat)?.id || 0;
+    this.selected = country ? (id || 0) : (this.atCoordinate(lon, lat)?.id || 0);
     this.selectedPlace = this.places.find(
       (p) =>
         Math.abs(p.latitude - lat) < 0.01 &&
@@ -231,14 +254,10 @@ export class Globe3DProvider extends MapProvider {
   selectPin(name) {
     const p = this.places.find((p) => p.name === name);
     if (!p) return;
-    this.focus(p.longitude, p.latitude, p.country);
     this.onSelect(p.name, "place");
   }
   selectCountry(country) {
     if (!country) return;
-    this.selected = country.id;
-    this.selectedPlace = null;
-    this.draw();
     this.onSelect(country.name, "country");
   }
   bindControls() {
@@ -371,7 +390,8 @@ export class Globe3DProvider extends MapProvider {
           this.zoom(1 / 1.2);
           break;
         case "Home":
-          this.reset();
+          this.onSelect(null, "country");
+          if (!this.single) this.reset();
           break;
         case "Enter":
           if (this.view)
@@ -404,7 +424,7 @@ export class Globe3DProvider extends MapProvider {
       this.level = m.level + m.dz * ease;
       if (t === 1) this.motion = null;
     }
-    const spin = this.visible && !this.motion && !this.pointers.size &&
+    const spin = this.visible && !this.single && !this.motion && !this.pointers.size &&
       !prefersReducedMotion() && !this.host.matches(":focus-visible, :has(:focus-visible)") &&
       !(matchMedia("(hover: hover)").matches && this.host.matches(":hover"));
     if (spin && this.lastSpin != null) {
@@ -548,13 +568,13 @@ export class Globe3DProvider extends MapProvider {
         x > width ||
         y < 0 ||
         y > height;
+      p.node.toggleAttribute("data-selected", this.selectedPlace === p.name);
       if (p.node.hidden) continue;
       p.node.style.left = x + "px";
       p.node.style.top = y + "px";
       p.node.style.zIndex = String(
         Math.round(z * 30) + (this.selectedPlace === p.name ? 40 : 0),
       );
-      p.node.toggleAttribute("data-selected", this.selectedPlace === p.name);
     }
   }
   destroy() {
@@ -569,7 +589,7 @@ export class Globe3DProvider extends MapProvider {
     this.overlay.remove();
     this.pins.remove();
     this.host.classList.remove("spherical-atlas");
-    for (const key of ["renderer", "close", "hideLabels", "dragging"])
+    for (const key of ["renderer", "single", "close", "hideLabels", "dragging"])
       delete this.host.dataset[key];
   }
 }

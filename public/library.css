@@ -6,8 +6,8 @@ button,select,input{background:white;border:1px solid #a6b3aa;border-radius:.45r
 .brand{display:flex;gap:.6rem;align-items:center;font: bold 1.35rem var(--serif);text-decoration:none}.icon{width:1.45rem;height:1.45rem}
 main{width:min(90%,76rem);margin:0 auto 4rem}.intro{padding:2.8rem 0 1.4rem}.intro p{color:var(--muted);margin:0}.intro h1{margin:.2rem 0;font:normal clamp(2.5rem,5vw,4.5rem)/1.12 var(--serif)}
 #filters{display:flex;align-items:end;gap:.8rem;flex-wrap:wrap;border-block:1px solid var(--line);padding:1rem 0}#filters label{display:grid;gap:.3rem;font-size:.9rem;flex:1;min-width:10rem}#filters select,#filters input{width:100%;height:2.7rem}#count,.book p{color:var(--muted)}
-#shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(12rem,100%),1fr));gap:2rem 1.3rem}.book{text-decoration:none;min-width:0}.book:hover h2{text-decoration:underline}.cover{display:grid;place-items:center;height:13rem;background:#e8eddf;border-radius:.6rem;padding:1rem}.book:nth-child(3n+2) .cover{background:#f1e6d9}.book:nth-child(3n) .cover{background:#e3ecee}.cover img{max-width:100%;max-height:11rem;box-shadow:0 3px 9px #21342c33}.book h2{font:1.32rem/1.2 var(--serif);margin:.7rem 0 .2rem;overflow-wrap:anywhere}.book p{font-size:.92rem;margin:0}
-@media(max-width:540px){#shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem .8rem}.cover{height:10rem}.cover img{max-height:8rem}#filters label{min-width:7rem}.intro{padding-top:1.8rem}main{width:94%}}
+#shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(14rem,100%),1fr));gap:2rem 1.3rem}.book{text-decoration:none;min-width:0}.book:hover h2{text-decoration:underline}.cover{display:grid;place-items:center;aspect-ratio:3/4;background:#e8eddf;border-radius:.6rem;overflow:hidden;grid-template:minmax(0,1fr)/minmax(0,1fr)}.book:nth-child(3n+2) .cover{background:#f1e6d9}.book:nth-child(3n) .cover{background:#e3ecee}.cover img{width:100%;height:100%;object-fit:contain}.book h2{font:1.32rem/1.2 var(--serif);margin:.7rem 0 .2rem;overflow-wrap:anywhere}.book p{font-size:.92rem;margin:0}
+@media(max-width:540px){#shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem .8rem}#filters label{min-width:7rem}.intro{padding-top:1.8rem}main{width:94%}}
 
 .atlas {
   display: grid;
@@ -66,6 +66,7 @@ main{width:min(90%,76rem);margin:0 auto 4rem}.intro{padding:2.8rem 0 1.4rem}.int
 
 #random:hover:enabled {background:#ffe7b7}
 #filters label {grid-template-columns:minmax(0,1fr)}
+#filters label:has(#genre) { flex-grow:1.65 }
 #filters select {min-width:0}
 @media(max-width:650px) {
   #filters {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -73,11 +74,11 @@ main{width:min(90%,76rem);margin:0 auto 4rem}.intro{padding:2.8rem 0 1.4rem}.int
   #filters select {font-size:1rem;padding-inline:.4rem}
 }
 
-#filters .search { flex-basis:100%; min-width:0; grid-column:1/-1 }
-#filters .search input { min-width:0 }
 .cover .icon { width:3rem; height:3rem; opacity:.68 }
 .book p, #catalog-marks li { overflow-wrap:anywhere }
 @media(max-width:540px) {
+  #filters label:has(#source, #genre) { grid-column:1/-1 }
+  .book h2 { font-size:1.13rem; hyphens:auto }
   #shelf-pages { gap:.5rem; flex-wrap:wrap }
   #shelf-pages button { padding:.5rem; max-width:40% }
 }

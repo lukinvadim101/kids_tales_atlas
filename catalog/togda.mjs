@@ -9,6 +9,7 @@ export function togdaBook(record) {
   const key = new URL(record.url).pathname.match(/^\/article\/(\d+)$/)?.[1];
   return {
     key, url: record.url, cover: record.cover,
+    details: { illustrator: record.artist, publisher: record.publisher, published: record.date },
     title: record.label.match(/^(«.*»)(?:[.\s]|$)/u)?.[1] || record.label,
     author: record.author || "", languages: ["ru"], genres: ["Children’s books"],
     yearFrom: years[0], yearTo: years.at(-1), pages: record.pages.length, scanPaths: record.pages, places: [institution],

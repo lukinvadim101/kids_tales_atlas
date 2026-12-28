@@ -2,11 +2,12 @@ import { listBookmarks, showSource } from "./source-card.js";
 import { countryName, term } from "./catalog-terms.js";
 import { t, locale, setupLanguage } from "./catalog-language.js";
 import { Globe3DProvider } from "./globe.js";
+import { groupPlaces } from "./map.js";
 import { bookCard } from "./book-card.js";
 import { $, get, hydrate } from "./ui.js";
 
 let mode, sources, localize;
-const filterKeys = ["source", "genre", "language", "place", "q"];
+const filterKeys = ["source", "genre", "language", "place"];
 const form = $("#filters"), shelf = $("#shelf"), notice = $("#notice");
 let books = [], generation = 0, lastBook, returnScroll = 0;
 
@@ -22,24 +23,39 @@ function fill(select, values, label) {
   for (const [name, value] of choices) select.add(new Option(name, value));
 }
 
+const place = $("#place"), source = $("#source"), genre = $("#genre");
+
+function subcollections(value = genre.value) {
+  const counts = new Map();
+  for (const book of books) {
+    if (source.value && book.source_id !== source.value) continue;
+    for (const name of book.genres) counts.set(name, (counts.get(name) || 0) + 1);
+  }
+  genre.replaceChildren(new Option(t("Все подколлекции"), ""));
+  fill(genre, counts.keys(), key => term(key) + " · " + counts.get(key));
+  genre.value = counts.has(value) ? value : "";
+  genre.disabled = !counts.size;
+}
+
+let globe, groups;
+
+function syncGlobe() {
+  if (!globe) return;
+  const visible = place.value ? [groups.get(place.value)].filter(Boolean) : [...groups.values()];
+  globe.setPlaces(visible.map(group => ({ ...group, workIds:[...group.workIds] })), place.value);
+}
+
 async function mountGlobe() {
   const world = await get("./assets/world.json");
-  const groups = new Map();
-  for (const book of books) {
-    for (const place of book.places) {
-      if (!place.country || !Number.isFinite(place.longitude) || !Number.isFinite(place.latitude)) continue;
-      if (!groups.has(place.country)) groups.set(place.country, {...place, name: place.country, workIds: new Set()});
-      groups.get(place.country).workIds.add(book.id);
-    }
-  }
-  const globe = new Globe3DProvider();
+  globe = new Globe3DProvider();
   globe.mount($("#globe"), world, country => {
-    if (![...$("#place").options].some(option => option.value === country)) return;
-    $("#place").value = country;
+    if (country ? !groups.has(country) : !place.value) return;
+    place.value = country && country !== place.value ? country : "";
     updateFilters();
-    $("#collection").scrollIntoView();
+    if (country) place.scrollIntoView({block:"nearest"});
   });
-  globe.setPlaces([...groups.values()].map(group => ({...group, workIds: [...group.workIds]})));
+  groups ??= groupPlaces(books);
+  syncGlobe();
   $("#globe-in").onclick = () => globe.zoom(1.2);
   $("#globe-out").onclick = () => globe.zoom(1 / 1.2);
 }
@@ -67,24 +83,30 @@ function catalogHash() {
 
 function draw() {
   const collection = $("#source").value;
-  const genre = $("#genre").value, language = $("#language").value;
-  const country = $("#place").value;
-  const query = $("#q").value.trim().toLocaleLowerCase(locale);
-  matches = books.filter(book => {
-    if (query && ![book.title, book.author].some(text => text.toLocaleLowerCase(locale).includes(query))) return false;
-    const allYears = from.value === from.min && to.value === to.max;
+  const language = $("#language").value;
+  const allYears = from.value === from.min && to.value === to.max;
+  const candidates = books.filter(book => {
     const yearMatches = allYears || (book.yearFrom != null && book.yearFrom <= to.valueAsNumber && (book.yearTo ?? book.yearFrom) >= from.valueAsNumber);
     return yearMatches && (!collection || book.source_id === collection) &&
-      (!country || book.places.some(p => p.country === country)) &&
-      (!language || book.languages.includes(language)) && (!genre || book.genres.includes(genre));
+      (!language || book.languages.includes(language)) && (!genre.value || book.genres.includes(genre.value));
   });
+  // Keep other eligible countries available for switching by clicking the globe surface.
+  groups = groupPlaces(candidates);
+  const selected = groups.get(place.value);
+  matches = place.value ? candidates.filter(book => selected?.workIds.has(book.id)) : candidates;
+  syncGlobe();
   $("#count").textContent = matches.length ? t("Найдено книг: ") + matches.length : t("По этим условиям книг не найдено.");
   $("#random").disabled = !matches.length;
   renderPage();
 }
 
 shelf.addEventListener("error", event => {
-  if (event.target.matches(".cover img")) event.target.hidden = true;
+  const image = event.target;
+  if (!image.matches(".cover img")) return;
+  if (image.dataset.fallback) {
+    image.src = image.dataset.fallback;
+    delete image.dataset.fallback;
+  } else image.hidden = true;
 }, true);
 
 let renderVersion = 0;
@@ -118,6 +140,7 @@ $("#random").onclick = () => {
 };
 
 function updateFilters(event) {
+  if (event?.target === source) subcollections();
   if (from.valueAsNumber > to.valueAsNumber) {
     if (event?.target === from) to.value = from.value;
     else from.value = to.value;
@@ -155,6 +178,7 @@ async function route() {
     const params = new URLSearchParams(query);
     page = Math.max(1, Number.parseInt(params.get("page"), 10) || 1);
     for (const key of filterKeys) $("#" + key).value = params.get(key) || "";
+    subcollections(params.get("genre"));
     from.value = params.get("yearFrom") || from.min;
     to.value = params.get("yearTo") || to.max;
     if (from.valueAsNumber > to.valueAsNumber) to.value = from.value;
@@ -223,7 +247,6 @@ export async function startCatalog(adapter) {
     displayYears();
     fill($("#place"), books.flatMap(b => b.places.map(p => p.country)).filter(Boolean), countryName);
     fill($("#language"), books.flatMap(b => b.languages), lang);
-    fill($("#genre"), books.flatMap(b => b.genres), term);
     window.addEventListener("hashchange", route);
     await route();
     mountGlobe().catch(() => { $(".planet").hidden = true; });

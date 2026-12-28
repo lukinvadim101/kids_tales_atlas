@@ -30,14 +30,13 @@
       </section>
 
       <h2 class="collection-title" id="collection" tabindex="-1">Библиотека детских книг</h2>
-      <form id="filters" role="search">
-        <label class="search">Поиск<input id="q" type="search" placeholder="Название или автор"></label>
+      <form id="filters" aria-labelledby="collection">
         <label>Коллекции<select id="source">
           <option value="">Все коллекции</option>
         </select></label>
+        <label>Подколлекции<select id="genre"><option value="">Все подколлекции</option></select></label>
         <label>Страна<select id="place"><option value="">Все страны</option></select></label>
         <label>Язык<select id="language"><option value="">Все языки</option></select></label>
-        <label>Жанр<select id="genre"><option value="">Все жанры</option></select></label>
         <fieldset class="years">
           <legend>Годы издания</legend>
           <div class="year-values"><output for="yearFrom"></output><output for="yearTo"></output></div>

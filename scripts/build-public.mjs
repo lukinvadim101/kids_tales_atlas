@@ -19,7 +19,7 @@ const html = template.replace("<!-- catalog -->", () => layout[1]);
 await rm(dist, { recursive: true, force: true });
 for (const folder of ["js/", "assets/", "ocr/"]) await mkdir(new URL(folder, dist), { recursive: true });
 for (const file of assets) await copyFile(new URL("public/" + file, root), new URL(file, dist));
-for (const file of ["app.js", "translation.js", "ocr.js"])
+for (const file of ["app.js", "translation.js", "ocr.js", "book.js", "speech.js", "text.js", "editions.js", "zoom.js"])
   await copyFile(new URL("pages/" + file, root), new URL("js/" + file, dist));
 
 // Tesseract chooses one LSTM core for the browser's WebAssembly capabilities.

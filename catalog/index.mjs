@@ -26,6 +26,12 @@ function previewFields(source, row, id) {
   if (cover.protocol !== "https:" || cover.origin !== source.origin || cover.username || cover.password ||
       cover.search || cover.hash || !/\.jpe?g$/i.test(cover.pathname)) throw Error("Invalid cover for " + id);
   const fields = { cover_reference_url: cover.href };
+  const details = {};
+  for (const field of ["illustrator", "translator", "publisher", "published", "country", "contributor", "isbn"]) {
+    const value = row.details?.[field];
+    if (typeof value === "string" && value.trim()) details[field] = value.trim();
+  }
+  if (Object.keys(details).length) fields.details = details;
   if (row.scanPaths) {
     if (!Array.isArray(row.scanPaths) || row.scanPaths.length !== row.pages ||
         row.scanPaths.some(path => typeof path !== "string" || !/^\/(images\/gallery|upload\/images)\/[a-z0-9/_-]+\.jpe?g$/i.test(path)))

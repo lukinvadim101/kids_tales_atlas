@@ -1,7 +1,10 @@
-export function scanPageUrl(work, page) {
+export function scanPageUrl(work, page, thumbnail = false) {
   if (work.source_id === "demo") return work.source_url;
-  if (work.source_id === "togda") return new URL(work.scan_pages[page - 1], work.source_url).href;
-  return new URL(`images/${work.source_identifier}-${work.scan_pages?.[page - 1] ?? String(page).padStart(4, "0")}-thumb20.jpg`, work.original_url).href;
+  if (work.source_id === "togda") {
+    const path = work.scan_pages[page - 1];
+    return new URL(thumbnail ? path.replace("/1170/", "/555/") : path, work.source_url).href;
+  }
+  return new URL(`images/${work.source_identifier}-${work.scan_pages?.[page - 1] ?? String(page).padStart(4, "0")}-thumb20${thumbnail ? "-mini" : ""}.jpg`, work.original_url).href;
 }
 // Prefer language-specific OCR. Use script models where no dedicated pack exists.
 export const ocrPacks = {

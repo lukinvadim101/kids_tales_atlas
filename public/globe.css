@@ -81,6 +81,11 @@
   pointer-events: none;
   display: none;
 }
+.globe-pin:hover, .globe-pin:focus-visible { z-index:80 !important }
+.spherical-atlas[data-single] .globe-pin-label {
+  top:100%; left:50%; transform:translateX(-50%); font-size:14px;
+}
+.spherical-atlas[data-single] .globe-pin-label,
 .globe-pin:hover .globe-pin-label,
 .globe-pin:focus-visible .globe-pin-label,
 .globe-pin[data-selected] .globe-pin-label,

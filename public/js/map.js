@@ -1,3 +1,17 @@
+// Multiple roles in one country still count as one book on its pin.
+export function groupPlaces(books) {
+  const groups = new Map();
+  for (const book of books) {
+    for (const place of book.places) {
+      if (!place.country || !Number.isFinite(place.longitude) || !Number.isFinite(place.latitude)) continue;
+      if (!groups.has(place.country))
+        groups.set(place.country, { ...place, name:place.country, workIds:new Set() });
+      groups.get(place.country).workIds.add(book.id);
+    }
+  }
+  return groups;
+}
+
 // Geographic coordinates enter at this boundary. Pixel transforms never leave the provider.
 export class MapProvider {
   mount(host, features, onSelect) {

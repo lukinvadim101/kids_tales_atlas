@@ -9,15 +9,17 @@ The [library registry](../catalog/index.mjs) loads offline snapshots through one
 | Entry | `public/index.html` and `public/js/app.js` | `pages/index.html` and `pages/app.js` assembled into `dist/` |
 | Catalog input | `GET /api/catalog` includes reader flags and cover references | Relative `catalog.json` with source links and image references |
 | Story route | Reader lookup for enabled editions, otherwise a source card | Page viewer over the globe or a source card for link-only collections |
-| Persistence | Browser settings and bookmarks, shared PGlite cache | Browser settings, reading positions and bookmarks |
+| Persistence | Browser settings and bookmarks, shared PGlite cache | Browser settings, reading positions, bookmarks, localized headings and the last 50 page readings |
 
-The catalog markup between the two markers in `public/index.html` is reused at build time. The renderer in `public/js/catalog.js` handles search, filters, dates, pagination, random selection and hash routing. The source picker comes from the registry. The globe groups all catalog records by associated country. Selecting a marker updates the country filter. A pin can represent an institution, setting or origin. Each geographic association retains its role. The renderer consumes WGS84 degrees and Natural Earth geometry.
+The catalog markup between the two markers in `public/index.html` is reused at build time. The renderer in `public/js/catalog.js` handles filters, dates, pagination, random selection and hash routing. The collection picker comes from the registry. Subcollections are the genres available within the selected collection. Before pagination, the globe groups matching books by country and counts each book once per country. Choosing a country in the form or on the globe focuses its pin. Selecting it again clears only the country filter. A pin can represent an institution, setting or origin. Each geographic association retains its role. The renderer consumes WGS84 degrees and Natural Earth geometry.
 
 ## Pages viewer
 
 `pages/app.js` shows a modal over the globe and uses `public/js/scan-page.js` for remote page URLs. Togda provides individual paths. ICDL uses numbered images. When an ICDL page count is unknown, a failed page turn preserves the last loaded scan and offers a retry and a link to the library. The URL and on-device position change only after a successful load. The viewer makes no requests to the private API.
 
-`pages/translation.js` handles per-page consent, cancellation and editing. It keeps up to 50 readings in tab memory, keyed by scan URL and source language. Editing invalidates translations for that reading. Page changes cancel pending work.
+`pages/book.js` renders bibliographic fields from the Togda and ICDL snapshots. It uses reviewed headings or MyMemory for the open book. The original credits and library link remain available in **About the book**. Page thumbnails use library images and never trigger OCR.
+
+`pages/translation.js` processes the visible page while the reader has translation enabled. It keeps up to 50 readings in local storage, keyed by scan URL and source language, with an in-memory fallback. Editing invalidates translations for that reading. Browser speech reads either the displayed translation or the current transcript in OCR-only mode. Page changes cancel pending work and stop browser speech. `pages/editions.js` supplies reviewed readings for specific scans. Edits take precedence. `pages/text.js` joins wrapped words and cleans translation output before display and speech. OCR uses line spacing, paragraph boundaries and dialogue markers to group prose. Translation preserves the paragraphs.
 
 `pages/ocr.js` requests the selected JPEG through wsrv.nl, which caches the scan and returns a browser-readable image. The Pages build copies Tesseract.js 7 and its WebAssembly cores (Apache-2.0) with their licenses. The browser loads the worker and one core on demand and can cache the selected tessdata_fast 4.1.0 model from GitHub. `public/js/my-memory.js` splits text into UTF-8 queries and validates results for both readers. Only the private reader has a local model fallback.
 

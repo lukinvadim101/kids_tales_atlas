@@ -5,13 +5,13 @@
 | | Private reader on Render | Public catalog on GitHub Pages |
 | --- | --- | --- |
 | Open a book | Integrated scan reader | Page viewer over the globe, with a link to the library |
-| OCR and translation | Server OCR and online translation | On-device OCR and online translation with per-page consent |
-| Read-aloud and shared corrections | Yes | No |
+| OCR and translation | Server OCR and online translation | On-device OCR and online translation while the panel is open |
+| Read-aloud and corrections | Online audio and shared edits | Browser voices and device-local edits |
 | Sign-in | One shared household password | None in the app |
 | Hosting | One paid Docker service and persistent disk | Static files in `dist/` |
 | Updates | Push to the linked branch and pass CI | Manually run the Pages workflow |
 
-Both use the same 4,851-book index, search, filters, globe, random selection and on-device bookmarks. The Pages viewer loads remote images directly. The full reader uses Node to protect credentials, run Tesseract and save work in PGlite. Your computer can be off after deployment.
+Both use the same 4,851-book index, subcollections, filters, globe, random selection and on-device bookmarks. The Pages viewer loads remote images directly. The full reader uses Node to protect credentials, run Tesseract and save work in PGlite. Your computer can be off after deployment.
 
 ## First release of the full reader
 
@@ -42,9 +42,9 @@ Open [the test reader](http://127.0.0.1:10000/#story/online-fox). Use plain HTTP
 ## Optional public catalog
 
 1. Run `npm ci --ignore-scripts`, `npm run check:public` and `npm run preview` with Node 24. Open [the subpath preview](http://127.0.0.1:4180/kids_tales_atlas/). The static build reads local snapshots and copies Tesseract.js from installed packages. It needs no database, credentials or network calls. It replaces the generated `dist/` directory.
-2. Review catalog metadata reuse, source credits and a corrections contact before publication. Follow [source notes](SOURCES.md) for [ICDL](https://www.childrenslibrary.org/) and [Тогда × МИРА](https://www.togdazine.ru/rubric/15). The export includes bibliographic fields, links and image references. The browser loads covers and pages from the libraries. The artifact omits the images themselves, copied summaries, private reader code, translations and audio. The future [translation pilot](TRANSLATION-PLAN.md) is separate.
+2. Review catalog metadata reuse, source credits and a corrections contact before publication. Follow [source notes](SOURCES.md) for [ICDL](https://www.childrenslibrary.org/) and [Тогда × МИРА](https://www.togdazine.ru/rubric/15). The export includes bibliographic fields, links and image references. The browser loads covers and pages from the libraries. The artifact omits the images themselves, copied summaries, private reader code, user edits and audio. Review the localized headings and any proofread passages in `pages/editions.js` before publishing.
 3. If the repository plan supports [Pages from a private repository](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages), choose **Settings → Pages → Source → GitHub Actions**. Then select **Actions → Publish catalog to GitHub Pages → Run workflow** on `main`. Only `dist/` is uploaded. The resulting site may be public even with private source code. If private-repository Pages is unavailable, publish only the contents of `dist/` from a separate public repository. Keep the full source private.
-4. Test the workflow URL on mobile and desktop. Check the three locales, globe, search, filters, page navigation, random selection, bookmarks, refresh and direct links such as `#story/togda-11430`. Only cover and page requests should go to the two library origins. Check zoom, keyboard and swipe controls, close the viewer and confirm the shelf position is restored. Check the network panel for missing assets or private API requests.
-   - Open **Translate** on a permitted test page. Opening the panel and turning pages should contact no processing services. Confirm **OCR only** requests the selected scan via wsrv.nl and runs Tesseract in the browser. The first use downloads the language model from GitHub.
-   - Edit the recognized text and choose another language. Only **Translate text** should send the edited text to MyMemory. A failed translation should preserve the transcription. Language support, quotas, network access and browser memory can limit processing.
+4. Test the workflow URL on mobile and desktop. Check the three locales, globe, subcollections, filters, page navigation, random selection, bookmarks, refresh and direct links such as `#story/togda-11430`. Only cover and page requests should go to the two library origins. Check hover, tap, pinch, keyboard and swipe controls, close the viewer and confirm the shelf position is restored. Check the network panel for missing assets or private API requests.
+   - Use a permitted test page. Opening a book may translate public credits through MyMemory. Selecting **Translate** enables processing for the visible scan until the panel closes. Confirm **OCR only** requests the selected scan via wsrv.nl and runs Tesseract in the browser without sending the page text to MyMemory. The first use downloads the language model from GitHub.
+   - Edit the recognized text, then click **Translate text** or change the target to translate the edit. Try **Read aloud** and reload to verify local storage. A failed translation should preserve the transcription. Language support, quotas, network access and browser memory can limit processing.
 5. To remove a record, exclude it from its adapter or snapshot, adjust the expected counts, rerun checks and publish again. For rollback revert the faulty change on `main` and run the workflow again. Preserve previous removals.

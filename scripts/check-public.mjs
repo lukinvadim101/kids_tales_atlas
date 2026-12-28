@@ -5,7 +5,56 @@ import { loadCatalog } from "../catalog/index.mjs";
 const root = new URL("../dist/", import.meta.url);
 const read = name => readFile(new URL(name, root), "utf8");
 const exported = JSON.parse(await read("catalog.json"));
-const { imageRequest } = await import("../dist/js/ocr.js");
+const { groupPlaces } = await import("../dist/js/map.js");
+const russianCollection = exported.books.filter(book => book.source_id === "togda");
+const pins = groupPlaces(russianCollection);
+assert.deepEqual([...pins.keys()], ["Russia"]);
+assert.equal(pins.get("Russia").workIds.size, russianCollection.length);
+const places = groupPlaces([
+  {id:"a", places:[{country:"A", longitude:1, latitude:2}, {country:"A", longitude:3, latitude:4}]},
+  {id:"b", places:[{country:"A", longitude:1, latitude:2}, {country:"B", longitude:3, latitude:4}]},
+]);
+assert.deepEqual([...places.get("A").workIds], ["a", "b"]);
+assert.deepEqual([...places.get("B").workIds], ["b"]);
+assert.equal(groupPlaces([]).size, 0);
+const { imageRequest, readLines } = await import("../dist/js/ocr.js");
+const { reviewedReading } = await import("../dist/js/editions.js");
+const { scanPageUrl } = await import("../dist/js/scan-page.js");
+const { cleanOutput, forTranslation } = await import("../dist/js/text.js");
+const { rankedVoices, passages } = await import("../dist/js/speech.js");
+const voices = ["Bells", "Eddy", "Samantha", "Daniel", "Milena"].map((name, i) => ({
+  name, lang:["en-US", "en-US", "en-US", "en-GB", "ru-RU"][i], localService:true,
+}));
+assert.deepEqual(rankedVoices(voices, "en", ["en-GB"]).map(v => v.name), ["Daniel", "Samantha", "Eddy"]);
+assert.equal(rankedVoices(voices, "ru")[0].name, "Milena");
+assert.equal(rankedVoices(voices, "es").length, 0);
+const spoken = passages("The little fox\nran home. Hello!\n\nHere we are.", "en");
+assert.deepEqual(spoken.map(p => p.text), ["The little fox ran home.", "Hello!", "Here we are."]);
+assert(spoken[1].pause > spoken[0].pause);
+const longSentence = "Очень длинная история, ".repeat(20).trim();
+const fragments = passages(longSentence, "ru");
+assert(fragments.every(p => p.text.length <= 180));
+assert.equal(fragments.map(p => p.text).join(" "), longSentence);
+assert.equal(cleanOutput("  ¿ Hola &amp; adiós ? <br/> It&#39;s   here ! "), "¿Hola & adiós?\nIt's here!");
+assert.equal(forTranslation("Краси-\nвый\nвелосипед!\n\nПуть"), "Красивый велосипед!\n\nПуть");
+const line = (text, y0, confidence = 95) => ({text, confidence, bbox:{y0, y1:y0+20}});
+const sample = readLines([{ paragraphs:[{ lines:[
+  line("1", 0), line("Вылетает из ворот", 30), line("и уносится вперед.", 55),
+  line("*", 100), line("ы", 180, 10), line("Он вперед летит, летит,", 420), line("2", 490),
+] }] }]);
+assert.equal(sample.text, "Вылетает из ворот и уносится вперед.\n\nОн вперед летит, летит,");
+assert.equal(sample.discarded, 4);
+const prose = readLines([{paragraphs:[
+  {lines:[line("  Краси-", 0), line("вый   велосипед  !", 25)]},
+  {lines:[line("А  где", 50), line("он  ?", 75)]},
+]}]);
+assert.equal(prose.text, "Красивый велосипед!\n\nА где он?");
+assert.equal(forTranslation("  One   line \n wraps .  \n \n\n Two\t lines !"), "One line wraps.\n\nTwo lines!");
+assert.equal(forTranslation("Name, .\nNext,"), "Name, Next,");
+assert.equal(readLines([{paragraphs:[
+  { lines:[line("Вперед,", 0)] }, { lines:[line("он летит.", 25), line("Новый абзац.", 63)] },
+]}]).text, "Вперед, он летит.\n\nНовый абзац.");
+assert.equal(forTranslation("大\n山"), "大山");
 const { myMemory } = await import("../dist/js/my-memory.js");
 const scan = "https://www.childrenslibrary.org/book/images/page.jpg";
 const proxy = imageRequest(scan);
@@ -40,13 +89,25 @@ for (const book of exported.books) {
     }
   }
   assert.deepEqual(Object.keys(book).sort(), [
-    "cover_reference_url",
+    "cover_reference_url", ...(book.details ? ["details"] : []),
     "author", "genres", "id", "languages", "pages", "places", ...(book.source_id === "togda" ? ["scan_pages"] : []), "source_id", "source_url", "title", "yearFrom", "yearTo",
   ].sort());
   for (const place of book.places)
     assert.deepEqual(Object.keys(place).sort(), ["country", "latitude", "longitude", "role"]);
 }
 assert.deepEqual(counts, { icdl: 4469, togda: 382 });
+const bicycle = exported.books.find(book => book.id === "togda-2275");
+const third = scanPageUrl(bicycle, 3);
+assert.equal(scanPageUrl(bicycle, 3, true), third.replace("/1170/", "/555/"));
+const reviewed = reviewedReading(third, "ru");
+assert.match(reviewed.ru, /Кто\? Куда\?[\s\S]*два блестящих колеса/);
+assert.match(reviewed.en, /bicycle[\s\S]*Two gleaming wheels/);
+assert.match(reviewed.es, /bicicleta[\s\S]*Dos ruedas relucientes/);
+assert.equal(reviewedReading(third, "en"), undefined);
+assert.equal(reviewedReading(scanPageUrl(bicycle, 4), "ru"), undefined);
+assert.deepEqual(bicycle.details, {illustrator:"Нина Кашина", publisher:"ГОСИЗДАТ", published:"1930"});
+assert.equal(exported.books.find(book => book.id === "icdl-pottale_00870012").details.publisher, "Henry Altemus Company");
+assert(!exported.books.some(book => book.details && ("Abstract" in book.details || "contributors" in book.details)));
 const example = {
   key: "one", title: "Example", url: "https://example.org/one", languages: ["en"],
   places: [], genres: [], cover: "private", description: "private",
@@ -78,7 +139,7 @@ for (const file of vendor) assert(files.has(file), file);
 for (const file of files) {
   if (file === "ocr" || vendor.includes(file)) continue;
   if (["assets", "js", "assets/relief.jpg", "assets/world.json"].includes(file)) continue;
-  assert.match(file, /^(index\.html|catalog\.json|(?:library|globe|viewer)\.css|js\/(?:app|translation|ocr|scan-text|my-memory|catalog|catalog-terms|catalog-language|source-card|storage|scan-page|ui|map|book-card|globe|globe-surface)\.js)$/);
+  assert.match(file, /^(index\.html|catalog\.json|(?:library|globe|viewer)\.css|js\/(?:app|translation|ocr|book|speech|text|zoom|editions|scan-text|my-memory|catalog|catalog-terms|catalog-language|source-card|storage|scan-page|ui|map|book-card|globe|globe-surface)\.js)$/);
   const text = await read(file);
   assert.doesNotMatch(text, /\/api\/|OCR_SPACE_API_KEY|ATLAS_PASSWORD|peter-rabbit|\.env\.online|\.local\/|["']\/(assets|js)\//);
   if (file.endsWith(".js")) {
@@ -89,6 +150,17 @@ for (const file of files) {
 const html = await read("index.html");
 assert(!html.includes("scan-reader"));
 assert(html.includes('id="page-viewer"'));
+assert(html.includes('id="page-previews"'));
+assert(html.includes('class="read-translation"'));
+const credits = [...html.matchAll(/<footer\b[^>]*>([\s\S]*?)<\/footer>/g)];
+assert.equal(credits.length, 2);
+assert(!credits[0][1].includes("mymemory.translated.net"));
+assert(credits[1][1].includes('href="https://mymemory.translated.net/"'));
+assert.match(credits[0][1], /<details>[\s\S]*?class="source-open"[\s\S]*?<\/details>/);
+assert(!html.includes('class="viewer-zoom"'));
+assert(!html.includes('id="q"'));
+assert(html.includes("Подколлекции"));
+assert(!html.includes("processing-note"));
 for (const host of new Set(exported.books.map(book => new URL(book.cover_reference_url).origin)))
   assert(html.includes(host), "Missing image origin " + host);
 for (const [, path] of html.matchAll(/(?:src|href)="\.\/([^"]+)"/g)) assert(files.has(path));

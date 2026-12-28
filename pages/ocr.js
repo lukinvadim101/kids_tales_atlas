@@ -1,5 +1,6 @@
 import { ocrPacks } from "./scan-page.js";
 import { cleanScanText } from "./scan-text.js";
+import { forTranslation } from "./text.js";
 
 const dataRoot = "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/4.1.0";
 const origins = new Set(["https://www.childrenslibrary.org", "https://www.togdazine.ru"]);
@@ -12,6 +13,58 @@ export function imageRequest(src) {
   const url = new URL("https://wsrv.nl/");
   url.search = new URLSearchParams({url:image.href, w:"1800", h:"2400", fit:"inside", we:"1", output:"png"});
   return url;
+}
+
+// On illustrated pages the first pass can read bits of a drawing as isolated glyphs.
+export function readLines(blocks) {
+  let text = "", score = 0, discarded = 0, bottom, previousParagraph;
+  for (const block of blocks || []) {
+    for (const paragraph of block.paragraphs) {
+      for (const line of paragraph.lines) {
+        const value = line.text.trim();
+        const letters = value.match(/\p{L}/gu)?.length || 0;
+        if ((!letters && !/\d/u.test(value)) || /^[-–— ]*\d{1,4}[-–— ]*$/.test(value) ||
+            (letters <= 2 && line.confidence < 60 && !/\d/u.test(value))) {
+          discarded++;
+          continue;
+        }
+        const {y0, y1} = line.bbox;
+        if (text) {
+          // OCR sometimes breaks a single sentence into separate blocks over illustrations.
+          const gap = (y0 - bottom) / Math.max(1, y1 - y0);
+          const spaced = gap > 1.2 || (gap > 0.75 && /[.!?…»”]$/u.test(text));
+          const newParagraph = previousParagraph !== paragraph && !/[-‐\u00ad,;]$/u.test(text)
+            && !/^\p{Ll}/u.test(value);
+          const dialogue = /^[—–]\s/u.test(value);
+          text += spaced || newParagraph || dialogue ? "\n\n" : "\n";
+        }
+        previousParagraph = paragraph;
+        text += value;
+        score += letters * (line.confidence - 35);
+        bottom = y1;
+      }
+    }
+  }
+  return { text: forTranslation(cleanScanText(text)), score, discarded };
+}
+
+// Suppress colored artwork while preserving the dark ink. Reuse the downloaded image.
+async function inkMask(bytes) {
+  const image = await createImageBitmap(new Blob([bytes]));
+  const canvas = document.createElement("canvas");
+  canvas.width = image.width;
+  canvas.height = image.height;
+  const ctx = canvas.getContext("2d");
+  ctx.drawImage(image, 0, 0);
+  image.close();
+  const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  const data = pixels.data;
+  for (let i = 0; i < data.length; i += 4) {
+    const dark = Math.max(data[i], data[i+1], data[i+2]) < 130;
+    data[i] = data[i+1] = data[i+2] = dark ? 0 : 255;
+  }
+  ctx.putImageData(pixels, 0, 0);
+  return canvas;
 }
 
 export async function recognize(src, language, signal, progress) {
@@ -45,10 +98,23 @@ export async function recognize(src, language, signal, progress) {
         worker = instance;
         if (signal.aborted) return worker.terminate();
         await worker.setParameters({ tessedit_pageseg_mode:Tesseract.PSM.AUTO });
-        return worker.recognize(new Uint8Array(bytes));
+        const pass = async input => {
+          signal.throwIfAborted();
+          const { data } = await worker.recognize(input, {}, { blocks:true });
+          return readLines(data.blocks);
+        };
+        const first = await pass(new Uint8Array(bytes));
+        if ((first.discarded >= 2 || first.score < 1000) && typeof createImageBitmap === "function") {
+          const mask = await inkMask(bytes).catch(() => null);
+          if (mask) {
+            const ink = await pass(mask);
+            if (ink.score > first.score) return ink;
+          }
+        }
+        return first;
       }).then(resolve, reject);
     });
-    return cleanScanText(result.data.text.trim());
+    return result.text;
   } catch {
     throw Error("Не удалось распознать страницу.");
   } finally {
