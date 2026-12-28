@@ -4,8 +4,11 @@ Explore 4,851 children's books from the International Children’s Digital Libra
 
 ## Run online
 
-- **Public catalog** — In [GitHub Pages settings](https://github.com/lukinvadim101/kids_tales_atlas/settings/pages), select **GitHub Actions** as the source. [Run the Pages workflow](https://github.com/lukinvadim101/kids_tales_atlas/actions/workflows/pages.yml) on `main`. Once deployed, [open the catalog](https://lukinvadim101.github.io/kids_tales_atlas/). Select a cover to flip through scans over the globe. Use the arrows or swipe to turn pages.
-- **Full reader** — For OCR, translation and read-aloud, choose **New → Blueprint** in [Render](https://dashboard.render.com/) and connect this repository. The [configuration](render.yaml) uses paid hosting. Sign in as `reader` with the generated `ATLAS_PASSWORD`.
+[Open Kids' Tales Atlas](https://lukinvadim101.github.io/kids_tales_atlas/). Choose a cover and swipe or use the arrows to turn pages over the globe.
+
+Select **Translate** and choose a target language or **OCR only**. With your consent, wsrv.nl fetches and caches the selected scan. OCR runs in your browser. Translation sends the text to MyMemory. You can correct the text and translate again.
+
+[Publish updates from main](https://github.com/lukinvadim101/kids_tales_atlas/actions/workflows/pages.yml) with **Run workflow**. For read-aloud and shared corrections, see [private hosting](docs/DEPLOYMENT.md).
 
 ## Run locally
 

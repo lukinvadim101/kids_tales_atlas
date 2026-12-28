@@ -1,3 +1,5 @@
+import { myMemory } from "../public/js/my-memory.js";
+export { chunks } from "../public/js/my-memory.js";
 import { hosted } from "./hosted.mjs";
 import { packs, scanLayout } from "./scan-layout.mjs";
 import { runOllama } from "./infer.mjs";
@@ -69,27 +71,6 @@ export async function onlineScan(bytes, language, isDemo = false) {
   return {language, original:cleanScanText(original), layout:{width,height,words}};
 }
 
-// MyMemory limits each query to 500 UTF-8 bytes. Prefer word boundaries.
-export function chunks(text) {
-  const parts = [];
-  let part = "";
-  for (const word of text.split(/(\s+)/u)) {
-    if (Buffer.byteLength(part + word) > 500) {
-      if (part.trim()) parts.push(part.trim());
-      part = "";
-    }
-    for (const char of word) {
-      if (Buffer.byteLength(part + char) > 500) {
-        parts.push(part);
-        part = "";
-      }
-      part += char;
-    }
-  }
-  if (part.trim()) parts.push(part.trim());
-  return parts;
-}
-
 const names = new Intl.DisplayNames("en", {type:"language"});
 const sourceNames = {rar:"Cook Islands Māori (Rarotongan)", prs:"Dari", "ms-Arab":"Malay written in Jawi script"};
 
@@ -110,21 +91,7 @@ export async function translate(text, source, target) {
   // Script-specific and three-letter catalog codes are not standard MyMemory pairs.
   if (process.env.ATLAS_TRANSLATION_MODEL || Object.hasOwn(sourceNames, source))
     return modelTranslation(text, source, target);
-  const results = [];
-  for (const q of chunks(text)) {
-    const url = new URL("https://api.mymemory.translated.net/get");
-    url.search = new URLSearchParams({q,langpair:source + "|" + target});
-    const data = await request("MyMemory",url);
-    const value = data.responseData?.translatedText;
-    if (data.quotaFinished || Number(data.responseStatus) === 429)
-      throw Error("MyMemory — лимит перевода исчерпан.");
-    if ([400, 403].includes(Number(data.responseStatus)) && /language|langpair|pair/i.test(data.responseDetails || value))
-      return modelTranslation(text, source, target);
-    if (Number(data.responseStatus) !== 200 || typeof value !== "string" || !value.trim())
-      throw Error("MyMemory не вернул перевод. Проверьте языковую пару.");
-    results.push(value.trim());
-  }
-  return results.join(" ");
+  return myMemory(text, source, target, request, () => modelTranslation(text, source, target));
 }
 
 export async function onlineFragments(row, target) {

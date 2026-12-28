@@ -1,3 +1,4 @@
+import { prepareTranslation, translationPage, hideTranslation } from "./translation.js";
 import { startCatalog } from "./catalog.js";
 import { t } from "./catalog-language.js";
 import { scanPageUrl } from "./scan-page.js";
@@ -13,6 +14,8 @@ let pending;
 
 function close() {
   pending = null;
+  translationPage(null);
+  hideTranslation();
   viewer.close();
   paper.replaceChildren();
 }
@@ -29,6 +32,7 @@ function preview(book, library, back, refresh, initialPage) {
   let page = 0, touch;
   details.open = false;
   $(".viewer-folio").textContent = "";
+  prepareTranslation(book);
   viewer.showModal();
 
   function magnify(on) {
@@ -48,6 +52,7 @@ function preview(book, library, back, refresh, initialPage) {
     if (pending || number < 1 || (book.pages && number > book.pages)) return;
     details.open = false;
     error.hidden = true;
+    translationPage(null);
     const image = pending = new Image();
     controls();
     image.alt = book.title + t(", страница ") + number;
@@ -58,6 +63,7 @@ function preview(book, library, back, refresh, initialPage) {
       page = number;
       magnify(false);
       paper.replaceChildren(image);
+      translationPage(image.src);
       $(".viewer-folio").textContent = t("Страница ") + page + (book.pages ? t(" из ") + book.pages : "");
       history.replaceState(history.state, "", book.href + "?page=" + page);
       try { localStorage.setItem(storageKey(position), String(page)); } catch {}
@@ -72,6 +78,7 @@ function preview(book, library, back, refresh, initialPage) {
         : t("Не удалось загрузить скан из библиотеки.");
       error.querySelector("button").onclick = () => turn(number);
       error.hidden = false;
+      translationPage(paper.querySelector("img")?.src);
       controls();
       if (!page && number !== 1) turn(1);
     };
@@ -93,13 +100,14 @@ function preview(book, library, back, refresh, initialPage) {
     touch = null;
   };
   viewer.onkeydown = event => {
-    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.altKey || event.ctrlKey || event.metaKey || event.target.closest("textarea,select")) return;
     if (event.key === "ArrowLeft") prev.click();
     if (event.key === "ArrowRight") next.click();
   };
   viewer.oncancel = event => {
     event.preventDefault();
     if (details.open) details.open = false;
+    else if (!$("#page-translation").hidden) hideTranslation();
     else back();
   };
   viewer.onclick = event => {

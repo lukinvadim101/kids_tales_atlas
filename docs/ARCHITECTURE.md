@@ -17,6 +17,10 @@ The catalog markup between the two markers in `public/index.html` is reused at b
 
 `pages/app.js` shows a modal over the globe and uses `public/js/scan-page.js` for remote page URLs. Togda provides individual paths. ICDL uses numbered images. When an ICDL page count is unknown, a failed page turn preserves the last loaded scan and offers a retry and a link to the library. The URL and on-device position change only after a successful load. The viewer makes no requests to the private API.
 
+`pages/translation.js` handles per-page consent, cancellation and editing. It keeps up to 50 readings in tab memory, keyed by scan URL and source language. Editing invalidates translations for that reading. Page changes cancel pending work.
+
+`pages/ocr.js` requests the selected JPEG through wsrv.nl, which caches the scan and returns a browser-readable image. The Pages build copies Tesseract.js 7 and its WebAssembly cores (Apache-2.0) with their licenses. The browser loads the worker and one core on demand and can cache the selected tessdata_fast 4.1.0 model from GitHub. `public/js/my-memory.js` splits text into UTF-8 queries and validates results for both readers. Only the private reader has a local model fallback.
+
 ## Private reading
 
 `server/index.mjs` loads the shelf, opens PGlite, applies migrations and runs the curated import in a transaction. The database has one owner. The local base, online base and container volume are distinct. Restart after snapshot changes. Catalog imports preserve scan results and editorial corrections. Retire stale database records explicitly when removing editions.

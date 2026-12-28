@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://www.childrenslibrary.org https://www.togdazine.ru; base-uri 'none'; object-src 'none'; style-src 'self' 'unsafe-inline'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; worker-src 'self'; connect-src 'self' https://wsrv.nl https://api.mymemory.translated.net https://raw.githubusercontent.com; img-src 'self' https://www.childrenslibrary.org https://www.togdazine.ru; base-uri 'none'; object-src 'none'; style-src 'self' 'unsafe-inline'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <title>Kids' Tales Atlas</title>
   <link rel="stylesheet" href="./library.css">
@@ -18,14 +18,35 @@
         <h1 id="viewer-title" dir="auto"></h1>
         <p class="source-author" dir="auto"></p>
       </div>
+      <button class="viewer-translate" aria-controls="page-translation" aria-expanded="false" title="Распознавание и перевод" aria-label="Распознавание и перевод"><i data-icon="translate"></i><span>Перевести</span></button>
       <button class="source-save"><i data-icon="bookmark"></i></button>
       <button class="viewer-zoom" aria-label="Масштаб" title="Масштаб" aria-pressed="false"><i data-icon="zoom"></i></button>
       <button class="source-back" aria-label="Вернуться в каталог" title="Вернуться в каталог" autofocus><i data-icon="close"></i></button>
     </header>
+    <div class="viewer-body">
     <div class="viewer-stage">
       <div class="viewer-paper"></div>
       <span class="viewer-loading" aria-live="polite">Открываем страницу…</span>
       <div class="viewer-error" hidden><span></span> <button>Повторить</button></div>
+    </div>
+    <aside id="page-translation" hidden aria-label="Распознавание и перевод">
+      <div class="translation-head">
+        <h2>Распознавание и перевод</h2>
+        <button class="translation-close" aria-label="Закрыть"><i data-icon="close"></i></button>
+      </div>
+      <div class="language-pair">
+        <label>Язык оригинала<select id="page-source"></select></label>
+        <label>Язык перевода<select id="page-target"></select></label>
+      </div>
+      <p class="processing-note" id="processing-note"></p>
+      <button class="process-page" aria-describedby="processing-note"></button>
+      <p class="process-status" aria-live="polite"></p>
+      <div class="translated" hidden>
+        <h3>Перевод</h3>
+        <p dir="auto"></p>
+      </div>
+      <label class="transcribed" hidden>Распознанный текст<textarea rows="6" dir="auto" spellcheck="false"></textarea></label>
+    </aside>
     </div>
     <footer>
       <button class="viewer-prev" aria-label="Предыдущая страница" title="Предыдущая страница"><i data-icon="back"></i></button>

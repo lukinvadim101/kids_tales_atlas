@@ -10,7 +10,7 @@ http.createServer(async (req, res) => {
   const { pathname } = new URL(req.url, "http://localhost");
   if (pathname === "/") return res.writeHead(302, { location: base }).end();
   const file = pathname.slice(base.length) || "index.html";
-  if (!pathname.startsWith(base) || !/^[\w/-]+\.[a-z]+$/.test(file) || file.startsWith("/"))
+  if (!pathname.startsWith(base) || !/^([\w-]+\/)*[\w-]+(?:\.[\w-]+)*$/.test(file))
     return res.writeHead(404).end();
   try {
     const data = await readFile(new URL("../dist/" + file, import.meta.url));
