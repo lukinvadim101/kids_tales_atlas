@@ -2,6 +2,48 @@ import { locale } from "./catalog-language.js";
 
 // Catalog keys remain unchanged in filters and URLs. Values are Russian and Spanish.
 const terms = {
+  "Bloom country": ["Страна по данным Bloom", "País según Bloom"],
+  "Story Book": ["Книги с рассказами", "Libros de cuentos"],
+  "Animal Stories": ["Рассказы о животных", "Cuentos de animales"],
+  "Traditional Story": ["Традиционные сказки", "Cuentos tradicionales"],
+  "Bible": ["Библия", "Biblia"],
+  "Spiritual": ["Духовная литература", "Espiritualidad"],
+  "Health": ["Здоровье", "Salud"],
+  "Community Living": ["Жизнь в обществе", "Vida en comunidad"],
+  "Agriculture": ["Сельское хозяйство", "Agricultura"],
+  "Environment": ["Окружающая среда", "Medio ambiente"],
+  "Primer": ["Букварь", "Cartilla"],
+  "Personal Development": ["Личностное развитие", "Desarrollo personal"],
+  "Math": ["Математика", "Matemáticas"],
+  "Non Fiction": ["Документальная литература", "No ficción"],
+  "Culture": ["Культура", "Cultura"],
+  "Dictionary": ["Словарь", "Diccionario"],
+  "How To": ["Практические руководства", "Guías prácticas"],
+  "Business": ["Бизнес", "Negocios"],
+  "Talking Books": ["Книги с озвучкой", "Libros narrados"],
+  "Books for the Blind": ["Книги для незрячих", "Libros para personas ciegas"],
+  "Activities": ["Задания", "Actividades"],
+  "Quizzes": ["Викторины", "Cuestionarios"],
+  "Video": ["Видео", "Vídeo"],
+  "List": ["Список", "Lista"],
+  "Bookshelf": ["Книжная полка", "Estantería"],
+  "Edition region": ["Регион издания по языку", "Región lingüística de la edición"],
+  "Book project": ["Книжный проект", "Proyecto editorial"],
+  "GDL language program": ["Языковая программа GDL", "Programa lingüístico de GDL"],
+  "Content provider": ["Поставщик книг", "Proveedor de libros"],
+  "Library Books": ["Библиотечные книги", "Libros de biblioteca"],
+  "Classroom Books": ["Книги для занятий", "Libros de aula"],
+  "Decodable": ["Чтение по звукам", "Lectura decodificable"],
+  "Emergent Readers": ["Начинающим читателям", "Lectores principiantes"],
+  "Read Aloud": ["Чтение вслух", "Lectura en voz alta"],
+  "Sign Language Books": ["Книги на жестовом языке", "Libros en lengua de señas"],
+  "Animals": ["Животные", "Animales"],
+  "Girl Power": ["Сила девочек", "El poder de las niñas"],
+  "Our planet": ["Наша планета", "Nuestro planeta"],
+  "Let's explore": ["Давайте исследовать", "Vamos a explorar"],
+  "Family and Friends": ["Семья и друзья", "Familia y amigos"],
+  "Superheroes": ["Супергерои", "Superhéroes"],
+  "Science": ["Наука", "Ciencia"],
   "Rectangle": ["Прямоугольная", "Rectangular"],
   "Wide": ["Широкая", "Apaisado"],
   "Square": ["Квадратная", "Cuadrado"],
@@ -112,6 +154,9 @@ const terms = {
   "Motif": ["Мотив", "Motivo"],
 };
 export function term(key) {
+  const group = key.match(/^(List|Bookshelf): (.+)$/);
+  if (group) return term(group[1]) + " · " + group[2].replaceAll("_", " ");
+  if (/^Level [1-6]$/.test(key)) return ({en:"Level ", ru:"Уровень ", es:"Nivel "})[locale] + key.at(-1);
   return locale === "en" ? key : terms[key]?.[locale === "ru" ? 0 : 1] ?? key;
 }
 
@@ -123,6 +168,8 @@ for (const first of "ABCDEFGHIJKLMNOPQRSTUVWXYZ") for (const second of "ABCDEFGH
   if (english.of(code)) countries.set(english.of(code), local.of(code));
 }
 for (const [name, code] of Object.entries({
+  "Democratic Republic of the Congo":"CD", "Republic of the Congo":"CG", "Wallis and Futuna":"WF",
+  "East Timor":"TL", "Ivory Coast":"CI", "United States":"US",
   "Republic of Serbia":"RS", Turkey:"TR", "United Republic of Tanzania":"TZ", Palestine:"PS",
   "United States of America":"US", "Russian Federation":"RU", "Czech Republic":"CZ"
 })) countries.set(name, local.of(code));

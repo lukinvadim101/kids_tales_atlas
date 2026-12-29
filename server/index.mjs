@@ -1,4 +1,5 @@
 import { hosted, authorized } from "./hosted.mjs";
+import { bloomHandler } from "./bloom.mjs";
 import { loadCatalog } from "../catalog/index.mjs";
 import { catalogLabels } from "./catalog-labels.mjs";
 import { scanTranslation } from "./scan-translation.mjs";
@@ -14,6 +15,7 @@ import { online, demo } from "./online.mjs";
 
 const directory = process.env.ATLAS_DB_DIR || (online ? path.join(root, ".local/catalog-online") : undefined);
 const shelf = await loadCatalog({ local: true });
+const bloom = bloomHandler(shelf.books);
 const db = await openDatabase(directory);
 await importSeed(db);
 const catalog = await catalogService(db);
@@ -21,7 +23,7 @@ if (online) {
   const detail = catalog.detail.bind(catalog);
   catalog.detail = async id => {
     const work = id === demo.id ? demo : await detail(id);
-    return work && {...work, online:true};
+    return work && {...work, online:true, browserTranslation:!process.env.ATLAS_TRANSLATION_MODEL};
   };
 }
 const labels = await catalogLabels(shelf);
@@ -68,6 +70,7 @@ const server = http.createServer(async (req, res) => {
     if (name.startsWith("/api/audio/")) return await handleAudio(req, res, name, url, catalog);
     if (!["GET", "HEAD"].includes(req.method))
       return json(res, 405, { error: "Read-only catalog" });
+    if (name.startsWith("/bloom/") && req.method === "GET") return await bloom(res, name.slice(7));
     if (name === "/api/catalog") {
       res.writeHead(200, { "content-type": mime[".json"] });
       return res.end(shelfJson);

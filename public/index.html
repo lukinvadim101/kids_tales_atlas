@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-bloom-pages>
 
 <head>
   <meta charset="utf-8">
@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="/reader.css">
   <link rel="stylesheet" href="/library.css">
   <link rel="stylesheet" href="/reading-room.css">
+  <link rel="stylesheet" href="/viewer.css">
 </head>
 
 <body>
@@ -37,16 +38,31 @@
         <label>Подколлекции<select id="genre"><option value="">Все подколлекции</option></select></label>
         <label>Страна<select id="place"><option value="">Все страны</option></select></label>
         <label>Язык<select id="language"><option value="">Все языки</option></select></label>
-        <fieldset class="years">
-          <legend>Годы издания</legend>
-          <div class="year-values"><output for="yearFrom"></output><output for="yearTo"></output></div>
+        <fieldset class="years" aria-labelledby="year-label">
+          <div class="year-values">
+            <span id="year-label">Годы издания</span>
+            <strong><output for="yearFrom yearTo"></output></strong>
+            <span id="year-count"></span>
+            <button type="button" id="all-years">Все годы</button>
+          </div>
+          <div class="year-chart" aria-hidden="true">
+            <svg preserveAspectRatio="none">
+              <path id="year-area"></path>
+              <use href="#year-area"></use>
+            </svg>
+            <span class="year-tip" hidden></span>
+          </div>
           <div class="year-track">
             <input id="yearFrom" type="range" aria-label="С какого года">
             <input id="yearTo" type="range" aria-label="По какой год">
           </div>
+          <div class="year-axis" aria-hidden="true"></div>
         </fieldset>
       </form>
-      <p id="count" role="status">Загружаем книги…</p>
+      <div class="filter-results">
+        <p id="count" role="status">Загружаем книги…</p>
+        <button type="reset" form="filters" id="reset-filters" disabled><i data-icon="reset"></i> Сбросить фильтры</button>
+      </div>
       <div id="shelf"></div>
       <nav id="shelf-pages" aria-label="Страницы каталога" hidden><button id="shelf-prev">Предыдущая страница</button><span
           id="shelf-folio"></span><button id="shelf-next">Следующая страница</button></nav>
@@ -140,6 +156,67 @@
       <div class="room-message" role="status" hidden></div>
     </article>
   </main>
+  <dialog id="page-viewer" aria-labelledby="viewer-title">
+    <header>
+      <div class="viewer-credit">
+        <h1 id="viewer-title" dir="auto"></h1>
+        <p class="source-author" dir="auto"></p>
+      </div>
+      <button class="viewer-translate" aria-controls="page-translation" aria-expanded="false" title="Распознавание и перевод" aria-label="Распознавание и перевод"><i data-icon="translate"></i><span>Перевести</span></button>
+      <select id="quick-target" aria-label="Язык перевода" title="Язык перевода"></select>
+      <button class="source-save"><i data-icon="bookmark"></i></button>
+      <button class="source-back" aria-label="Вернуться в каталог" title="Вернуться в каталог" autofocus><i data-icon="close"></i></button>
+    </header>
+    <div class="viewer-body">
+    <div class="viewer-stage">
+      <div class="viewer-paper"></div>
+      <span class="viewer-loading" aria-live="polite">Открываем страницу…</span>
+      <div class="viewer-error" hidden><span></span> <button>Повторить</button></div>
+    </div>
+    <aside id="page-translation" hidden aria-label="Распознавание и перевод">
+      <div class="translation-head">
+        <h2>Распознавание и перевод</h2>
+        <button class="translation-close" aria-label="Закрыть"><i data-icon="close"></i></button>
+      </div>
+      <div class="language-pair">
+        <label>Язык перевода<select id="page-target"></select></label>
+      </div>
+      <button class="process-page"></button>
+      <p class="process-status" aria-live="polite"></p>
+      <div class="translation-tools" hidden>
+        <h3></h3>
+        <button class="read-translation"></button>
+        <button class="speech-toggle" title="Настройки чтения" aria-label="Настройки чтения" aria-expanded="false" aria-controls="speech-options"><i data-icon="sliders"></i></button>
+        <div id="speech-options" hidden>
+          <label>Голос<select id="speech-voice"></select></label>
+          <label>Скорость чтения<select id="speech-rate">
+            <option value="0.76">Медленно</option>
+            <option value="0.88" selected>Спокойно</option>
+            <option value="1">Обычно</option>
+          </select></label>
+        </div>
+      </div>
+      <div class="translated" hidden><p dir="auto"></p></div>
+      <label class="transcribed" hidden><span>Распознанный текст</span><textarea aria-label="Распознанный текст" rows="6" dir="auto" spellcheck="false"></textarea></label>
+    </aside>
+    </div>
+    <nav id="page-previews" aria-label="Миниатюры страниц" hidden></nav>
+    <footer>
+      <button class="viewer-prev" aria-label="Предыдущая страница" title="Предыдущая страница"><i data-icon="back"></i></button>
+      <button class="viewer-folio" aria-expanded="false" aria-controls="page-previews">
+        <i data-icon="pages"></i><span aria-live="polite"></span>
+      </button>
+      <button class="viewer-next" aria-label="Следующая страница" title="Следующая страница"><i data-icon="back"></i></button>
+      <details>
+        <summary aria-label="О книге"><i data-icon="books"></i><span>О книге</span></summary>
+        <div class="book-details">
+          <a class="source-open" target="_blank" rel="noopener noreferrer" title="Открыть на сайте библиотеки"><span class="source-library"></span> ↗</a>
+          <dl class="source-info"></dl>
+        </div>
+      </details>
+      <span role="status"></span>
+    </footer>
+  </dialog>
   <script type="module" src="/js/app.js"></script>
 </body>
 

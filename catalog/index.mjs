@@ -1,8 +1,11 @@
 import { readFile } from "node:fs/promises";
+import { selectEditions } from "./editions.mjs";
 import { icdl } from "./icdl.mjs";
 import { togda } from "./togda.mjs";
+import { gdl, gdlFields } from "./gdl.mjs";
+import { bloom } from "./bloom.mjs";
 
-export const libraries = [icdl, togda];
+export const libraries = [icdl, togda, gdl, bloom];
 
 async function readSnapshot(path) {
   return JSON.parse(await readFile(new URL("../" + path, import.meta.url), "utf8"));
@@ -43,12 +46,13 @@ function previewFields(source, row, id) {
 
 // Explicitly project every public field, including nested values. Raw records stay local.
 export async function loadCatalog({ sources = libraries, local = false } = {}) {
-  const ids = new Set(), urls = new Set(), names = new Map(), books = [];
+  const languageNames = new Map();
+  const ids = new Set(), urls = new Set(), names = new Map(), records = [];
   for (const source of sources) {
     if (typeof source.id !== "string" || !/^[a-z][a-z0-9]*$/.test(source.id) || names.has(source.id))
       throw Error("Invalid or duplicate library " + source.id);
     names.set(source.id, requireText(source.name, source.id));
-    for (const row of await source.load(readSnapshot)) {
+    for (const row of await source.load(readSnapshot, languageNames)) {
       const id = source.id + "-" + row.key;
       if (typeof row.key !== "string" || !/^[\w-]+$/.test(row.key) || ids.has(id))
         throw Error("Invalid or duplicate book ID " + id);
@@ -64,17 +68,20 @@ export async function loadCatalog({ sources = libraries, local = false } = {}) {
       if (pages !== null && (!Number.isInteger(pages) || pages < 1)) throw Error("Invalid pages for " + id);
       const languages = row.languages.map(code => requireText(code, id));
       Intl.getCanonicalLocales(languages);
-      books.push({
+      const book = {
         id, source_id: source.id, source_url: url.href,
         title: requireText(row.title, id), author: row.author ? requireText(row.author, id) : "",
         languages, genres: row.genres.map(genre => requireText(genre, id)),
         places: row.places.map(place => location(place, id)),
         yearFrom, yearTo, pages,
+        ...(source === gdl && gdlFields(row, id)),
+        ...(source === bloom && { cover_reference_url:"./assets/bloom/" + row.key + ".webp" }),
         ...(!local && source.preview === true && previewFields(source, row, id)),
         ...(local && source.reader === true && { reader: true, cover_reference_url: row.cover }),
-      });
+      };
+      records.push({ book, work:row.work, curated:row.curated });
     }
   }
-  if (!books.length) throw Error("Empty catalog");
-  return { sources: Object.fromEntries(names), books };
+  if (!records.length) throw Error("Empty catalog");
+  return { sources: Object.fromEntries(names), languageNames: Object.fromEntries(languageNames), ...selectEditions(records) };
 }

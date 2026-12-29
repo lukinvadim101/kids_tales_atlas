@@ -19,13 +19,14 @@ export const icdl = {
       if (!new URL(url).pathname.endsWith("/" + book.key + "/index.html"))
         throw Error("ICDL edition mismatch for " + book.key);
       return {
-        key: book.key, title: book.title, author: book.authors.join(", "), url,
+        key: book.key, curated: !!extra || book.key === "pottale_00870012", title: book.title, author: book.authors.join(", "), url,
         languages: book.languages,
         details: {
           illustrator: credit("Illustrator"), translator: credit("Translator"), publisher: card.Publisher,
           published: card.Published, country: card["Published in"], contributor: card["Contributed by"], isbn: card.ISBN,
         },
-        genres: [...new Set([...book.genres, ...(extra?.facets.genre || []).map(g => g.value)])],
+        // The edition card preserves compound tags that navigation splits into words.
+        genres: card.Genre ? card.Genre.split(":::") : [],
         yearFrom: book.yearFrom, yearTo: book.yearTo,
         pages: book.key === "pottale_00870012" ? 136 : book.pages ?? extra?.pageCount,
         places: book.places.map(([key, role]) => ({ ...places[key], role })),

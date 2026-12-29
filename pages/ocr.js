@@ -16,12 +16,14 @@ export function imageRequest(src) {
 }
 
 // On illustrated pages the first pass can read bits of a drawing as isolated glyphs.
-export function readLines(blocks) {
+export function readLines(blocks, language) {
   let text = "", score = 0, discarded = 0, bottom, previousParagraph;
   for (const block of blocks || []) {
     for (const paragraph of block.paragraphs) {
       for (const line of paragraph.lines) {
-        const value = line.text.trim();
+        let value = line.text.trim();
+        // Tesseract inserts spaces between Japanese glyphs even within a word.
+        if (language === "ja") value = value.replace(/([ぁ-ヿ一-鿿々]) +(?=[ぁ-ヿ一-鿿々])/gu, "$1");
         const letters = value.match(/\p{L}/gu)?.length || 0;
         if ((!letters && !/\d/u.test(value)) || /^[-–— ]*\d{1,4}[-–— ]*$/.test(value) ||
             (letters <= 2 && line.confidence < 60 && !/\d/u.test(value))) {
@@ -77,7 +79,8 @@ export async function recognize(src, language, signal, progress) {
 
   const { default: Tesseract } = await import("../ocr/tesseract.esm.min.js");
   signal.throwIfAborted();
-  const pack = ocrPacks[language];
+  // AUTO can select the vertical model for traditional right-to-left columns.
+  const pack = language === "ja" ? "jpn+jpn_vert" : ocrPacks[language];
   const script = pack.startsWith("script/");
   let worker;
   try {
@@ -101,7 +104,7 @@ export async function recognize(src, language, signal, progress) {
         const pass = async input => {
           signal.throwIfAborted();
           const { data } = await worker.recognize(input, {}, { blocks:true });
-          return readLines(data.blocks);
+          return readLines(data.blocks, language);
         };
         const first = await pass(new Uint8Array(bytes));
         if ((first.discarded >= 2 || first.score < 1000) && typeof createImageBitmap === "function") {

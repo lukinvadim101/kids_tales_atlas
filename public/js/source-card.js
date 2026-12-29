@@ -7,6 +7,15 @@ const key = storageKey("books");
 const stored = readStored("books");
 const marks = new Set(Array.isArray(stored) ? stored : []);
 
+// Resolve saved book links in memory without rewriting existing device data.
+export function resolveBookmarks(aliases) {
+  for (const id of [...marks]) {
+    if (!Object.hasOwn(aliases, id)) continue;
+    marks.delete(id);
+    marks.add(aliases[id]);
+  }
+}
+
 export function listBookmarks(books) {
   const list = $("#catalog-marks ul");
   list.replaceChildren();
@@ -19,11 +28,32 @@ export function listBookmarks(books) {
   }
 }
 
+export function licenseLink(id) {
+  const link = document.createElement("a");
+  const code = id.slice(3, -4), version = id.slice(-3).replace("-", ".");
+  link.textContent = "CC " + code.toUpperCase() + " " + version + " ↗";
+  link.href = "https://creativecommons.org/licenses/" + code + "/" + version + "/";
+  if (id === "cc0-1-0") {
+    link.textContent = "CC0 1.0 ↗";
+    link.href = "https://creativecommons.org/publicdomain/zero/1.0/";
+  }
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  return link;
+}
+
 export function showSource(book, library, back, refresh) {
   const card = $("#source-card");
   fillSource(card, book, library, back, refresh);
+  const info = card.querySelector(".source-info");
+  if (book.details?.publisher) info.append(" · " + book.details.publisher);
+  if (book.details?.license) info.append(" · ", licenseLink(book.details.license));
   card.hidden = false;
   card.querySelector("h1").focus();
+}
+
+export function displayDate(book) {
+  return book.yearFrom === book.yearTo ? book.yearFrom : [book.yearFrom, book.yearTo].join("–");
 }
 
 export function fillSource(card, book, library, back, refresh) {
@@ -31,9 +61,10 @@ export function fillSource(card, book, library, back, refresh) {
   title.textContent = book.title;
   card.querySelector(".source-author").textContent = book.author;
   card.querySelector(".source-library").textContent = library;
-  const date = book.yearFrom === book.yearTo ? book.yearFrom : [book.yearFrom, book.yearTo].join("–");
   card.querySelector(".source-info").textContent = [
-    ...book.languages.map(lang), date, ...book.genres.map(term),
+    ...book.languages.map(lang), displayDate(book),
+    book.source_id === "bloom" && t("Страниц") + " " + book.pages,
+    ...book.genres.map(term), ["gdl", "bloom"].includes(book.source_id) && !book.places.length && t("Страна неизвестна"),
     ...book.places.map(place => countryName(place.country) + " (" + term(place.role) + ")"),
   ].filter(Boolean).join(" · ");
   card.querySelector(".source-open").href = book.source_url;

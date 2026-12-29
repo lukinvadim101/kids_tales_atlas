@@ -3,7 +3,7 @@ export { chunks } from "../public/js/my-memory.js";
 import { hosted } from "./hosted.mjs";
 import { packs, scanLayout } from "./scan-layout.mjs";
 import { runOllama } from "./infer.mjs";
-import { cleanScanText } from "../public/js/scan-text.js";
+import { cleanScanText, scanParagraphs } from "../public/js/scan-text.js";
 import { imageSize } from "image-size";
 import { alignFragments } from "./scan-fragments.mjs";
 
@@ -94,11 +94,11 @@ export async function translate(text, source, target) {
   return myMemory(text, source, target, request, () => modelTranslation(text, source, target));
 }
 
-export async function onlineFragments(row, target) {
-  const fragments = cleanScanText(row.original).split(/\n\s*\n/).map(p => p.trim()).filter(Boolean)
+export async function onlineFragments(row, target, translations) {
+  const fragments = scanParagraphs(row.original)
     .map((original, paragraph) => ({original, paragraph}));
   for (const fragment of fragments) {
-    fragment.translation = await translate(fragment.original.replace(/\s*\n\s*/g, " "), row.language, target);
+    fragment.translation = translations ? translations[fragment.paragraph].trim() : await translate(fragment.original.replace(/\s*\n\s*/g, " "), row.language, target);
     fragment.review = row.language !== target;
     fragment.type = "prose";
   }

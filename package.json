@@ -12,13 +12,14 @@
     "build": "npm run build:public",
     "build:public": "node scripts/build-public.mjs",
     "preview": "npm run build:public && node scripts/preview.mjs",
-    "check:public": "npm run build:public && node scripts/check-public.mjs",
+    "check:public": "npm run build:public && node scripts/check-public.mjs && node scripts/check-bloom.mjs",
     "check:hosted": "node scripts/check-hosted.mjs"
   },
   "dependencies": {
     "@electric-sql/pglite": "0.6.3",
     "image-size": "^2.4.0",
     "jpeg-js": "^0.4.4",
+    "parse5": "^8.1.1",
     "proper-lockfile": "4.1.2"
   },
   "engines": {

@@ -25,13 +25,24 @@ try {
   assert.match(base, /^http:\/\/127\.0\.0\.1:\d+$/);
   const get = path => fetch(base + path, { headers });
   assert.equal((await fetch(base + "/healthz")).status, 200);
-  for (const path of ["/", "/api/catalog", "/assets/online-fox.png", "/api/scan-translation"])
+  for (const path of ["/", "/bloom/06nwrRWgZq.json", "/api/catalog", "/assets/online-fox.png", "/api/scan-translation"])
     assert.equal((await fetch(base + path)).status, 401);
   assert.equal((await get("/")).status, 200);
-  for (const path of ["/.env.online", "/.local/catalog", "/server/index.mjs"])
+  for (const path of ["/bloom/invalid.json", "/bloom/0000000000.json", "/.env.online", "/.local/catalog", "/server/index.mjs"])
     assert.equal((await get(path)).status, 404);
   const catalog = await (await get("/api/catalog")).json();
-  assert.equal(catalog.books.length, 4851);
+  assert.equal(catalog.books.length, 12211);
+  const bloom = catalog.books.find(book => book.id === "bloom-06nwrRWgZq");
+  assert.equal(bloom.source_url, "https://bloomlibrary.org/book/06nwrRWgZq");
+  assert.equal(bloom.reader, undefined);
+  assert.equal(bloom.places[0].country, "Peru");
+  assert.equal(catalog.languageNames.es, "Spanish");
+  assert.equal((await get("/assets/bloom/06nwrRWgZq.webp")).headers.get("content-type"), "image/webp");
+  const gdl = catalog.books.find(book => book.id === "gdl-1604");
+  assert.equal(gdl.h5p, 168);
+  assert.equal(gdl.reader, undefined);
+  for (const path of ["/js/viewer.js", "/js/bloom.js", "/js/gdl.js", "/viewer.css"])
+    assert.equal((await get(path)).status, 200);
   assert.equal(catalog.localize, false);
   for (const id of ["icdl-semcarn_00330003", "togda-11430"]) {
     const work = await (await get("/api/stories/" + id)).json();

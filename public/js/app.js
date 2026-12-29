@@ -1,4 +1,5 @@
 import { readStored, savedScanIds } from "./storage.js";
+import { preview, closeViewer } from "./viewer.js";
 import { startCatalog } from "./catalog.js";
 import { sampleBook, sampleId } from "./peter-rabbit.js";
 import { closeReader, showScanReader } from "./reader.js";
@@ -54,7 +55,8 @@ await startCatalog({
   load: () => get("/api/catalog"),
   bookmarks: showCatalogBookmarks,
   localizeCards,
-  close: closeReader,
+  preview,
+  close() { closeViewer(); closeReader(); },
   async detail(id) {
     const record = get("/api/stories/" + encodeURIComponent(id || sampleId));
     if (!id || id === sampleId) return { ...sampleBook, ...await record.catch(() => sampleBook) };

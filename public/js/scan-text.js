@@ -6,3 +6,7 @@ export function cleanScanText(text) {
   const cleaned = text.replace(stamp, "");
   return cleaned === text ? text : cleaned.trim();
 }
+
+export function scanParagraphs(text) {
+  return cleanScanText(text).split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+}

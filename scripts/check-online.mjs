@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { Readable } from "node:stream";
 import { mkdtemp, rm, readFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -63,6 +64,21 @@ try {
   if (live) assert(data.fragments.every(f => f.boxes?.length));
   assert.equal(calls.length,2);
   for (const method of ["GET","POST"]) assert.deepEqual(await run(method),[200,data]);
+  assert.equal(calls.length,2);
+  const device = new URL(url);
+  device.searchParams.set("target","es");
+  device.searchParams.set("browser","1");
+  const submit = (translations, consent = true) => scanTranslation(db,catalog,
+    Object.assign(Readable.from([JSON.stringify({original,translations})]), {
+      method:"POST", headers:{"x-atlas-reader":"1","x-atlas-online":consent ? "1" : "0"}
+    }),device);
+  assert.equal((await submit(["Hola"],false))[0],403);
+  assert.equal((await submit([]))[0],409);
+  const [code, stored] = await submit(["El zorrito encontró una manzana."]);
+  assert.equal(code,200);
+  assert.equal(stored.translation,"El zorrito encontró una manzana.");
+  assert.deepEqual(stored.fragments[0].boxes, data.fragments[0].boxes);
+  assert.deepEqual(await submit(["No sobrescribir"]), [200,stored]);
   assert.equal(calls.length,2);
   console.log(live ? "Live" : "Mock",calls,data.original,data.translation);
   globalThis.fetch = async () => Response.json({responseStatus:429,quotaFinished:true});

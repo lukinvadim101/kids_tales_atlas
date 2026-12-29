@@ -9,6 +9,7 @@ const paths = {
   parallel:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/>',
   translate:'<path d="M2 6h12M8 3v3m3 0c-1 5-4 8-8 11m2-8c2 4 4 6 7 8m1 3 4-11 5 11m-7-4h6"/>',
   search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',
+  reset: '<path d="M3 4v6h6M3.5 10a9 9 0 1 1 2 8"/>',
   shuffle:
     '<path d="M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3c2 0 4-3 5-5m2-4c2-2 3-3 5-3h3m-4-4 4 4-4 4"/>',
   clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 6v6l4 2"/>',
@@ -42,8 +43,36 @@ export const esc = (s) =>
         ch
       ],
   );
-export const lang = (code) =>
-  new Intl.DisplayNames([locale], { type: "language" }).of(code) || code;
+// GDL includes regional varieties and languages outside the browser's display-name data.
+const languageNames = new Intl.DisplayNames(locale, { type:"language", fallback:"none" });
+const names = {
+  abi:"Abidji", aik:"Akyé", akb:"Angkola Mandailing", any:"Agni", bci:"Baoulé", bdq:"Bahnar",
+  bet:"Bété", bxk:"Bukusu", cak:"Kaqchikel", cja:"Cham", dag:"Dagbani", dna:"Lani", dty:"Dotyali",
+  ede:"Ede", enq:"Enga", fat:"Fante", "gbi-x-lo":"Galela-loloda", gjn:"Gonja", grt:"Garo",
+  "id-x-be":"Bengkulu", jax:"Malay Jambi", jra:"Jrai", "jv-x-ce":"Javanese (Central Java)",
+  "jv-x-ea":"Javanese (East Java)", kak:"Kalanguya", ksw:"S’gaw Karen", kvr:"Kerinci", kzc:"Koulango",
+  lon:"Malawi Lomwe", lwg:"Wanga", mhy:"Dayak Maanyan", mlq:"Malinké", mnn:"Mnong", mqy:"Manggarai",
+  "ms-x-lar-ent":"Larantuka", "ms-x-ri":"Malay Riau", mui:"Palembang", myk:"Mamara Senoufo",
+  neb:"Toura", nij:"Dayak Ngaju", nsp:"Nepali Sign Language", pbt:"Southern Pashto", pbu:"Northern Pashto",
+  pns:"Ponosakan", ptu:"Mee", rki:"Marma", sck:"Sadri", sen:"Sénoufo", taj:"Tamang", thl:"Dangaura Tharu",
+  tnw:"Tonsawang", trp:"Tripura (Kokborok)", "tw-x-akuapem":"Akuapem Twi", "tw-x-ashanti":"Ashanti Twi",
+  woc:"Yacouba", xmm:"Melayu Manado", xsm:"Kasem", yao:"Yao",
+};
+let catalogNames = {};
+export function setLanguageNames(labels) {
+  catalogNames = labels || {};
+}
+export function lang(code) {
+  if (code === "und") return t("Язык неизвестен");
+  if (Object.hasOwn(names, code)) return names[code];
+  const label = Object.hasOwn(catalogNames, code) && catalogNames[code];
+  if (label === code && code.includes("-")) {
+    const base = code.split("-")[0];
+    if (Object.hasOwn(catalogNames, base)) return catalogNames[base] + " (" + code + ")";
+  }
+  if (label && (code.includes("-x-") || code === "tl")) return label;
+  return languageNames.of(code.split("-x-")[0]) || label || code;
+}
 export const link = (url, label) =>
   '<a href="' +
   esc(url) +

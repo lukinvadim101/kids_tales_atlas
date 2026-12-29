@@ -1,5 +1,5 @@
-import { cleanScanText } from "../public/js/scan-text.js";
-import { online, onlineScan, translate, demo } from "./online.mjs";
+import { cleanScanText, scanParagraphs } from "../public/js/scan-text.js";
+import { online, onlineScan, onlineFragments, translate, demo } from "./online.mjs";
 import { infer } from "./infer.mjs";
 import { createHash } from "node:crypto";
 import { literaryPage, editBlock } from "./literary-page.mjs";
@@ -79,6 +79,28 @@ export async function scanTranslation(db, catalog, req, url) {
     if (legacy) { row = legacy; key = [image, "auto"]; }
   }
   try {
+    // Only accept translations of an existing OCR result. The server owns the
+    // source, paragraph boundaries, geometry and all revision metadata.
+    let devicePage;
+    if (p.has("browser")) {
+      if (!online || process.env.ATLAS_TRANSLATION_MODEL || req.method !== "POST" ||
+          !p.has("literary") || ["word","transcribe","edit"].some(name => p.has(name)) ||
+          !row?.cleaned || !row.original || row.language === target)
+        return [400,{error:"Недопустимая страница или язык."}];
+      let body = "";
+      req.setEncoding("utf8");
+      for await (const chunk of req) {
+        body += chunk;
+        if (body.length > 128000) return [413,{error:"Слишком длинная правка."}];
+      }
+      let page;
+      try { page = JSON.parse(body); } catch { return [400,{error:"Неверный формат правки."}]; }
+      if (page?.original !== row.original || !Array.isArray(page.translations) ||
+          page.translations.length !== scanParagraphs(row.original).length ||
+          page.translations.some(text => typeof text !== "string" || !text.trim()))
+        return [409,{error:"Не удалось сверить все фрагменты с оригиналом. Повторите перевод."}];
+      devicePage = {fragments:await onlineFragments(row, target, page.translations)};
+    }
     if (!row?.cleaned && req.method === "POST") {
       row = await once(JSON.stringify(key), async () => {
         const saved = await lookup();
@@ -98,7 +120,7 @@ export async function scanTranslation(db, catalog, req, url) {
     }
     if (!row?.cleaned) return [200, {}];
     const literaryKey = [work.id, effective, target, page];
-    const prepared = !online && work.id === sampleId && row.language === "en" && sampleReading(page,target);
+    const prepared = devicePage || (!online && work.id === sampleId && row.language === "en" && sampleReading(page,target));
     if (p.has("literary") && !p.has("word") && !p.has("transcribe")) {
       const data = await literaryPage(db, req, literaryKey, {...row,title:work.title}, prepared, infer, once);
       if (p.has("edit") && req.method === "POST") return editBlock(db, req, literaryKey);

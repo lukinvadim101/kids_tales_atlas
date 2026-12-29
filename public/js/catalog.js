@@ -1,40 +1,90 @@
-import { listBookmarks, showSource } from "./source-card.js";
+import { filterBooks } from "./filters.js";
+import { displayDate, listBookmarks, resolveBookmarks, showSource } from "./source-card.js";
 import { countryName, term } from "./catalog-terms.js";
 import { t, locale, setupLanguage } from "./catalog-language.js";
 import { Globe3DProvider } from "./globe.js";
+import { setupYears } from "./years.js";
 import { groupPlaces } from "./map.js";
 import { bookCard } from "./book-card.js";
-import { $, get, hydrate } from "./ui.js";
+import { $, get, hydrate, lang, setLanguageNames } from "./ui.js";
 
-let mode, sources, localize;
+let mode, sources, localize, aliases;
 const filterKeys = ["source", "genre", "language", "place"];
 const form = $("#filters"), shelf = $("#shelf"), notice = $("#notice");
 let books = [], generation = 0, lastBook, returnScroll = 0;
 
 const pageSize = 48;
-let matches = [], page = 1;
-
-const languageNames = new Intl.DisplayNames(locale, {type:"language"});
-const lang = code => languageNames.of(code) || code;
+let entries = [], matches = [], page = 1;
+const order = new Intl.Collator(locale, {numeric:true});
 
 function fill(select, values, label) {
   const choices = [...new Set(values)].map(value => [label(value), value]);
-  choices.sort(([a], [b]) => a.localeCompare(b,locale));
-  for (const [name, value] of choices) select.add(new Option(name, value));
+  choices.sort(([a], [b]) => order.compare(a, b));
+  for (const [name, value] of choices) select.append(new Option(name, value));
 }
 
-const place = $("#place"), source = $("#source"), genre = $("#genre");
+const place = $("#place"), source = $("#source"), genre = $("#genre"), language = $("#language");
+
+function groupedGenres(keys) {
+  const groups = new Map(["Уровни чтения", "Темы и форматы", "Списки Bloom", "Книжные полки Bloom"].map(key => [key, []]));
+  for (const key of keys) {
+    const section = key.startsWith("Bookshelf: ") ? "Книжные полки Bloom" :
+      key.startsWith("List: ") ? "Списки Bloom" : /^Level [1-4]$/.test(key) ? "Уровни чтения" : "Темы и форматы";
+    groups.get(section).push(key);
+  }
+  for (const [label, values] of groups) {
+    const group = document.createElement("optgroup");
+    group.label = t(label);
+    fill(group, values, key => term(key).replace(/^[^·]+ · /, ""));
+    genre.append(group);
+  }
+}
+
+// Keep the complete, sorted menus outside the live selects. Some native
+// pickers still list hidden options, including empty optgroups.
+const menus = new Map();
+function updateOptions(select, counts) {
+  const current = select.value;
+  const menu = document.createDocumentFragment();
+  let group;
+  for (const {value, label, section} of menus.get(select)) {
+    const count = counts.get(value) || 0;
+    if (value && !count) {
+      // A year change can leave the active filter without matches. Keep
+      // its label in the closed control so the user can see what to clear.
+      if (value === current) {
+        const selected = new Option(label, value);
+        selected.hidden = selected.disabled = true;
+        menu.append(selected);
+      }
+      continue;
+    }
+    if (section && group?.label !== section) {
+      group = document.createElement("optgroup");
+      group.label = section;
+      menu.append(group);
+    }
+    const option = new Option(count ? label + " · " + count : label, value);
+    (section ? group : menu).append(option);
+  }
+  select.replaceChildren(menu);
+  select.value = current;
+}
 
 function subcollections(value = genre.value) {
-  const counts = new Map();
-  for (const book of books) {
-    if (source.value && book.source_id !== source.value) continue;
-    for (const name of book.genres) counts.set(name, (counts.get(name) || 0) + 1);
+  const names = new Set();
+  const originals = new Set();
+  for (const book of entries) {
+    for (const name of book.genres) {
+      if (book.source_id === "icdl") originals.add(name);
+      names.add(name);
+    }
   }
   genre.replaceChildren(new Option(t("Все подколлекции"), ""));
-  fill(genre, counts.keys(), key => term(key) + " · " + counts.get(key));
-  genre.value = counts.has(value) ? value : "";
-  genre.disabled = !counts.size;
+  if (source.value === "bloom") groupedGenres(names);
+  else fill(genre, names, key => originals.has(key) ? key : term(key));
+  genre.value = names.has(value) ? value : "";
+  genre.disabled = !names.size;
 }
 
 let globe, groups;
@@ -61,15 +111,44 @@ async function mountGlobe() {
 }
 
 const from = $("#yearFrom"), to = $("#yearTo");
-function displayYears() {
-  const span = Number(to.max) - Number(from.min) || 1;
-  for (const [input, prop] of [[from, "--start"], [to, "--end"]]) {
-    $(".year-track").style.setProperty(prop, 100 * (input.valueAsNumber - Number(from.min)) / span + "%");
-    $("output[for=" + input.id + "]").value = input.value;
+let displayYears;
+const unknown = "unknown";
+
+function collectionFilters(country = place.value, code = language.value, category = genre.value) {
+  const gdl = source.value === "gdl", bloom = source.value === "bloom";
+  entries = source.value ? books.filter(book => book.source_id === source.value) : books;
+  subcollections(category);
+  language.replaceChildren(new Option(t("Все языки"), ""));
+  const codes = new Set(entries.flatMap(book => book.languages));
+  const labels = new Map();
+  for (const key of codes) {
+    const label = lang(key);
+    labels.set(label, (labels.get(label) || 0) + 1);
   }
+  fill(language, codes, key => {
+    const label = lang(key);
+    return labels.get(label) > 1 ? label + " (" + key + ")" : label;
+  });
+  language.value = code;
+  if (language.selectedIndex < 0) language.value = "";
+  place.replaceChildren(new Option(t("Все страны"), ""));
+  fill(place, entries.flatMap(book => book.places.map(p => p.country)), countryName);
+  if (entries.some(book => !book.places.length))
+    place.add(new Option(t("Страна неизвестна"), unknown));
+  place.value = country;
+  if (place.selectedIndex < 0) place.value = "";
+  for (const select of [genre, language, place]) {
+    menus.set(select, Array.from(select.options, option => ({
+      value:option.value, label:option.textContent, section:option.closest("optgroup")?.label,
+    })));
+  }
+  $("#year-label").textContent = t(bloom || gdl ? "Год" :
+    source.value ? "Годы издания" : "Годы издания или добавления в библиотеку");
+  displayYears = setupYears(entries, updateFilters, gdl || bloom);
 }
+
 function catalogHash() {
-  if (!books.length) return "#catalog";
+  if (!books.length || !displayYears) return "#catalog";
   const params = new URLSearchParams();
   for (const key of filterKeys) {
     const value = $("#" + key).value;
@@ -82,21 +161,25 @@ function catalogHash() {
 }
 
 function draw() {
-  const collection = $("#source").value;
-  const language = $("#language").value;
   const allYears = from.value === from.min && to.value === to.max;
-  const candidates = books.filter(book => {
-    const yearMatches = allYears || (book.yearFrom != null && book.yearFrom <= to.valueAsNumber && (book.yearTo ?? book.yearFrom) >= from.valueAsNumber);
-    return yearMatches && (!collection || book.source_id === collection) &&
-      (!language || book.languages.includes(language)) && (!genre.value || book.genres.includes(genre.value));
+  const result = filterBooks(entries, {
+    genre:genre.value, language:language.value, place:place.value,
+    from:allYears ? null : from.valueAsNumber, to:to.valueAsNumber,
   });
-  // Keep other eligible countries available for switching by clicking the globe surface.
+  const { candidates, timeline } = result;
+  matches = result.matches;
   groups = groupPlaces(candidates);
-  const selected = groups.get(place.value);
-  matches = place.value ? candidates.filter(book => selected?.workIds.has(book.id)) : candidates;
+  updateOptions(genre, result.genres);
+  updateOptions(language, result.languages);
+  const countries = new Map([...groups].map(([name, group]) => [name, group.workIds.size]));
+  countries.set(unknown, candidates.filter(book => !book.places.length).length);
+  countries.set("", candidates.length);
+  updateOptions(place, countries);
+  displayYears(timeline, matches);
   syncGlobe();
   $("#count").textContent = matches.length ? t("Найдено книг: ") + matches.length : t("По этим условиям книг не найдено.");
   $("#random").disabled = !matches.length;
+  $("#reset-filters").disabled = allYears && !source.value && !genre.value && !language.value && !place.value;
   renderPage();
 }
 
@@ -116,8 +199,16 @@ function renderPage() {
   const batch = matches.slice((page - 1) * pageSize, page * pageSize);
   shelf.replaceChildren();
   shelf.insertAdjacentHTML("beforeend", batch.map(book => {
-    const date = book.yearFrom == null ? "" : book.yearFrom === book.yearTo ? String(book.yearFrom) : book.yearFrom + "–" + book.yearTo;
-    const metadata = [t(sources[book.source_id]), ...book.languages.map(lang), date, book.minutes && "≈ " + book.minutes + t(" мин")].filter(Boolean).join(" · ");
+    const bloom = book.source_id === "bloom", gdl = book.source_id === "gdl";
+    const level = (gdl || bloom) && book.genres.find(name => /^(Level |Decodable|Emergent Readers|Read Aloud)/.test(name));
+    const region = book.places[0];
+    const metadata = [
+      t(sources[book.source_id]), level && term(level), ...book.languages.map(lang),
+      bloom && (book.places.map(p => countryName(p.country)).join(", ") || t("Страна неизвестна")),
+      gdl && (region ? term(region.role) + " — " + countryName(region.country) : t("Страна неизвестна")),
+      displayDate(book), !bloom && book.minutes && "≈ " + book.minutes + t(" мин"),
+      gdl && !book.h5p && t("Открыть на сайте библиотеки") + " ↗",
+    ].filter(Boolean).join(" · ");
     return bookCard(book.href, book.cover_reference_url, book.title, metadata, book.author);
   }).join(""));
   const version = ++renderVersion;
@@ -140,16 +231,24 @@ $("#random").onclick = () => {
 };
 
 function updateFilters(event) {
-  if (event?.target === source) subcollections();
+  if (event?.target === source) {
+    collectionFilters();
+  }
   if (from.valueAsNumber > to.valueAsNumber) {
     if (event?.target === from) to.value = from.value;
     else from.value = to.value;
   }
-  displayYears();
   page = 1;
   history.replaceState(null, "", catalogHash());
   draw();
 }
+form.onreset = event => {
+  event.preventDefault();
+  source.value = "";
+  collectionFilters("", "", "");
+  updateFilters();
+  globe?.reset();
+};
 form.oninput = updateFilters;
 form.onsubmit = event => event.preventDefault();
 
@@ -162,7 +261,13 @@ function bookmarks() {
 
 async function route() {
   const version = ++generation;
-  const [path, query] = location.hash.split("?");
+  let [path, query] = location.hash.split("?");
+  if (path.startsWith("#story/") && Object.hasOwn(aliases, path.slice(7))) {
+    // The retained edition may have a different layout and page numbering.
+    path = "#story/" + aliases[path.slice(7)];
+    query = "";
+    history.replaceState(history.state, "", path);
+  }
   const reading = path.startsWith("#story/");
   mode.close?.();
   $("#source-card").hidden = true;
@@ -170,19 +275,20 @@ async function route() {
   bookmarks();
   if (reading && !lastBook) returnScroll = window.scrollY;
   const entry = reading && books.find(book => book.href === path);
-  const preview = mode.preview && entry?.cover_reference_url;
+  const preview = mode.preview && entry && !entry.reader &&
+    (entry.source_id === "gdl" ? entry.h5p : entry.source_id === "bloom" || entry.cover_reference_url);
   $("#catalog").hidden = reading && !preview;
   notice.hidden = true;
   $("#retry-book").hidden = true;
   if (!reading) {
     const params = new URLSearchParams(query);
     page = Math.max(1, Number.parseInt(params.get("page"), 10) || 1);
-    for (const key of filterKeys) $("#" + key).value = params.get(key) || "";
-    subcollections(params.get("genre"));
+    source.value = params.get("source") || "";
+    if (source.selectedIndex < 0) source.value = "";
+    collectionFilters(params.get("place") || "", params.get("language") || "", params.get("genre") || "");
     from.value = params.get("yearFrom") || from.min;
     to.value = params.get("yearTo") || to.max;
     if (from.valueAsNumber > to.valueAsNumber) to.value = from.value;
-    displayYears();
     draw();
 
     if (lastBook) {
@@ -231,22 +337,16 @@ export async function startCatalog(adapter) {
   try {
     const catalog = await mode.load();
     sources = catalog.sources;
+    aliases = catalog.aliases || {};
+    resolveBookmarks(aliases);
     localize = catalog.localize && mode.localizeCards;
+    setLanguageNames(catalog.languageNames);
     books = catalog.books.map(book => ({
+      sortTitle: book.title.replace(/^[^\p{L}\p{N}]+/u, ""),
       ...book, href: "#story/" + book.id,
       minutes: book.pages ? Math.ceil(book.pages / 2) : null,
-    })).sort((a,b) => a.title.localeCompare(b.title, locale));
+    })).sort((a,b) => order.compare(a.sortTitle, b.sortTitle));
     fill($("#source"), Object.keys(sources), id => t(sources[id]));
-    const years = books.flatMap(book => [book.yearFrom, book.yearTo]).filter(Number.isFinite);
-    for (const input of [from, to]) {
-      input.min = years.length ? Math.min(...years) : 0;
-      input.max = years.length ? Math.max(...years) : 0;
-    }
-    from.value = from.min;
-    to.value = to.max;
-    displayYears();
-    fill($("#place"), books.flatMap(b => b.places.map(p => p.country)).filter(Boolean), countryName);
-    fill($("#language"), books.flatMap(b => b.languages), lang);
     window.addEventListener("hashchange", route);
     await route();
     mountGlobe().catch(() => { $(".planet").hidden = true; });

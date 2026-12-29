@@ -13,6 +13,8 @@
 !data/icdl-details.json
 !data/icdl-languages.json
 !data/togda.json
+!data/gdl.json
+!data/bloom.json
 !data/places.json
 !server/
 !server/*.mjs

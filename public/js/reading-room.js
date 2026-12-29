@@ -1,5 +1,6 @@
 import { readStored, storageKey } from "./storage.js";
-import { cleanScanText } from "./scan-text.js";
+import { openTranslator, translateOnDevice } from "./text.js";
+import { cleanScanText, scanParagraphs } from "./scan-text.js";
 import { locale, t, requestError } from "./catalog-language.js";
 import { GooglePlayer } from "./google-speech.js";
 import { icon, lang } from "./ui.js";
@@ -276,8 +277,8 @@ export function openReadingRoom(work, dismiss, details, initialPage) {
     if (process && !local) notice(t("Готовим страницу…"), 0);
     try {
       const url = "/api/scan-translation?" + q;
-      const send = (method) =>
-        fetch(url, { method, headers: { "X-Atlas-Reader": "1", ...(onlineApproved ? {"X-Atlas-Online":"1"} : {}) }, signal: ctrl.signal });
+      const send = (method, suffix = "", body) =>
+        fetch(url + suffix, { method, body, headers: { "X-Atlas-Reader": "1", ...(body ? {"Content-Type":"application/json"} : {}), ...(onlineApproved ? {"X-Atlas-Online":"1"} : {}) }, signal: ctrl.signal });
       let resp = await send("GET"),
         data = await resp.json();
       if (ctrl.signal.aborted) return;
@@ -295,7 +296,32 @@ export function openReadingRoom(work, dismiss, details, initialPage) {
           onlineApproved = window.confirm(t("Обработать страницы этой книги? В зависимости от языка и настроек сканы могут отправляться в OCR.space, а текст — в MyMemory. Продолжайте только для разрешённых материалов."));
           if (!onlineApproved) { notice(t("Онлайн-обработка отменена.")); return; }
         }
-        resp = await send("POST");
+        const from = data.language || (sourcePicker.value === "auto" ? originalLang : sourcePicker.value);
+        const to = target.value;
+        const translator = work.browserTranslation && !originalOnly && await openTranslator(from, to, ctrl.signal,
+          percent => notice(t("Загружаем языковой пакет…") + " " + percent + "%", 0));
+        let translations;
+        if (translator) {
+          try {
+            notice(t("Готовим страницу…"), 0);
+            if (data.original === undefined) {
+              const scan = await send("POST", "&transcribe=1");
+              data = await scan.json();
+              if (!scan.ok) throw Error(data.error);
+            }
+            if (data.original && data.language === from) {
+              notice(t("Переводим текст…") + " Chrome", 0);
+              const parts = scanParagraphs(data.original).map(p => p.replace(/\s*\n\s*/g, " "));
+              translations = await translateOnDevice(translator, parts, ctrl.signal);
+            }
+          } finally {
+            translator.destroy();
+          }
+        }
+        ctrl.signal.throwIfAborted();
+        resp = translations
+          ? await send("POST", "&browser=1", JSON.stringify({original:data.original, translations}))
+          : await send("POST");
         data = await resp.json();
         if (ctrl.signal.aborted) return;
       }
@@ -649,7 +675,7 @@ export function openReadingRoom(work, dismiss, details, initialPage) {
   showPreviews(!small() && innerHeight > 480);
   const bookLanguages = (work.languages || []).filter(code => sourceLanguages.includes(code));
   const selectable = work.online && bookLanguages.length !== 1;
-  find("#source-setting").hidden = !selectable;
+  find("#source-setting").hidden = true;
   const sources = selectable ? (bookLanguages.length ? bookLanguages : sourceLanguages) : ["auto"];
   choices(sourcePicker, sources, sources.includes(saved.source) ? saved.source : originalLang);
   choices(target, targetLanguages, targetLanguages.includes(saved.target) ? saved.target : (originalLang !== locale ? locale : locale === "ru" ? "en" : "ru"));
